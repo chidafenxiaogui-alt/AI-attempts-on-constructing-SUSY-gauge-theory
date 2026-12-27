@@ -24,3 +24,5 @@ For α≤1/4, δ=.05 this exponent before ε is ≥.3; the accepted gamma bound 
 Signed Dot marked Ward lane, 27 December 2026.
 
 Author supplier; separate independent complete source-order and geometry review requested; no grade claim.
+
+Independent same-family mathematical review ACCEPTS this literal one-deletion standard monotone fixed-graph family: original γ a root coefficient after h cancellation, fixed two-slot Retained bound, protected exact graph erasure before adjoint mean, deterministic M_N²D_*^4 exceptional count and positive a^{.3−ε} margin. No extra raw slots/nonmonotone side paths. This supersedes the preceding pending marker for this narrow scope only.
