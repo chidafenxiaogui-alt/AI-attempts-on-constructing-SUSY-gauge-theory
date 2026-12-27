@@ -458,6 +458,314 @@ for M in [1,3,9]:
 
 ```
 
-## Independent replay
+## Full actual root-slice linear mean and first-block mixed classical cubic
+Fixed deterministic centered tree in each L-box, parent removes last nonzero residue coordinate until root, actual root predictor Qr including ψ. In normalized alias cell basis D=L^-2 e^{iq_l·r}, pass to root tree by selecting live non-tree link coordinate columns B=D†[:,live]. K blocks actual Kdiag, Qr normalized factor L^-2 in cell counting; C=B[B†(K+κ Qr†Qr)B]^-1 B†. Convert link midpoint Q_m=e^{-ip_μ/2} Qr e^{iq_l,ν/2}, C_m=e^{-iq_l,μ/2} C e^{iq_j,ν/2}. Unit physical coarse midpoint b has actual fine **site-amplitude** rooted linear mean A_tr=L^-2 κ C_m Q_m† b. Independent donor pp73 exact correction φ_x=−ψ(A0)−sum signed tree links A0, Fourier dφ computed by residue transform; A_tr=A0+dφ comparison for M=1,3,9 errors6.87e−15,5.28e−15,4.94e−15, Q1 root response residual≤7.25e−15. This is actual full gradient correction, not transverse-only mean or periodic common-tree proxy.
 
-All four embedded Python blocks were extracted and run on a separate lane, without changes to their code (only the Markdown fence repaired). The comparison-base H Ward identity agrees to 1.16e−16; complete first stationary T3 Ward identity has error 4.55e−16, reproducing .255893775932766 input + .0119628544123913 noise = .2678566303451573 total. The generic complex polarization reproduces +i .01228391361618007 within floating roundoff. Actual A0 midpoint matrix identities at M=1,3,9 have errors respectively at most 1.81e−16,1.33e−15,2.48e−15; second identity errors ≤6.47e−18. Bare comparison finite differences approach their cubic value quadratically as step shrinks. These are numerical checks of exact finite unmasked stationary algebra on specified geometry, not a proof of interacting conditioned P3, multiage source normalization or D01 completion.
+Complete first-block mixed cubic in rooted fine log directions Z_a(P), Z_b(Q), and v_b=(A_tr b,b) at external coarse p with P+Q+p=0. Native colors a,b,c=(1,2,3), fine fields normalized cell alias modes, external b physical unit site amplitude. Use actual total input T_N bare Wilson. Input tensor element includes cell L⁴ and two internal L^-2 physical amplitudes, net1; external alias determined by momentum conservation. For noise term use root Q2 with basis internal waves and all external A_tr aliases, q1_a=e^{iPρ/2} Q_m(P), q1_b analogous, D_c=e^{ipρ/2}κ^-1K0 b. Q_ab normalized by L^-4, Q_ac,Q_bc by L^-2. Then noise tensor κ[q1_a·Q_bc−q1_b·Q_ac−D_c·Q_ab]. Full 324×324 matrix, all alias pairs, four fine polarizations, four output bonds, true tree varied later via C_m. No external high-gradient aliases dropped; full A_tr response included.
+
+Independent Ward test with P=(.51,.39,.33,.21), Q=(−.53,−.42,−.37,−.24), p=(.02,.03,.04,.03), external pure coarse gradient b=2i sin(p/2) (color3). Under root gauge parameter φ constant per block, actual root mean gradient. For two tree-restricted complex fine fluctuation vectors, cubic Ward predicts ⟨qZ_a, (φ_x+φ_end) Z_b⟩−⟨q Z_b,(φ_x+φ_end)Z_a⟩, q=K+κ Qr†Qr, in residue coordinates with ordinary bilinear no conjugation. Factor φ_x+φ_end=2 on internal link and 1+e^{ipμ} at positive block crossing. Tested three independent random vectors projected by C_m: mixed tensor output 4.639675777938059−.0160376653106171i, 1.6268149012737005+1.2030027647001273i, 13.97952914985284+.161384998372259i, independently predicted residuals1.32e−12,1.26e−12,1.88e−12. Base matrix norm2.2190015244, noise .7555296425, runtime21.1s. Actual finite rooted classical mixed tensor at bare first block L3 J6, no threshold certification or full γ. Non-gradient query and source covariance below.
+
+Code full mixed matrix and gauge Ward; separate root mean validation:
+```python
+import numpy as np,itertools as it
+from collections import defaultdict
+from math import pi
+L=3;J=6;ALL=15;perms=list(it.permutations(range(4)));n=((2*J+6)*L)|1;grid=np.arange(n)-n//2
+w=np.array([1.])
+for _ in range(J):w=np.convolve(w,np.ones(L)/L)
+w0=np.zeros(n);z0=(n-len(w))//2;w0[z0:z0+len(w)]=w
+# dictionary key (kx,kz,lx,lz), each mask with wave coordinates.
+def add(*args):
+ out=defaultdict(complex)
+ for D,c in args:
+  for key,v in D.items():out[key]+=c*v
+ return dict(out)
+def mul(A,B):
+ out=defaultdict(complex)
+ for a,u in A.items():
+  for b,v in B.items():
+   assert not any(x&y for x,y in zip(a,b))
+   out[tuple(x|y for x,y in zip(a,b))]+=u*v
+ return dict(out)
+def first_path(k,mu,order,which):
+ before=sum(1<<x for x in order[:order.index(mu)]);s=1<<mu;c=1/(2j*np.sin(k[...,mu]/2));a=before|s;b=before
+ def key(mask):return (ALL^mask,mask,0,0) if which==0 else (0,0,ALL^mask,mask)
+ return {key(a):c,key(b):-c}
+def second_path(k,l,mu,nu,order):
+ u=first_path(k,mu,order,0);v=first_path(l,nu,order,1)
+ if mu!=nu:return mul(u,v) if order.index(nu)<order.index(mu) else add((mul(u,v),-1))
+ # r=BA−AB, same-axis D formula with prefix. D_{k+l} − e^{ik/2} D_l etc.
+ b=sum(1<<x for x in order[:order.index(mu)]);s=1<<mu
+ def key(a,c):return (ALL^a,a,ALL^c,c)
+ dk={key(b|s,b):1/(2j*np.sin(k[...,mu]/2)),key(b,b):-1/(2j*np.sin(k[...,mu]/2))}
+ dl={key(b,b|s):1/(2j*np.sin(l[...,mu]/2)),key(b,b):-1/(2j*np.sin(l[...,mu]/2))}
+ dkl={key(b|s,b|s):1/(2j*np.sin((k[...,mu]+l[...,mu])/2)),key(b,b):-1/(2j*np.sin((k[...,mu]+l[...,mu])/2))}
+ ab=add((dkl,1/np.expm1(1j*k[...,mu])+.5),(dl,-np.exp(1j*k[...,mu]/2)/np.expm1(1j*k[...,mu])))
+ ba=add((dkl,1/np.expm1(1j*l[...,mu])+.5),(dk,-np.exp(1j*l[...,mu]/2)/np.expm1(1j*l[...,mu])))
+ return add((ba,1),(ab,-1))
+def meanZ(A,k,l,w):
+ out=defaultdict(complex)
+ for (ax,az,bx,bz),v in A.items():
+  wt=1
+  for i in range(4):wt=wt*MOM[int(w is w0),i,(az>>i)&1,(bz>>i)&1]
+  out[ax,0,bx,0]+=v*wt
+ return dict(out)
+def meanX(A,k,l,w):
+ out=0j
+ for (ax,az,bx,bz),v in A.items():
+  assert az==bz==0
+  wt=1
+  for i in range(4):wt=wt*MOM[int(w is w0),i,(ax>>i)&1,(bx>>i)&1]
+  out+=v*wt
+ return out
+def moveXZ(A):return {(0,ax,0,bx):v for(ax,az,bx,bz),v in A.items()}
+def q2v(k,l,mu,nu,rho,rooted=False):
+ global MOM
+ freq=k[..., :,None,None]*np.arange(2)[None,:,None]+l[..., :,None,None]*np.arange(2)[None,None,:]
+ freq=(freq+pi)%(2*pi)-pi
+ uni=np.sinc(n*freq/(2*pi))/np.sinc(freq/(2*pi)); wei=(np.sinc(L*freq/(2*pi))/np.sinc(freq/(2*pi)))**J
+ MOM=np.moveaxis(np.stack([uni,wei],axis=-4),(-4,-3,-2,-1),(0,1,2,3))
+ def fm(k,mu,which):
+  A=add(*[(first_path(k,mu,o,which),1/24)for o in perms]);return add((meanZ(A,k0,l0,np.ones(n)/n),-1)),A
+ global k0,l0;k0,l0=k,l
+ a,u=fm(k,mu,0);b,v=fm(l,nu,1)
+ r=add(*[(second_path(k,l,mu,nu,o),1/24)for o in perms])
+ br=add((meanZ(add((r,1),(mul(u,moveXZ(b)),1),(mul(v,moveXZ(a)),-1)),k,l,np.ones(n)/n),-1))
+ za=-meanX(a,k,l,w0);zb=-meanX(b,k,l,w0);zab=-meanX(br,k,l,w0)
+ Z={(0,0,0,0):1}
+ ac=add((a,1),(Z,za));bc=add((b,1),(Z,zb));brc=add((br,1),(Z,zab),(b,-za),(a,zb))
+ pa=np.exp(1j*k[...,rho]*L);pb=np.exp(1j*l[...,rho]*L)
+ def D(k):return np.expm1(1j*k*L)/(2j*np.sin(k/2))
+ x={(ALL,0,0,0):D(k[...,rho])}if mu==rho else {}
+ y={(0,0,ALL,0):D(l[...,rho])}if nu==rho else {}
+ if mu==nu==rho:
+  ka=k[...,rho];la=l[...,rho];d=D(ka+la)
+  rc={(ALL,0,ALL,0):(d-np.exp(1j*la/2)*D(ka))/np.expm1(1j*la)-(d-np.exp(1j*ka/2)*D(la))/np.expm1(1j*ka)}
+ else:rc={}
+ AQ=add((ac,1-pa),(x,1));BQ=add((bc,1-pb),(y,1))
+ Q2=add((brc,1-pa*pb),(rc,1),(mul(ac,y),-1),(mul(bc,x),1),(mul(add((ac,1),(x,1)),bc),pb),(mul(add((bc,1),(y,1)),ac),-pa))
+ qa=meanX(AQ,k,l,w0);qb=meanX(BQ,k,l,w0);q2=meanX(Q2,k,l,w0)
+ if rooted:
+  ar=sum(ac.values());br1=sum(bc.values());br2=sum(brc.values())
+  # (-h) Q (h' translated), including vector cross products
+  q2+=(-1+pa*pb)*br2 + ar*qb-br1*qa -(-ar+qa)*(pb*br1)+(-br1+qb)*(pa*ar)
+ return q2,qa,qb
+
+
+def q2pair_all(k,l,a,b,rooted=False):
+ global MOM
+ freq=k[..., :,None,None]*np.arange(2)[None,:,None]+l[..., :,None,None]*np.arange(2)[None,None,:]
+ freq=(freq+pi)%(2*pi)-pi
+ uni=np.sinc(n*freq/(2*pi))/np.sinc(freq/(2*pi));wei=(np.sinc(L*freq/(2*pi))/np.sinc(freq/(2*pi)))**J
+ MOM=np.moveaxis(np.stack([uni,wei],axis=-4),(-4,-3,-2,-1),(0,1,2,3))
+ mua=[mu for mu in range(4)if np.any(a[...,mu])];mub=[nu for nu in range(4)if np.any(b[...,nu])]
+ u=add(*[(first_path(k,mu,o,0),a[...,mu]/24)for o in perms for mu in mua])
+ v=add(*[(first_path(l,nu,o,1),b[...,nu]/24)for o in perms for nu in mub])
+ aa=add((meanZ(u,k,l,np.ones(n)/n),-1));bb=add((meanZ(v,k,l,np.ones(n)/n),-1))
+ rr=add(*[(second_path(k,l,mu,nu,o),a[...,mu]*b[...,nu]/24)for o in perms for mu in mua for nu in mub])
+ br=add((meanZ(add((rr,1),(mul(u,moveXZ(bb)),1),(mul(v,moveXZ(aa)),-1)),k,l,np.ones(n)/n),-1))
+ za=-meanX(aa,k,l,w0);zb=-meanX(bb,k,l,w0);zab=-meanX(br,k,l,w0)
+ Z={(0,0,0,0):1}
+ ac=add((aa,1),(Z,za));bc=add((bb,1),(Z,zb));brc=add((br,1),(Z,zab),(bb,-za),(aa,zb))
+ out=[]
+ for rho in range(4):
+  pa=np.exp(1j*k[...,rho]*L);pb=np.exp(1j*l[...,rho]*L)
+  def D(t):return np.expm1(1j*t*L)/(2j*np.sin(t/2))
+  x={(ALL,0,0,0):D(k[...,rho])*a[...,rho]};y={(0,0,ALL,0):D(l[...,rho])*b[...,rho]}
+  ka=k[...,rho];la=l[...,rho];d=D(ka+la)
+  rc={(ALL,0,ALL,0):a[...,rho]*b[...,rho]*((d-np.exp(1j*la/2)*D(ka))/np.expm1(1j*la)-(d-np.exp(1j*ka/2)*D(la))/np.expm1(1j*ka))}
+  AQ=add((ac,1-pa),(x,1));BQ=add((bc,1-pb),(y,1))
+  Q2=add((brc,1-pa*pb),(rc,1),(mul(ac,y),-1),(mul(bc,x),1),(mul(add((ac,1),(x,1)),bc),pb),(mul(add((bc,1),(y,1)),ac),-pa))
+  qa=meanX(AQ,k,l,w0);qb=meanX(BQ,k,l,w0);q2=meanX(Q2,k,l,w0)
+  if rooted:
+   ar=sum(ac.values());br1=sum(bc.values());br2=sum(brc.values())
+   q2+=(-1+pa*pb)*br2 + ar*qb-br1*qa -(-ar+qa)*(pb*br1)+(-br1+qb)*(pa*ar)
+  out.append(q2)
+ return np.stack(out,axis=-1)
+
+from math import pi
+from functools import lru_cache
+L=3;J=6;kappa=1.;M=9
+@lru_cache(None)
+def aliases(M):return np.array(list(it.product(range(-(M//2),M//2+1),repeat=4)))
+def w(x,M=L,pow=1):return (np.sinc(M*x/(2*pi))/np.sinc(x/(2*pi)))**pow
+def f1(p,M):
+ aa=aliases(M);q=(p+2*pi*aa)/M;B=w(q,M,1);b=np.prod(B,axis=1);f=M*b[:,None]**J*B*(-1.)**aa;return q,b,f
+def gcov(p,M):
+ q,b,f=f1(p,M);d=np.sum((2*np.sin(q/2))**2,axis=1);out=np.sum(f*f/d[:,None],axis=0)/M**4;w0=1
+ while w0<M:
+  _,_,ff=f1(p,w0);out+=np.sum(ff*ff,axis=0)/(kappa*w0**4);w0*=L
+ return out
+def Kdiag(p,M,base=False):
+ gi=1/gcov(p,M);q=np.exp(1j*p)-1 if base else 2*np.sin(p/2);return np.diag(gi)-np.outer(gi*q,(gi*q).conj())/np.vdot(q,gi*q)
+
+
+def A0all(p,M):
+ q,b,f=f1(p,L);G=np.array([gcov(x,M)for x in q]);G0=gcov(p,M*L);d=1/G0;pc=2*np.sin(p/2);rho=np.dot(d,pc**2);K=Kdiag(p,M*L)
+ bj=b**J;Gs=G.mean(axis=1);El=bj*Gs/np.sum(bj*bj*Gs)
+ A=L**-4*(G*f)[:,:,None]*K[None,:,:]+(2*np.sin(q/2)*El[:,None])[:,:,None]*(d*pc)[None,None,:]/rho
+ return q,A,f
+
+# Gauge data definitions overwrite J,L consistently, prescribed local patch retained n/w0.
+def plaq(mu,nu):
+ e=np.eye(4);return [(mu,e[mu]/2,1),(nu,e[mu]+e[nu]/2,1),(mu,e[nu]+e[mu]/2,-1),(nu,e[nu]/2,-1)]
+def priceCubicVec(links,K,A):
+ out=0j
+ for pos in it.combinations(range(len(links)),3):
+  for pp in it.permutations(range(3)):
+   sign=(-1)**sum(pp[i]>pp[j]for i in range(3)for j in range(i+1,3))
+   v=-sign
+   for j,a in zip(pos,pp):
+    d,x,h=links[j]
+    v=v*h*A[a][...,d]*np.exp(1j*np.einsum('...i,i->...',K[a],x))
+   out=out+v
+ return out
+al=np.array(list(it.product(range(-L//2+1,L//2+1),repeat=4)))
+assert len(al)==L**4
+idx={tuple(a):i for i,a in enumerate(al)}
+m3=np.array([[idx[tuple((-a-b+L//2)%L-L//2)]for b in al]for a in al])
+def Tout(p,b,M=1):
+ K=[];A=[];D=[]
+ for i in range(3):
+  qi,aa,f=A0all(p[i],M);K.append(qi);A.append(aa@b[i]);D.append(np.exp(1j*p[i]/2)*(Kdiag(p[i],M*L)@b[i])/kappa)
+ # exact fine alias total zero modulo 2pi.
+ assert np.max(abs(np.exp(1j*(K[0][:,None,:]+K[1][None,:,:]+K[2][m3]))-1))<1e-12
+ Kx=[K[0][:,None,:],K[1][None,:,:],K[2][m3]]
+ Ax=[A[0][:,None,:],A[1][None,:,:],A[2][m3]]
+ inp=L**4*sum(np.sum(priceCubicVec(plaq(i,j),Kx,Ax))for i,j in it.combinations(range(4),2))
+ Q={}
+ for i,j in ((0,1),(0,2),(1,2)):
+  Q[i,j]=np.sum(q2pair_all(K[i][:,None,:],K[j][None,:,:],A[i][:,None,:],A[j][None,:,:],False),axis=(0,1))
+ noi=-kappa*(D[0]@Q[1,2]-D[1]@Q[0,2]+D[2]@Q[0,1])
+ return inp+noi,inp,noi
+
+from scipy.linalg import block_diag
+al=aliases(L);R=len(al);N=4*len(al);idx={tuple(a):i for i,a in enumerate(al)};perms=list(it.permutations(range(4)))
+def blockcov(p,M):
+ q=(p+2*pi*al)/L;q1=np.exp(1j*q)-1;qp=np.exp(1j*p)-1;ws=w(q,L,J);u=w(q,(2*J+6)*L+1,1);b=np.prod(ws,axis=1);e=np.exp(1j*np.arange(L)[:,None,None]*q[None]).sum(axis=0);psi=np.zeros((R,4),complex)
+ for perm in perms:
+  for t,i in enumerate(perm):
+   bef=perm[:t];succ=perm[t+1:];pref=np.prod(u[:,bef],axis=1)if bef else np.ones(R);aft=np.prod(ws[:,succ],axis=1)if succ else np.ones(R);rr=(u[:,i]-1)/q1[:,i];tt=(u[:,i]-ws[:,i])/q1[:,i];psi[:,i]+=pref*(tt*aft-rr)/len(perms)
+ Q=np.concatenate([L**-2*(np.diag(b[a]*e[a])+np.outer(qp,psi[a]))for a in range(R)],axis=1);K=block_diag(*[Kdiag(qi,M,True)for qi in q]);D=np.kron(L**-2*np.exp(1j*al@q.T),np.eye(4));bad=set()
+ for z in al:
+  if not np.any(z):continue
+  i=next(i for i in range(3,-1,-1)if z[i]!=0);parent=z.copy();parent[i]-=np.sign(z[i]);base=parent if z[i]>0 else z;bad.add(4*idx[tuple(base)]+i)
+ live=[i for i in range(N)if i not in bad];B=D.conj().T[:,live];H=B.conj().T@(K+kappa*Q.conj().T@Q)@B;C=B@np.linalg.solve(H,B.conj().T);ph=np.exp(-1j*q.reshape(-1)/2);Qm=np.exp(-1j*p/2)[:,None]*Q*ph[None,:].conj();Cm=ph[:,None]*C*ph[None,:].conj();return Cm,Qm,psi
+
+def rootMean(p,M):
+ q,A0,f=A0all(p,M);Cm,Qm,psi=blockcov(p,M)
+ Atr=(L**-2*kappa*Cm@Qm.conj().T).reshape(len(al),4,4)
+ return q,A0,Atr,Cm,Qm,psi
+
+m3=np.array([[idx[tuple((-a-b+L//2)%L-L//2)]for b in al]for a in al])
+def rootMixed(p,b,M=1):
+ # p[0],p[1] coarse momenta of fine fluctuations; p[2] external coarse wave.
+ qa,A0a,Atra,Ca,Qa,_=rootMean(p[0],M);qb,A0b,Atrb,Cb,Qb,_=rootMean(p[1],M);qc,A0c,Atrc,Cc,Qc,_=rootMean(p[2],M)
+ v=Atrc@b;D=np.exp(1j*p[2]/2)*(Kdiag(p[2],M*L)@b)/kappa
+ qa1=(np.exp(1j*p[0]/2)[:,None]*Qa).T.reshape(R,4,4);qb1=(np.exp(1j*p[1]/2)[:,None]*Qb).T.reshape(R,4,4)
+ Kx=[qa[:,None,:],qb[None,:,:],qc[m3]]
+ assert np.max(abs(np.exp(1j*(Kx[0]+Kx[1]+Kx[2]))-1))<1e-12
+ # Q2 with external mean, sum external aliases; internal basis normalized L^-2.
+ EA=np.zeros((R,4,4),complex);EB=np.zeros_like(EA)
+ for mu in range(4):
+  av=np.broadcast_to(np.eye(4)[mu],(R,1,4))
+  EA[:,mu,:]=L**-2*np.sum(q2pair_all(qa[:,None,:],qc[None,:,:],av,v[None,:,:],True),axis=1)
+  EB[:,mu,:]=L**-2*np.sum(q2pair_all(qb[:,None,:],qc[None,:,:],av,v[None,:,:],True),axis=1)
+ # all pair native base & noise in normalized alias coordinates
+ base=np.zeros((R,4,R,4),complex);noise=np.zeros_like(base)
+ for mu,nu in it.product(range(4),repeat=2):
+  av=np.broadcast_to(np.eye(4)[mu],(R,1,4));bv=np.broadcast_to(np.eye(4)[nu],(1,R,4))
+  AB=L**-4*q2pair_all(qa[:,None,:],qb[None,:,:],av,bv,True)
+  Ax=[av,bv,v[m3]]
+  base[:,mu,:,nu]=sum(priceCubicVec(plaq(i,j),Kx,Ax)for i,j in it.combinations(range(4),2))
+  noise[:,mu,:,nu]=kappa*(qa1[:,mu,:]@EB[:,nu,:].T-EA[:,mu,:]@qb1[:,nu,:].T-np.einsum('f,ijf->ij',D,AB))
+ return base.reshape(N,N),noise.reshape(N,N),(qa,qb,Ca,Cb,Qa,Qb,Atrc)
+# external pure coarse gauge gradient, both fluctuation color independent but same tree constraint
+import time
+p=np.array([[.51,.39,.33,.21],[-.53,-.42,-.37,-.24],[.02,.03,.04,.03]])
+assert np.linalg.norm(np.sum(p,axis=0))<1e-14
+b=2j*np.sin(p[2]/2)
+t=time.perf_counter();B,Ns,aux=rootMixed(p,b)
+print('root mixed matrices norms',np.linalg.norm(B),np.linalg.norm(Ns),'time',time.perf_counter()-t,flush=True)
+qa,qb,Ca,Cb,Qa,Qb,Atr=aux
+# Actual rooted mean under coarse gauge direction equals block-root constant gradient.
+def Dm(p,q):
+ return np.kron(L**-2*np.exp(1j*al@q.T),np.eye(4))*np.exp(1j*q.reshape(-1)/2)[None,:]
+H_a=block_diag(*[Kdiag(q,1)for q in qa])+kappa*Qa.conj().T@Qa
+H_b=block_diag(*[Kdiag(q,1)for q in qb])+kappa*Qb.conj().T@Qb
+Da=Dm(p[0],qa);Db=Dm(p[1],qb)
+cross=np.array([1+np.exp(1j*p[2,mu])if r[mu]==L//2 else 2 for r in al for mu in range(4)])
+rng=np.random.default_rng(821)
+for _ in range(3):
+ za=Ca@(rng.normal(size=N)+1j*rng.normal(size=N));zb=Cb@(rng.normal(size=N)+1j*rng.normal(size=N))
+ got=za.T@(B+Ns)@zb
+ truth=(Da@(H_a@za)).T@(cross*(Db@zb))-(Db@(H_b@zb)).T@(cross*(Da@za))
+ print('root mixed Ward',got,truth,abs(got-truth),flush=True)
+ assert abs(got-truth)<1e-7*max(1,abs(truth))
+
+```
+```python
+from scipy.linalg import block_diag
+import numpy as np,itertools as it
+from math import pi
+from functools import lru_cache
+L=3;J=6;kappa=1.;M=9
+@lru_cache(None)
+def aliases(M):return np.array(list(it.product(range(-(M//2),M//2+1),repeat=4)))
+def w(x,M=L,pow=1):return (np.sinc(M*x/(2*pi))/np.sinc(x/(2*pi)))**pow
+def f1(p,M):
+ aa=aliases(M);q=(p+2*pi*aa)/M;B=w(q,M,1);b=np.prod(B,axis=1);f=M*b[:,None]**J*B*(-1.)**aa;return q,b,f
+def gcov(p,M):
+ q,b,f=f1(p,M);d=np.sum((2*np.sin(q/2))**2,axis=1);out=np.sum(f*f/d[:,None],axis=0)/M**4;w0=1
+ while w0<M:
+  _,_,ff=f1(p,w0);out+=np.sum(ff*ff,axis=0)/(kappa*w0**4);w0*=L
+ return out
+def Kdiag(p,M,base=False):
+ gi=1/gcov(p,M);q=np.exp(1j*p)-1 if base else 2*np.sin(p/2);return np.diag(gi)-np.outer(gi*q,(gi*q).conj())/np.vdot(q,gi*q)
+
+
+def A0all(p,M):
+ q,b,f=f1(p,L);G=np.array([gcov(x,M)for x in q]);G0=gcov(p,M*L);d=1/G0;pc=2*np.sin(p/2);rho=np.dot(d,pc**2);K=Kdiag(p,M*L)
+ bj=b**J;Gs=G.mean(axis=1);El=bj*Gs/np.sum(bj*bj*Gs)
+ A=L**-4*(G*f)[:,:,None]*K[None,:,:]+(2*np.sin(q/2)*El[:,None])[:,:,None]*(d*pc)[None,None,:]/rho
+ return q,A,f
+
+al=aliases(L);R=len(al);N=4*len(al);idx={tuple(a):i for i,a in enumerate(al)};perms=list(it.permutations(range(4)))
+def blockcov(p,M):
+ q=(p+2*pi*al)/L;q1=np.exp(1j*q)-1;qp=np.exp(1j*p)-1;ws=w(q,L,J);u=w(q,(2*J+6)*L+1,1);b=np.prod(ws,axis=1);e=np.exp(1j*np.arange(L)[:,None,None]*q[None]).sum(axis=0);psi=np.zeros((R,4),complex)
+ for perm in perms:
+  for t,i in enumerate(perm):
+   bef=perm[:t];succ=perm[t+1:];pref=np.prod(u[:,bef],axis=1)if bef else np.ones(R);aft=np.prod(ws[:,succ],axis=1)if succ else np.ones(R);rr=(u[:,i]-1)/q1[:,i];tt=(u[:,i]-ws[:,i])/q1[:,i];psi[:,i]+=pref*(tt*aft-rr)/len(perms)
+ Q=np.concatenate([L**-2*(np.diag(b[a]*e[a])+np.outer(qp,psi[a]))for a in range(R)],axis=1);K=block_diag(*[Kdiag(qi,M,True)for qi in q]);D=np.kron(L**-2*np.exp(1j*al@q.T),np.eye(4));bad=set()
+ for z in al:
+  if not np.any(z):continue
+  i=next(i for i in range(3,-1,-1)if z[i]!=0);parent=z.copy();parent[i]-=np.sign(z[i]);base=parent if z[i]>0 else z;bad.add(4*idx[tuple(base)]+i)
+ live=[i for i in range(N)if i not in bad];B=D.conj().T[:,live];H=B.conj().T@(K+kappa*Q.conj().T@Q)@B;C=B@np.linalg.solve(H,B.conj().T);ph=np.exp(-1j*q.reshape(-1)/2);Qm=np.exp(-1j*p/2)[:,None]*Q*ph[None,:].conj();Cm=ph[:,None]*C*ph[None,:].conj();return Cm,Qm,psi
+
+def rootMean(p,M):
+ q,A0,f=A0all(p,M);Cm,Qm,psi=blockcov(p,M)
+ Atr=(L**-2*kappa*Cm@Qm.conj().T).reshape(len(al),4,4)
+ return q,A0,Atr,Cm,Qm,psi
+p=np.array([.51,.39,.33,.21])
+for M in [1,3,9]:
+ q,A0,Atr,Cm,Qm,ps=rootMean(p,M);K=Kdiag(p,M*L)
+ print('root mean',M,np.linalg.norm(L**2*Qm@Atr.reshape(N,4)-(np.eye(4)-K/kappa)),flush=True)
+ # exact tree correction independently from A0 at physical site/cell.
+ psi=np.einsum('li,li,lij->j',ps,np.exp(1j*q/2),A0)
+ values=[]
+ for z in al:
+  cur=z.copy();phi=-psi.copy()
+  while np.any(cur):
+   mu=next(i for i in range(3,-1,-1)if cur[i]!=0);par=cur.copy();sg=np.sign(cur[mu]);par[mu]-=sg
+   base=par if sg>0 else cur
+   pha=np.exp(1j*(q@base+q[:,mu]/2))
+   phi-=sg*np.einsum('l,lj->j',pha,A0[:,mu,:])
+   cur=par
+  values.append(phi)
+ D=L**-2*np.exp(1j*al@q.T);phif=L**-2*D.conj().T@np.array(values)
+ tr=A0+2j*np.sin(q/2)[:,:,None]*phif[:,None,:]
+ print('root correction independent',np.linalg.norm(tr-Atr),flush=True)
+ assert np.linalg.norm(tr-Atr)<1e-11
+
+```
+Independent replay: all six embedded code blocks were replayed (first four prior commit, final two new checks). Actual root mixed three nonlinear Ward pairs residuals 1.32044e−12,1.25647e−12,1.87635e−12; direct root-mean identities up to 7.25e−15, explicit independent gauge-gradient root correction ≤6.88e−15 at M1,3,9. The previous finite comparison/base and stationary identities remain validated. No actual uniform D01 source coefficient or grade.
