@@ -331,4 +331,237 @@ for N,d in [(8,.01),(12,.01),(16,.01),(20,.01),(16,.005)]:
 
 ```
 
-Independent replay of exact x1 symmetric numerator identity, full finite trace-mixed derivative checker and n192 interval sum passed. n192 exact endpoints −14809034096575764995477/6120186961799060196950016 and −236944545545210197082351/97922991388784963151200256 match. Trace finite transverse residual 1.19e−8, pure longitudinal zero to the stated numerical tolerance. The contour bound with M=2048 and e^19.2>2e8 is ample; the x1 enclosure remains certified. x3 is exact integral and approximate angular numerical only; its full angular quadrature was not replayed here. No whole-row coefficient or grade change.
+## Exact x3 scalarization (updated)
+Derived literal ∂² in soft k1 analytically, combining both trace orders and the original open term before symmetrization. Exact Clifford numerator even in s_i after averaging, reduced via b²+4−Σc²−w²=0, then full symmetric average and b=3−S1, S2=(w²−13+6S1)/2. Result rational with denominator 192 w^9(w+1)^4. Independent direct floating periodic quadrature of the analytic derivative (not finite difference) yields N12 −0.026336919381142406, N20 −0.026400064174816232, N32 −0.0264003719563489, matching prior finite difference. This is an exact integral formula and accurate numerical evidence, not an interval sign certificate for x3. Reproducible scalarization and quadrature code:
+```python
+import sympy as S
+I=S.I;b,w=S.symbols("b w",real=True);ss=S.symbols("s0:4",real=True);cs=S.symbols("c0:4",real=True)
+def sign(a,b):return (-1)**sum((a>>i&1)*(b>>j&1) for i in range(4) for j in range(i))
+SIG=[[sign(a,b) for b in range(16)] for a in range(16)]
+def plus(*xs):
+ out={}
+ for a in xs:
+  for m,c in a.items():out[m]=out.get(m,0)+c
+ return out
+def mul(a,b):
+ out={}
+ for i,x in a.items():
+  for j,y in b.items():out[i^j]=out.get(i^j,0)+SIG[i][j]*x*y
+ return out
+def scale(a,c):return {m:x*c for m,x in a.items()}
+def prod(*xs):
+ o={0:S.Integer(1)}
+ for x in xs:o=mul(o,x)
+ return o
+unit={0:S.Integer(1)};G={15:S.Integer(1)};gam=[{1<<i:S.Integer(1)} for i in range(4)];H=mul(G,{0:b,**{1<<i:I*ss[i] for i in range(4)}});Sp=scale(G,-1)
+ar=1/(2*w*(w+1));aq=ar;ap=1/(w+1)**2
+A=ar-aq-ap;B=-ar+aq-ap;C=-ar-aq+ap; D=ar+aq+ap; den=4*w**5*(w+1)**3
+def proj(z,mask):
+ za=mul({mask:SIG[mask][mask]},z);return za.get(0,0)-za.get(15,0)
+def calc(mu,rho,tau):
+ E=mul(G,{1<<mu:cs[mu],0:-I*ss[mu]}); wqk=-ss[rho]*(b+cs[rho])/w
+ Hk=scale(mul(G,{0:ss[rho],1<<rho:I*cs[rho]}),-1)
+ Sp_p=scale(mul(G,gam[tau]),I)
+ ar_k=-ar*wqk/(2*w);aq_k=-aq*wqk*(1/(2*w)+1/(w+1));ap_k=-ap*wqk/(w+1)
+ Ak=ar_k-aq_k-ap_k; Bk=-ar_k+aq_k-ap_k; Ck=-ar_k-aq_k+ap_k;Dk=ar_k+aq_k+ap_k
+ out=0;mask=2 if tau==0 else 7
+ for nu in range(4):
+  F=mul(G,{1<<nu:1+cs[nu],0:-I*ss[nu]});Fp=scale(G,-I) if nu==tau else {};Fk=mul(G,{1<<nu:ss[nu],0:I*cs[nu]}) if nu==rho else {}
+  FF=plus(mul(Fp,Sp),mul(F,Sp_p));FFk=mul(Fk,Sp_p)
+  terms=[
+   (Ak/w,[H,E,Fp]),(Bk/w,[E,H,Fp]),
+   (B/w,[E,Hk,Fp]),(-B*wqk/w**2,[E,H,Fp]),
+   (Ck,[E,FF]),(C,[E,FFk]),
+   (Dk/w**2,[H,E,H,FF]),(D/w**2,[H,E,Hk,FF]),
+   (-D*wqk/w**3,[H,E,H,FF]),(D/w**2,[H,E,H,FFk])]
+  for coeff,args in terms:
+   c=S.cancel(coeff*den/4)
+   assert S.denom(c)==1 or not S.denom(c).has(w)
+   zz=proj(prod(gam[nu],G,*args),mask)
+   out+=S.expand(c*zz)
+ pp=S.Poly(out,*ss);res=0
+ for ex,co in pp.terms():
+  if not any(i%2 for i in ex):res+=co*S.prod((1-c*c)**(i//2) for c,i in zip(cs,ex))
+ return S.expand(res)
+
+import itertools
+rho=0;mu=1
+wk=-ss[rho]*(b+cs[rho])/w
+wkk=cs[rho]*(b+cs[rho])/w-ss[rho]**2*(b+cs[rho])**2/w**3
+Hk=scale(mul(G,{0:ss[rho],1<<rho:I*cs[rho]}),-1)
+Hkk=mul(G,{0:cs[rho],1<<rho:-I*ss[rho]})
+# represent sign derivative as list coeff and poly
+S0=[(1/w,H)]
+S1=[(1/w,Hk),(-wk/w**2,H)]
+S2=[(1/w,Hkk),(-2*wk/w**2,Hk),(-wkk/w**2+2*wk**2/w**3,H)]
+DEN=4*w**9*(w+1)**4
+def coeffs(z):
+ u=S.Symbol('u'); rr=1/((w+u)*(w+z));qq=1/((w+u)*(u+z));pp=1/((w+z)*(u+z))
+ fs=[rr-qq-pp,-rr+qq-pp,-rr-qq+pp,rr+qq+pp];out=[]
+ for f in fs:out.append([S.cancel(f.subs(u,w)),S.cancel(S.diff(f,u).subs(u,w)*wk),S.cancel(S.diff(f,u,2).subs(u,w)*wk**2+S.diff(f,u).subs(u,w)*wkk)])
+ return out
+def jetprod(factors):
+ # factors each [(order, scalar poly terms)]
+ out=[(1,[])]
+ for terms in factors:
+  new=[]
+  for order0,c0,polys0 in [(q[0],q[1],q[2]) for q in []]: pass
+ return out
+def Jmat(P):return [[(1,P)],[],[]]
+def expansion2(factors):
+ out=[]
+ for orders in itertools.product(range(3),repeat=len(factors)):
+  if sum(orders)!=2:continue
+  for terms in itertools.product(*[a[k] for a,k in zip(factors,orders)]):
+   mult=2
+   for k in orders:mult/= (1 if k<2 else 2)
+   co=S.Rational(int(mult))*S.prod(t[0] for t in terms)
+   out.append((co,[t[1] for t in terms]))
+ return out
+def num2(z,E,F,trace=False,nu=0):
+ coef=coeffs(z); Sr0=[[ (1/w,H)],[],[]]; Sp0=[[ (1/w,H)],[],[]] if trace else [[(1,Sp)],[],[]]
+ Sq=[S0,S1,S2]
+ EE=Jmat(E);FF=F
+ terms=[]
+ for idx,factors in enumerate([[Sr0,EE,FF],[EE,Sq,FF],[EE,FF,Sp0],[Sr0,EE,Sq,FF,Sp0]]):
+  a=[[ (coef[idx][k],unit)] for k in range(3)]
+  terms+=expansion2([a]+factors)
+ out=0
+ for co,args in terms:
+  cc=S.cancel(co*DEN/4);assert not S.denom(cc).has(w),S.denom(cc)
+  if trace: zz=prod(G,*args).get(0,0)*4
+  else: zz=proj(prod(gam[nu],G,*args),2)
+  out+=S.expand(cc*zz)
+ return out
+E=mul(G,{1<<mu:cs[mu],0:-I*ss[mu]});out=0
+for nu in range(4):
+ F=mul(G,{1<<nu:1+cs[nu],0:-I*ss[nu]})
+ Fk=mul(G,{1<<nu:ss[nu],0:I*cs[nu]}) if nu==rho else {}
+ Fkk=mul(G,{1<<nu:-cs[nu],0:I*ss[nu]}) if nu==rho else {}
+ out+=num2(1,E,[[(1,F)],[(1,Fk)],[(1,Fkk)]],False,nu)
+# r_test includes half trace ttest, open sign negative of quadratic coeff -> + open second derivative;
+# trace both orders, each L=2E, trace spin factor4 included in num2; times 2 after half trace
+tr=2*num2(w,E,Jmat(E),True,mu)
+def even_poly(num):
+ pp=S.Poly(S.expand(num),*ss);res=0
+ for ex,co in pp.terms():
+  if not any(i%2 for i in ex):res+=co*S.prod((1-c*c)**(i//2) for c,i in zip(cs,ex))
+ return S.expand(res)
+rt=even_poly(out+tr)
+rxy=S.expand(-(calc(1,0,0)-calc(0,1,0))) # x2−x1 times den_old
+x3=S.expand(rt+rxy*S.cancel(DEN/den))
+# reduce w² relation using b as variable
+rel=b*b+4-sum(c*c for c in cs)-w*w
+red=S.factor(S.rem(x3,rel,b));print("x3 reduced degree",S.Poly(red,*cs).total_degree(),flush=True)
+perms=list(itertools.permutations(cs));avg=S.expand(sum(red.xreplace(dict(zip(cs,p))) for p in perms)/24)
+expr,rem,gens=S.symmetrize(avg,list(cs),formal=True);assert rem==0
+e1,e2,e3,e4=[v for v,p in gens];expr=S.factor(expr.subs(b,3-e1).subs(e2,(w*w-13+6*e1)/2));print("X3 eval",flush=True)
+import numpy as np
+f=S.lambdify((e1,e3,e4,w),expr/DEN,"numpy")
+for n in [12,20,32]:
+ z=np.cos(-np.pi+(np.arange(n)+.5)*2*np.pi/n)
+ a,b1,c,d=np.meshgrid(z,z,z,z,indexing="ij")
+ u1=a+b1+c+d;u2=a*b1+a*c+a*d+b1*c+b1*d+c*d;u3=a*b1*c+a*b1*d+a*c*d+b1*c*d;u4=a*b1*c*d
+ W=np.sqrt(13-6*u1+2*u2)
+ print(n,np.mean(f(u1,u3,u4,W)),flush=True)
+
+```
+
+## X3 numeric sign certificate from analytic derivative (updated)
+The exact even-sine/symmetric analytic derivative above is now interval integrated. Improved strip width 9/50=.18: for real x_i=sin²(Re r_i/2), write complex x_i'=x_i+δ_i+i b_i with δ_i=(2x_i−1)(cosh(Im r_i)−1)/2, |δ_i|≤d=.0085, b_i=sin(Re r_i)sinh(Im r_i)/2, |b_i|≤.182 sqrt(x_i(1−x_i)). The real part of ω²=1+8Σ_{i<j}x_i'x_j' satisfies
+ Re ω² ≥ 1−48d²−(24d+12*.182²) Σx_i+8Σ_{i<j}x_ix_j.
+Indeed δ linear terms ≥−dΣ_{i<j}(x_i+x_j), δ_iδ_j≥−d², and |b_i b_j|≤.182²(x_i+x_j)/2. Use Σ x_i x_j≥max(0,Σx_i−1) (second Bonferroni for independent events, or direct endpoint concentration). Then Reω²>.395, Reω>.62, |ω|<7.06. The elementary trigonometric inequalities cosh(.18)<1.017, sinh(.18)<.182 follow from positive Taylor tails. Thus principal square-root branch analytic and periodic there.
+For the original unsymmetrized x3 integrand, bound literal Clifford operators in complex operator norm. ||H||<12, ||H' ||,||H''||<3, |ω'|<14, |ω''|<300; S0=H/ω bounded20, S′ bounded450, S″ bounded30000 by the explicit derivative formula in exact generator. E<3,F<4,F′,F″<3 (open; trace F=E and independent k). Each of A,B,C,D from F2ord has absolute value≤3, first k derivative≤84 and second≤5400, using the denominators ≥1.24, each reciprocal product derivative in ω_q ≤2 and second≤6. For any of four open products before scalar coefficients and /4 the bounds on P,P′,P″ are 4800,111600,7365600, using at most Sr20, E3, Sq20, F4 and Sp=1. Total second derivative ≤5400*4800+168*111600+3*7365600=66765600. Sum four products /4, four γν terms and chiral coefficient test (operator norm≤1) ≤267062400. Trace case Sp≤20 instead, trace spin≤4, two original Fréchet orders and half-trace/color/radial factors as in exact generator give ≤10682496000. Add x2−x1, each simple rational integral sup <100000 on same strip by triangle inequality. Symmetric permutation and even-sine projection are convex averages of strip-preserving sign flips, so sup integrand <2×10^10. No estimate relies on cancellation among large polynomial monomials.
+N192 periodic midpoint alias error ≤M[(1+2/(exp(.18*192)−1))^4−1]. Exact positive rational Taylor through 200 terms gives exp(864/25)>10^15. Thus error ≤160000000000000000000000000000160000000000000000000000000/999999999999996000000000000005999999999999996000000000000001 <.000160000000000001. Node sum certificate (outward rounded IEEE binary64 representable intervals, exact rational initial cos endpoints, strict squared-root interval verification, exact integer dyadic sum) yields lower −821814031408512097/31128880624384868352, upper −2465442082686522505/93386641873154605056. Thus −.026560372096 < x3_R < −.026240371972; sign negative. This certifies the mathematical literal free integral, not the separately conditional native stationary transfer nor physical force quotient. In β breaking coordinates −2x3_R lies (.052480743944,.053120744192).
+The following independent interval implementation only uses IEEE binary64 directed nextafter enclosures (not a heuristic floating error estimate). Coefficient list generated by exact SymPy expansion of 192*w**9*(w+1)**4 times the displayed rational expr/DEN, integer coefficients verified; use the exact generator above and p=Poly(...,e1,e3,e4,w). Each operation forms outward enclosure of rounded binary64 operations; square-root interval additionally certified by outward squaring. Dyadic node sum uses exact multiplication by 2^40, floor lower and ceil upper, strict |v|<2^17 ensures ×24 integer safe. Python integer sums avoid fixed-width total accumulation. The max node interval width observed 2.0655896770804816e−8; average widths about1.24e−10. Reproducible:
+```python
+import numpy as np, itertools, math, time
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+terms=[[[5,0,0,4],-16800],[[5,0,0,3],-67200],[[5,0,0,2],-100800],[[5,0,0,1],-67200],[[5,0,0,0],-16800],[[4,1,0,4],4480],[[4,1,0,3],17920],[[4,1,0,2],26880],[[4,1,0,1],17920],[[4,1,0,0],4480],[[4,0,1,4],-6720],[[4,0,1,3],-26880],[[4,0,1,2],-40320],[[4,0,1,1],-26880],[[4,0,1,0],-6720],[[4,0,0,6],-5760],[[4,0,0,5],-30720],[[4,0,0,4],277440],[[4,0,0,3],1271040],[[4,0,0,2],1947360],[[4,0,0,1],1303680],[[4,0,0,0],325920],[[3,2,0,4],1120],[[3,2,0,3],4480],[[3,2,0,2],6720],[[3,2,0,1],4480],[[3,2,0,0],1120],[[3,1,0,6],-480],[[3,1,0,5],128],[[3,1,0,4],-73088],[[3,1,0,3],-295040],[[3,1,0,2],-443360],[[3,1,0,1],-295680],[[3,1,0,0],-73920],[[3,0,1,6],-640],[[3,0,1,5],-5632],[[3,0,1,4],108192],[[3,0,1,3],464000],[[3,0,1,2],704000],[[3,0,1,1],470400],[[3,0,1,0],117600],[[3,0,0,8],-328],[[3,0,0,7],-4000],[[3,0,0,6],111880],[[3,0,0,5],586560],[[3,0,0,4],-1419880],[[3,0,0,3],-8747360],[[3,0,0,2],-13896440],[[3,0,0,1],-9367680],[[3,0,0,0],-2341920],[[2,2,0,5],512],[[2,2,0,4],-15872],[[2,2,0,3],-66560],[[2,2,0,2],-100640],[[2,2,0,1],-67200],[[2,2,0,0],-16800],[[2,1,1,4],2240],[[2,1,1,3],8960],[[2,1,1,2],13440],[[2,1,1,1],8960],[[2,1,1,0],2240],[[2,1,0,8],-104],[[2,1,0,7],-608],[[2,1,0,6],-432],[[2,1,0,5],-29024],[[2,1,0,4],282064],[[2,1,0,3],1301280],[[2,1,0,2],1996920],[[2,1,0,1],1337280],[[2,1,0,0],334320],[[2,0,1,7],-320],[[2,0,1,6],17720],[[2,0,1,5],107936],[[2,0,1,4],-528856],[[2,0,1,3],-2691840],[[2,0,1,2],-4184160],[[2,0,1,1],-2808960],[[2,0,1,0],-702240],[[2,0,0,10],6],[[2,0,0,9],-168],[[2,0,0,8],11210],[[2,0,0,7],91888],[[2,0,0,6],-581938],[[2,0,0,5],-3411352],[[2,0,0,4],2691662],[[2,0,0,3],28815120],[[2,0,0,2],47796780],[[2,0,0,1],32474400],[[2,0,0,0],8118600],[[1,2,0,6],-1600],[[1,2,0,5],-9472],[[1,2,0,4],90112],[[1,2,0,3],410880],[[1,2,0,2],629120],[[1,2,0,1],421120],[[1,2,0,0],105280],[[1,1,1,5],1024],[[1,1,1,4],-38464],[[1,1,1,3],-160000],[[1,1,1,2],-241600],[[1,1,1,1],-161280],[[1,1,1,0],-40320],[[1,1,0,9],-32],[[1,1,0,8],1980],[[1,1,0,7],2992],[[1,1,0,6],-20312],[[1,1,0,5],2736],[[1,1,0,4],-526476],[[1,1,0,3],-2206560],[[1,1,0,2],-3340440],[[1,1,0,1],-2231040],[[1,1,0,0],-557760],[[1,0,2,4],6720],[[1,0,2,3],26880],[[1,0,2,2],40320],[[1,0,2,1],26880],[[1,0,2,0],6720],[[1,0,1,8],588],[[1,0,1,7],6576],[[1,0,1,6],-94416],[[1,0,1,5],-516528],[[1,0,1,4],997148],[[1,0,1,3],6703520],[[1,0,1,2],10742280],[[1,0,1,1],7253120],[[1,0,1,0],1813280],[[1,0,0,12],-2],[[1,0,0,11],-8],[[1,0,0,10],-79],[[1,0,0,9],7276],[[1,0,0,8],-43506],[[1,0,0,7],-410308],[[1,0,0,6],1201598],[[1,0,0,5],8214044],[[1,0,0,4],-594634],[[1,0,0,3],-46446100],[[1,0,0,2],-80873375],[[1,0,0,1],-55409480],[[1,0,0,0],-13852370],[[0,2,0,7],64],[[0,2,0,6],10016],[[0,2,0,5],49600],[[0,2,0,4],-117480],[[0,2,0,3],-727520],[[0,2,0,2],-1156280],[[0,2,0,1],-779520],[[0,2,0,0],-194880],[[0,1,1,6],-1800],[[0,1,1,5],-18720],[[0,1,1,4],69120],[[0,1,1,3],381600],[[0,1,1,2],599400],[[0,1,1,1],403200],[[0,1,1,0],100800],[[0,1,0,10],180],[[0,1,0,9],-112],[[0,1,0,8],-9394],[[0,1,0,7],-20120],[[0,1,0,6],32830],[[0,1,0,5],164784],[[0,1,0,4],548706],[[0,1,0,3],1357560],[[0,1,0,2],1826190],[[0,1,0,1],1189440],[[0,1,0,0],297360],[[0,0,2,5],3072],[[0,0,2,4],-14592],[[0,0,2,3],-76800],[[0,0,2,2],-120000],[[0,0,2,1],-80640],[[0,0,2,0],-20160],[[0,0,1,9],576],[[0,0,1,8],-2864],[[0,0,1,7],-24000],[[0,0,1,6],145640],[[0,0,1,5],776288],[[0,0,1,4],-533088],[[0,0,1,3],-6183520],[[0,0,1,2],-10298680],[[0,0,1,1],-7002240],[[0,0,1,0],-1750560],[[0,0,0,12],-54],[[0,0,0,11],344],[[0,0,0,10],1176],[[0,0,0,9],-18712],[[0,0,0,8],50834],[[0,0,0,7],544112],[[0,0,0,6],-870352],[[0,0,0,5],-7234480],[[0,0,0,4],-2450090],[[0,0,0,3],29581000],[[0,0,0,2],54417400],[[0,0,0,1],37617720],[[0,0,0,0],9404430]]
+def atan_int(q,n):
+ s=sum((F(1,(-1 if j%2 else 1)*(2*j+1)*q**(2*j+1)) for j in range(n)),F(0))
+ nxt=F(1,(-1 if n%2 else 1)*(2*n+1)*q**(2*n+1));return min(s,s+nxt),max(s,s+nxt)
+p5=atan_int(5,50);p239=atan_int(239,20);pi=(16*p5[0]-4*p239[1],16*p5[1]-4*p239[0])
+def cos_int_point(x,n=32):
+ t=F(1);s=t
+ for j in range(1,n+1):
+  t=-t*x*x/F((2*j-1)*(2*j));s+=t
+ nxt=-t*x*x/F((2*n+1)*(2*n+2));return min(s,s+nxt),max(s,s+nxt)
+def dn(x):return np.nextafter(x,-np.inf)
+def up(x):return np.nextafter(x,np.inf)
+def add(a,b):return dn(a[0]+b[0]),up(a[1]+b[1])
+def neg(a):return -a[1],-a[0]
+def mul(a,b):
+ x=a[0]*b[0];y=a[0]*b[1];z=a[1]*b[0];t=a[1]*b[1]
+ return dn(np.minimum(np.minimum(x,y),np.minimum(z,t))),up(np.maximum(np.maximum(x,y),np.maximum(z,t)))
+def mulpos(a,b):
+ return dn(np.where(a[0]<0,a[0]*b[1],a[0]*b[0])),up(np.where(a[1]>0,a[1]*b[1],a[1]*b[0]))
+def num(a,n):
+ return (dn(a[0]*n),up(a[1]*n)) if n>=0 else (dn(a[1]*n),up(a[0]*n))
+def sumint(vals):
+ out=(0.,0.)
+ for v in vals:out=add(out,v)
+ return out
+def divpos(a,b):
+ assert np.all(b[0]>0)
+ return dn(np.where(a[0]<0,a[0]/b[0],a[0]/b[1])),up(np.where(a[1]>0,a[1]/b[0],a[1]/b[1]))
+def sqrt(a):
+ assert np.all(a[0]>0)
+ lo=dn(np.sqrt(a[0]));hi=up(np.sqrt(a[1]))
+ # certify squared endpoints by outward rounded exact binary multiplication
+ while np.any(up(lo*lo)>a[0]):lo=np.where(up(lo*lo)>a[0],dn(lo),lo)
+ while np.any(dn(hi*hi)<a[1]):hi=np.where(dn(hi*hi)<a[1],up(hi),hi)
+ return lo,hi
+def power(a,k):
+ o=(1.,1.)
+ for _ in range(k):o=mul(o,a)
+ return o
+def nodes(n):
+ lo=[];hi=[]
+ for j in range(n//2):
+  p=F(2*j+1,n)*pi[0];q=F(2*j+1,n)*pi[1];a=cos_int_point(q)[0];b=cos_int_point(p)[1]
+  L=float(a);H=float(b)
+  while F.from_float(L)>a:L=float(dn(L))
+  while F.from_float(H)<b:H=float(up(H))
+  assert F.from_float(L)<=a<=b<=F.from_float(H)
+  lo.append(L);hi.append(H)
+ return np.array(lo),np.array(hi)
+groups=defaultdict(dict)
+for ex,co in terms:groups[tuple(ex[:3])][ex[3]]=co
+def calc(N,chunk=32768):
+ C=nodes(N);X=num(add((1.,1.),neg(C)),.5);n=N//2
+ table=itertools.combinations_with_replacement(range(n),4);D=1<<40;lo=hi=count=0;start=time.time();j=0;maxwid=0
+ while True:
+  batch=list(itertools.islice(table,chunk))
+  if not batch:break
+  idx=np.array(batch,dtype=np.int64);ix=list(idx.T)
+  c=[(C[0][i],C[1][i]) for i in ix];x=[(X[0][i],X[1][i]) for i in ix]
+  s1=sumint(c);s3=sumint([mul(mul(c[a],c[b]),c[d]) for a,b,d in itertools.combinations(range(4),3)]);s4=mul(mul(c[0],c[1]),mul(c[2],c[3]))
+  P=sumint([mul(x[a],x[b]) for a,b in itertools.combinations(range(4),2)]);w2=add((1.,1.),num(P,8));w=sqrt(w2);wp=add(w,(1.,1.))
+  S1=[power(s1,k) for k in range(6)];S3=[power(s3,k) for k in range(3)];S4=[power(s4,k) for k in range(3)]
+  out=(0.,0.)
+  for (a,b,c0),coef in groups.items():
+   H=(0.,0.)
+   for k in range(max(coef),-1,-1):
+    v=float(coef.get(k,0));assert abs(v)<2**53
+    H=add(mulpos(H,w),(v,v))
+   H=mul(mul(mul(H,S1[a]),S3[b]),S4[c0]);out=add(out,H)
+  den=num(mul(power(w,9),power(wp,4)),192);v=divpos(out,den)
+  assert np.all(np.isfinite(v));maxwid=max(maxwid,float(np.max(v[1]-v[0])))
+  assert np.max(abs(v[0]))<2**17 and np.max(abs(v[1]))<2**17
+  m=np.full(len(batch),24,dtype=np.int64);i0,i1,i2,i3=ix
+  m=np.where((i0==i1)|(i1==i2)|(i2==i3),12,m)
+  m=np.where((i0==i1)&(i2==i3),6,m)
+  m=np.where((i0==i2)|(i1==i3),4,m);m=np.where(i0==i3,1,m)
+  vlo=np.floor(v[0]*D).astype(np.int64);vhi=np.ceil(v[1]*D).astype(np.int64)
+  # individual ×m within signed int64 by bounds; Python sum robust
+  lo+=sum(map(int,vlo*m));hi+=sum(map(int,vhi*m));count+=int(np.sum(m))
+  j+=1
+  if j%20==0:print("chunks",j,"count",count,"time",time.time()-start,flush=True)
+ assert count==n**4
+ print("RESULT",N,"lo",F(lo,D*n**4),"hi",F(hi,D*n**4),"decimal",lo/(D*n**4),hi/(D*n**4),"max_width",maxwid,"time",time.time()-start,flush=True)
+calc(192)
+```
+
+Independent exact-code replay of x1 and updated x3 certificate: x1 symmetric numerator identity PASS, n192 exact endpoints −14809034096575764995477/6120186961799060196950016 and −236944545545210197082351/97922991388784963151200256. Literal trace finite transverse residual 1.19e−8. New x3 symbolic polynomial evaluation matches N12 −.026336919381142406, N20 −.026400064174816232, N32 −.0264003719563489. Exact outward-rounded n192 interval sum reproduces endpoints −821814031408512097/31128880624384868352 and −2465442082686522505/93386641873154605056. Author's analytic strip bound gives error <.000160000000000001, hence negative x3 and conditional breaking coordinate −2x3 in (.052480743944,.053120744192). This is independent executable replay and exact finite integral arithmetic; native stationary transfer and force quotient remain the separate hypotheses above. No full sixth row or grade.
