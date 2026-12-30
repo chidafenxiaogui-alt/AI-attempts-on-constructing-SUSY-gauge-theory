@@ -44,6 +44,8 @@ are asserted uniform. Both conclusions are conditional.
 | Family plus regulated programme | 34 | 33 |
 
 These counts describe the pinned structures in this comparison.
+The independent proof in [#2093](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/pull/2093)
+removes the same input. The reduction counts once across the two proofs.
 The propositions inside the data types, including the lattice family,
 disk and formulas, selection of a programme under the stated conditions,
 normalization, names and the massless identities, are also required.

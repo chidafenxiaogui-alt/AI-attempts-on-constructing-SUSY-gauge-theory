@@ -19,6 +19,15 @@ It is important that the law in
 [`SectorFreeLimit`](../lattice_gap_dag_20261229/LatticeDag/FieldNodes.lean#L427)
 applies to this decomposition.
 
+[Li Botao and OpenAI Codex GPT-6's independent proof in #2093](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/934f9f053bfc2cb90c4a4ccff87d719accc0d0b9/n1/research/mass_gap_u18_two_thresholds_20261230/SectorGap/UVNull.lean#L20)
+uses `Disintegration` and the programme laws for the same rank bound.
+The two arguments remove **one** input in total. Here
+[`sector_bound`](SfrNull.lean) constructs a charged decomposition from
+the reconstructed field and dynamical data. The [comparison](SfrCompare.lean)
+is with the pinned lists before that reduction. A downstream package
+using a list that already omits mixture scaling gets no further
+decrement from this argument.
+
 ## 2. Transfer the rank
 
 The [rank argument](SfrNull.lean#L28) only needs a point in the

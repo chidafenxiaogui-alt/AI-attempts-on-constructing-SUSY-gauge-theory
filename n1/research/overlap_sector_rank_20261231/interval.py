@@ -236,7 +236,8 @@ def main():
         else:
             api["compile_all"](lean, libs, stage, texts, deps, args.jobs)
         replay(api, lean, libs, stage, texts, deps, driver, args.jobs)
-    print("PASS. Rebuilt 2697 statement and support modules apart. The ordered estimates, point data and dynamical hypotheses remain explicit.")
+    print(f"PASS. Rebuilt {len(api['STATEMENT'])} statement and support modules apart. "
+          "The ordered estimates, point data and dynamical hypotheses remain explicit.")
 
 
 if __name__ == "__main__":
