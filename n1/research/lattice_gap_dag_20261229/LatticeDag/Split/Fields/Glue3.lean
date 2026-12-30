@@ -23,7 +23,8 @@ Difference from the note: the note speaks about one limit functional, with one s
 may be another one for each period, as `SeparatedWordsO` does. The proof in the note looks at one period after the other (compare l. 459-460 there: "For a fixed period of the
 sequence, a limit of the functional along any subsequence"). "Every selection" needs the same thinning of the trajectory as `VariationDescends`: a `Selection`
 contains the convergence of time-ordered words only, and after the thinning the limits of all separated words exist.
-Rule for a proof: it must not use `OrderedKernel` or anything derived from it, because the proof of `OrderedKernel` uses this statement. -/
+A proof must not use `OrderedKernel` or anything derived from it, because the proof of `OrderedKernel` uses this statement. The smooth functions and the cone for the
+low multiplet, which the notes use here, have to be proved separately. -/
 def WordRotationO (P : Programme) (R' : Renormalization P.tr) (o : Selection P.R → Ops) : Prop :=
   ∀ (s : Selection P.R) (A B : SL2), A.1 ∈ unitaryGroup (Fin 2) ℂ → B.1 ∈ unitaryGroup (Fin 2) ℂ → ∀ R : E4 ≃ₗᵢ[ℝ] E4,
     (∀ x, euc (R x) = A.1 * euc x * B.1ᵀ) → ∀ (k : ℕ) (V : Fin k → Label) (f : Fin k → Test), Sp f →
