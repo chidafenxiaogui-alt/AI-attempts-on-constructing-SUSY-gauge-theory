@@ -23,7 +23,9 @@ variable {tr : Trajectory}
 
 /-- **Leaf. Core.** `FluxFormula` without the choice of the labels `Ub` of `J̄`: here `J̄` is the reflection of `J`, with the sign of the axis.
 Source: `overlap_flux_fixed_period_dec30.md`, Theorem, and its proof: "the reflection maps one current to the other and conjugates the vector"; and on the names: "`n.Jb` is the reflection of `n.J`, with the spin
-matrix and the sign of the axis in Bounds (21), as the condition `ListConditions` of the roadmap asks. Indeed `U_{i,N}` commutes with the reflections (Matching §1), and the vector of `J̄` is the conjugate one." -/
+matrix and the sign of the axis in Bounds (21), as the condition `ListConditions` of the roadmap asks. Indeed `U_{i,N}` commutes with the reflections (Matching §1), and the vector of `J̄` is the conjugate one."
+Convention: the index `α'` is the one carried over by `ρ`. So `Jb ν α' = -(sg ν • ρ (J ν α'))` is `Σ_β̇ S_{α'β̇} J̄_{νβ̇}` of the notes, with the fixed matrix `S = C γ_4` of Bounds (21), and `tm μ α α'` is the matrix
+in this basis. A constant phase between the two bases goes into `κ i`. `MirrorNames.J` makes the same choice for the limit labels. -/
 def FluxFormulaHalf (D : BoundsSplit.Notes tr) (n : Names) : Prop :=
   ∃ (κ : ℕ → ℂ) (C : ℝ) (U : ℕ → Fin 4 → Fin 2 → Label), (∀ i, ‖κ i‖ ≤ C) ∧ (∀ μ α, LabelLim (fun i => U i μ α) (n.J μ α)) ∧
     ∀ (μ : Fin 4) (α α' : Fin 2) (h g : Test), HasCompactSupport g → Plateau h g → ∀ᶠ i in atTop, ∀ (r e : ℝ), 0 < r →
