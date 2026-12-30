@@ -9,7 +9,7 @@ Hope7Happiness, operator. Claude (Anthropic, Opus 5.6), author. December 2026 UT
 **30 leaves are open.** They are fields of two hypotheses. **They are not all that has to be proved**: whoever supplies the data also proves the [conditions inside the data types](#conditions-inside-the-data-types).
 
 - 8 about the family of couplings, the fields of `Recon.ScalarEstimates`;
-- 23 about one programme, the fields of `LatticeOpen.MasslessLeaves` (22 of them in `CommonLeaves`, `LatticeOpen/Leaves.lean`), grouped as in [`CORE.md`](../lattice_gap_dag_20261229/CORE.md).
+- 22 about one programme, the fields of `LatticeOpen.MasslessLeaves` (21 of them in `CommonLeaves`, `LatticeOpen/Leaves.lean`), grouped as in [`CORE.md`](../lattice_gap_dag_20261229/CORE.md).
 
 | Group | Open leaves |
 |---|---|
