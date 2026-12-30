@@ -68,12 +68,16 @@ below `-K`, all points of `A(z')` above `K`, for some `K > 0`. Let `v` be the co
 python3 n1/research/ward_real_time_20261230/verify.py --objects DIR
 ```
 
-`DIR` holds the objects of `gap_of_theory_20261227/verify.py --out DIR`. The definition of the leaf is not yet on `main`; it comes with #1952. `wardAtRealTime` has the text of the leaf written out. Once the DAG
-package contains the leaf, the script also compiles `example : LatticeDag.ChargeWitness.WardAtRealTime := WardReal.wardAtRealTime`.
+`DIR` holds the objects of `gap_of_theory_20261227/verify.py --out DIR`. `wardAtRealTime` has the text of the leaf written out. The leaf is on `main` since
+#1952, so the script also compiles `example : LatticeDag.ChargeWitness.WardAtRealTime := WardReal.wardAtRealTime`.
 
 Results with Lean 4.19.0:
 
-RESULTS
+```
+PASS 327 modules compiled, 17 of them here; 9 theorems use only Classical.choice, Quot.sound, propext; the leaf has its exact type.
+```
+
+The run was on this package merged with `main` at `3786a7498`, with base objects compiled from source.
 
 This is a machine check, not a review of the proof.
 
