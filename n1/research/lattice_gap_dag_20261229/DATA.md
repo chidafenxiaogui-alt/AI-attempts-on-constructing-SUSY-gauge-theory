@@ -35,7 +35,7 @@ subsequence of periods and cutoffs, and `Derivatives` says for every selection, 
 - **(ii) State the properties and prove "for all data with these properties".** The cost is small: the premises are leaves that exist already.
 
 **We take (ii).** The routine leaves of part 2 are stated as implications: core leaves about `(P, D, E, X, n)` imply the routine leaf, for all data. Each is then a closed proposition and can be given to one person.
-The core leaves stay statements about one tuple. Whoever supplies the tuple proves them for it, as one existence statement: "for almost every coupling there are data on a thinner trajectory with the core properties".
+The core leaves stay statements about one tuple. Whoever supplies the tuple proves them for it, as one existence statement: "for almost every coupling there are data on a thinner trajectory, with a gluino mass that may be chosen then, with the core properties".
 This is the premise `rest` of `final_of_core`. So only the author of the fields has to know their definition, and (i) can be done later inside the core without a change of any other leaf.
 
 ## 4. Who supplies the choices
