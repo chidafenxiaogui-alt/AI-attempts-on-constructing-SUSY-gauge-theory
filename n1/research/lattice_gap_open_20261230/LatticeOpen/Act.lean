@@ -63,7 +63,7 @@ theorem chargesAct {E : Euclid P} (l : LatticeFacts P E) (c : ClosedLeaves) (ch 
 
 /-- **The leaf `FieldEquations`** from `ShortDistanceFrame`. The frame identifies the fields of dimension at most `k / 2` with the free ones, so there are as many null labels as the free count asks for.
 The count, `PhysicalSector.free_rank_all`, and the step from the frame to the ranks are by GPT-6 (#2121, operator Li Botao).
-A proof of `ShortDistanceFrame`, `RotationsOnLabels`, `Derivatives` or `WordRotationO` must not use this theorem: the note proves the frame from the field equations, and the other three come before the limit theories. -/
+A proof of `ShortDistanceFrame`, `LatticeRotations`, `Derivatives` or `WordRotationO` must not use this theorem: the note proves the frame from the field equations, and the other three come before the limit theories. -/
 theorem equations_of_frame {E : Euclid P} (l : LatticeFacts P E) (c : ClosedLeaves) (ch : Chosen P E) (h : RingSplit.ShortDistanceFrame freeM P)
     (en : P.VacuumEnergyZero) (lr : P.LorentzRestored) : FieldEquations P E := fun s k => by
   obtain ⟨F, -⟩ := h s (en s) (lr s (en s)).1
