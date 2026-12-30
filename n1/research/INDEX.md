@@ -141,6 +141,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_d01_native_directional_loss_20261229`](mass_gap_d01_native_directional_loss_20261229) | 24 | Low modes missed by two stable observations |  |
 | [`n1/research/mass_gap_d01_opposite_source_supermultiplicativity_20261229`](mass_gap_d01_opposite_source_supermultiplicativity_20261229) | 3 | Original opposite-line positive source supermultiplicativity |  |
 | [`n1/research/mass_gap_d01_ordered_downward_repeated_line_20261229`](mass_gap_d01_ordered_downward_repeated_line_20261229) | 5 | Original full-ket downward spectral and repeated quaternion-line residual |  |
+| [`n1/research/mass_gap_d01_ordered_mass_comparison_20261230`](mass_gap_d01_ordered_mass_comparison_20261230) | 110 | The mass comparison in the ordered lattice graph |  |
 | [`n1/research/mass_gap_d01_original_annealed_observer_gram_dec29`](mass_gap_d01_original_annealed_observer_gram_dec29) | 6 | Original history annealed observer Gram |  |
 | [`n1/research/mass_gap_d01_original_critical_log_source_and_borel_20261229`](mass_gap_d01_original_critical_log_source_and_borel_20261229) | 13 | Original actual D01 critical-log source estimates and Borel history |  |
 | [`n1/research/mass_gap_d01_paired_cell_sampling_20261229`](mass_gap_d01_paired_cell_sampling_20261229) | 30 | Sharp overlap comparisons with paired cells and local energy |  |
