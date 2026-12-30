@@ -44,6 +44,7 @@ structure SmallClosed : Prop where
   scalar : RingSplit.ScalarStep freeM
   kernel : RingSplit.RegularKernel
   charges : Action.ChargesFromLabels
+  total : Action.TotalFromCharge
 
 /-- The operations of all selections. -/
 abbrev opsOf (op : Selection P.R → Moves) (s : Selection P.R) : Ops := (op s).ops
@@ -94,7 +95,6 @@ structure SmallLimit (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Na
   same : Xi.SameExpansion X
   -- charges
   stress : WardLabels.StressWard P
-  total : TotalVariationHalf P
   spin : CurrentSpinHalf P
   square : RSquareHalf P
   half : Action.HalfMultiplet P
@@ -186,8 +186,8 @@ theorem part_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Au
   have cons := Ordered.conservedBeside_of_ward (near_of_ordered l.renorm l.contact l.many l.mass) ward
   have odd := Energy.oddCurrents_of_conserved cons l.list.odd named parity words fields cl.closed chosen
   have dilation := Decay.dilationFlux_of_half fields cl.closed chosen words (mirrorNames_of_list fields cl.closed chosen adj l.renorm named l.list.mirror.toMirrorNames) t.dilation
-  have core : CoreLeaves P n := ⟨l.list.dims, l.list.mirror.toMirrorNames, supplied, t.stress, t.total, t.spin, t.square, t.half, t.act, dilation, t.small, t.running⟩
-  obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := chargeLeaves_of_core fields cl.closed chosen adj l.renorm words odd plain.ward cl.wardReal named small.charges core
+  have core : CoreLeaves P n := ⟨l.list.dims, l.list.mirror.toMirrorNames, supplied, t.stress, t.spin, t.square, t.half, t.act, dilation, t.small, t.running⟩
+  obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := chargeLeaves_of_core fields cl.closed chosen adj l.renorm words odd plain.ward cl.wardReal named small.charges small.total core
   have c : ChargeLeaves P := ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩
   have tie := tie_of_leaves fields cl.closed chosen
   have fo := fieldOperators_of_leaves fields cl.closed chosen

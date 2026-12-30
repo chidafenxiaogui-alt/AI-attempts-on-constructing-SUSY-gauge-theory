@@ -59,6 +59,7 @@ a complex disk. For closed leaves no data occur. `DATA.md` says which data to us
 | `OuterDecayHalf` | `SmallLimit.outer` (`final_of_small`) | `Ordered.OuterDecayHalf P o.R n` | none; it asks something only where the vacuum energy is zero |
 | `FluxFormulaHalf` | `SmallLattice.flux` (`final_of_small`; gives `FluxFormula`) | `Energy.FluxFormulaHalf D n` | none |
 | `DilationFluxHalf` | `SmallLimit.dilation` (`final_of_small`; gives `DilationFlux`) | `Decay.DilationFluxHalf P` | none; it asks something only where the vacuum energy is zero |
+| `TotalFromCharge` | `SmallClosed.total` (`final_of_small`; with `WardAtRealTime` it gives what the root used of `TotalVariationHalf`) | `Action.TotalFromCharge` | none |
 | `Contact` | `ProgrammePart.contact` | `Ordered.Contact D o` | none |
 | `SpinTable` | `RingLeaves.spins` | `Ring.SpinTable P` | none |
 | `SquareNotClosed` | `RingLeaves.square` | `Ring.SquareNotClosed P` | none |
