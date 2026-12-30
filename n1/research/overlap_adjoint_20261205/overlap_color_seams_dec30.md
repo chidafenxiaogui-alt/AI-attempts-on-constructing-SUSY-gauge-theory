@@ -74,12 +74,29 @@ exception is the event that a trace of an original link on the tree is zero. Eac
 Haar frames, so this event has probability zero at every link array. (The current links would not do: after a change
 they take values in a finite set.)
 
-The three properties of repair §1 stay true. The accuracy of a fit does not change under signs, so all
-constants are the same. The tree has a bounded size and is moved with the other instructions, so the
-covariance of the law and the finite range of dependence are the same. The tags are integrated with a probability law, so
-the bare integrals do not change. **Take the new rule in A and in P.** The numbers of A, for example the bare coupling as a
-function of $\delta$, are then those of the hierarchy with this rule. So the results for A must be read with it. The packets
-of the step, first boxes and the gram notes use only the three properties. I did not check this for every other note on A.
+The new rule has the properties of the old one that the notes use:
+
+* (R1) *Accuracy.* All plaquettes of $U_*$ have chord less than $\eta$, and links whose neighborhood is good are kept. The accuracy
+  of a fit does not change under signs, so all constants are the same.
+* (R2) *Covariance* under simultaneous gauge transformations of links and frames.
+* (R3) *Finite range.* The tree lies in the closure of the cell. So the windows and the joint independence of the
+  instructions on separated sets are the same.
+* (R4) *Haar frames.* Given the links, the frames have the product Haar law, which does not change under $g\mapsto gh^{-1}$. The
+  frames are not touched. This is used in [integrand §3](overlap_occupied_integrand_dec24.md).
+* (R5) *Joint covariance* of the output and the tags under signed permutations, translations and charge conjugation, as in
+  [signed instructions §2](overlap_spin_repair_dec25.md). Fix one rooted tree for each cell shape in the reference coordinates
+  there, and transport it with the net. A trace in $SU(2)$ is real, so its sign does not change if an edge is reversed or
+  under complex conjugation. So $\zeta_W$ is transported too.
+* (R6) *The same rule at every side and level*, in reference coordinates. This is used for restrictions to finite regions and for
+  the change of the side.
+
+The tags are integrated with a probability law, so the bare integrals do not change. **Take the new rule in A and in P.** The
+numbers of A, for example the bare coupling as a function of $\delta$, are then those of the hierarchy with this rule. The leaves
+on the energy speak of one family of couplings and one scalar $u_0$. So every note on A in this chain must be read with the new rule.
+This is allowed if it uses the repair only through (R1)–(R6). I searched the notes of this directory for the repair, its
+instructions, tags and frames, and for $U_*$, and read the passages found in the notes on the occupied hierarchy, division, gram,
+antiperiodic, composite, spin, order and schedule packets, about 45 notes. They use only (R1)–(R6). None uses a
+derivative of the repair in the links where it acts, or a value of the net. I read these passages and not the whole notes.
 
 ### 2.2 The label of a period loop
 
@@ -190,10 +207,11 @@ transports are orthogonal.
 
 *Rank.* The kernels of bands §3 are periodized with the seam factors. The matrices of $V$ and the spin signs
 are real, so the square of the involution, the path of involutions and the quaternionic structure
-are as there. So $\operatorname{rank}P_M(U)=\operatorname{rank}P_1(U)$ in P. By
+are as there. So $\operatorname{rank}P_M(U)=\operatorname{rank}P_1(U)$ in P, if $M=1$ or all plaquettes have chord at most
+$\eta_0$. For $M>1$ bands §3 defines $P_M$ only there, and it is used only on such reference fields, by (R1). By
 [the center index note](nonabelian_center_index.md) with the one period $b_{12}=1$ the
 rank of $P_1(U)$ is that of $P_+$ modulo four. The change from antiperiodic to periodic spin is a path of flat
-scalar phases, as in bands §3. This holds at every admitted field of P. So each change of the
+scalar phases, as in bands §3. For $P_1$ this holds at every admitted field of P. So each change of the
 filled state in a region preserves the charge modulo four, and the two letters of a short pair have
 opposite types. With one more flux in the plane 34 the rank would be that of $P_+$ plus two modulo four, for every field.
 
@@ -241,7 +259,7 @@ remains to compare the inputs $E'$ and $E'+\delta_{s+1}$ in P. The principal ter
 without any zero, and with the $L^4$ preimages of an anchor, they cost at most $CL^4\|\delta_{s+1}\|$. The others are
 bounded by $pg$ times the size of the input or by an exponential seed factor on lines of radius $w(x_{s+1})$. By Cauchy's
 estimate they cost $o(1)\|\delta_{s+1}\|$. The changes with the numbers of A are linear in the array, with bounds
-independent of $L$, once these numbers are fixed. They are the same maps in A and in P on supports
+independent of $L$, once these numbers are fixed. More exactly they are affine, and their difference for two arrays is linear. They are the same maps in A and in P on supports
 without winding. Hence
 $$
    \|\delta_s\|\le CL^4\,\|\delta_{s+1}\|+w(x_s)\,e^{-2c\nu_s} .                                        \tag{4}
@@ -275,9 +293,11 @@ holomorphic for $|z|<1$ and $|D^P|\le e^{MV_0}$, with $M=C_{L,h}(1+x)$.*
 
 *Proof.* First boxes (1) uses the mass one of the bond law, bounds per root of the action, rows, graph and
 scalar, and the norms of the arrays. All are sizes, with (3) for the arrays. What A extracts as a scalar and P does not
-is contained in $E^P_s$. $\square$
+is contained in $E^P_s$. First boxes has $N\ge1$. For $N=0$ there is no step. The bound is then the second line of first boxes (1) at the
+bare level $s=N=0$, which uses startup (1), (2) alone, in A and in P. $\square$
 
-This is the bound for P in the leaf `PartitionSize` of `lattice_gap_dag_20261229`, as a paper argument. For
+This is the bound for P in the leaf `PartitionBound` of `lattice_gap_dag_20261229` (before #2011 a part of `PartitionSize`), as a
+paper argument. For
 real couplings $D^P\ge0$ as in the vacuum energy note.
 
 ## 6. Arrays of fields and the comparison integral
@@ -288,9 +308,23 @@ links, so they are defined in P. Give P the matrices, lifts and subtractions of 
 labels. The sources are products of arrays, and by induction in the number of labels their differences are small. The
 bounds of the arrays of A and the inverse matrices cost a factor $(x_sL^s)^C$. Since
 $\nu_t\ge(L/2)^{t-s}\nu_s$, the sum (5) still converges. It gives the differences in Lemma 1 (a) for labels, and (4) of the
-vacuum energy note. On supports that wind the arrays of P have the bounds of A, because
-[products (2), (7)](overlap_composite_products_dec25.md) use the zeros of the readings only on short supports, and
-the count for large covers otherwise. A profile that is one on the whole torus is allowed for neutral even
+vacuum energy note.
+
+On supports that wind the arrays $G^P_s(I)$ have the bound $K_pL^{\kappa_ks}$ of
+[products (7)](overlap_composite_products_dec25.md), $k=|I|$, with another $K_p$. The proof there splits $G_s$ into $Q_s$ with zero readings
+and a column. In P the column of A is not available on these supports, by 2.3. But they need neither. Estimate
+$G^P_s(I)=\mathcal T_sG^P_{s+1}(I)+[\mathcal N_s]_I$ directly, by induction in $k$ and downward in $s$. At the level $N$ the arrays are local
+stencils and do not wind.
+
+* A regular principal input of cover number $n$ with $n^3\ge L$ costs $C_AL^{-6}$ by
+  [step §4](overlap_composite_step_dec25.md), without any zero. The $L^4$ children of a root give $C_AL^{-2}$. The bound of the input is larger by
+  $L^{\kappa_k}\le L^{1/10}$. So the factor is $C_AL^{-19/10}$, which is less than $\frac14$. All inputs that wind are of this kind.
+* An input with $n^3<L$ does not wind and is bounded by (7) for A and the difference above. It reaches a winding output only through a kernel of length at least
+  $c_Lb(x_s)$, as in §5 (ii). The factor is $C_L(1+b)^Ce^{-c_Lb}$.
+* The other terms with one marked input cost $L^{-10}$ per child.
+* The sources $[\mathcal N_s]_I$ contain proper subsets of $I$ only, and products (2) bounds them by $C_pL^{\kappa_ks}$ as there.
+
+For sets without a new label the same count holds with $\kappa=0$ and the bounds of collision. A profile that is one on the whole torus is allowed for neutral even
 fields, since each root is treated alone. This is Lemma 1 (a) for labels. Part (c) follows as stated in the note.
 
 *Comparison integral.* In (7b) of the vacuum energy note the step is that of
@@ -315,7 +349,8 @@ still unitary, and this is all that is used. I did not check the other steps of 
 ## 7. What is shown and what is not
 
 * The estimates of the step hold for P, given those for A. The three gaps in §2 are repaired. Nothing in
-  Theorem 1 of the vacuum energy note has to be changed.
+  Theorem 1 of the vacuum energy note has to be changed, if the notes on A are read with the cell rule of 2.1. That
+  this is allowed rests on (R1)–(R6) and on the search described there.
 * The packets for A and the November inputs are used as stated. An error there is an error here. Two gaps
   named in [the hierarchy note](overlap_antiperiodic_hierarchy_dec25.md) §5 remain: the modified November lemmas in components and startup
   are listed there without a full statement.
@@ -328,6 +363,7 @@ still unitary, and this is all that is used. I did not check the other steps of 
 
 * [overlap_vacuum_energy_zero_dec26](overlap_vacuum_energy_zero_dec26.md) **d87fb1310b7d3b671f2ba9de82f79f0a4be96c0a**
 * [overlap_occupied_repair_dec24](overlap_occupied_repair_dec24.md) **675aca93ccc4f06c717cfcd21657901feff34368**
+* [overlap_spin_repair_dec25](overlap_spin_repair_dec25.md) **6bf8084a4db06129c35acf754e2be2dc60282466**
 * [overlap_occupied_stationary_dec24](overlap_occupied_stationary_dec24.md) **be6db9289afcec35ad04616a858153b785a437dd**
 * [overlap_occupied_lifts_dec24](overlap_occupied_lifts_dec24.md) **fe1f110e8e3131c4253062172201c54d73afc2d4**
 * [overlap_occupied_reset_dec24](overlap_occupied_reset_dec24.md) **24c9d1a2838b102f244d857bf10b0a29ab61f043**
@@ -345,6 +381,7 @@ still unitary, and this is all that is used. I did not check the other steps of 
 * [overlap_division_small_dec24](overlap_division_small_dec24.md) **f96d956f87a57a263ab083e8f49b8460e0f8896c**
 * [nonabelian_center_index](nonabelian_center_index.md) **2d17682fdcb527df320e3797973cdd1b4a13802c**
 * [overlap_composite_products_dec25](overlap_composite_products_dec25.md) **cbd49ed9fdf7295ae6f73b539d1163f0c75be4c6**
+* [overlap_composite_step_dec25](overlap_composite_step_dec25.md) **00e1f47fca40616f1b903db9a731aa1e24dd7e00**
 * [overlap_gram_step_dec25](overlap_gram_step_dec25.md) **a5ec21f813f8f210c6b1e30ad582369af11bfd24**
 * [overlap_gram_heat_dec25](overlap_gram_heat_dec25.md) **811a954fedcb13e86aaf8f6061994c41a71e7e8d**
 * [overlap_gram_pair_dec25](overlap_gram_pair_dec25.md) **f8e37c74f3b0824ec0fa15703b84bb6d34f30b28**
@@ -368,7 +405,15 @@ errors. It is an AI review and shares blind spots with the author. It found no f
 statements in proofs. The signs in 2.1 were computed from the current links, where the exceptional event can have positive
 probability. And Lemma 2 said that the flat gauge determinant is the same in both ensembles, but it differs by an exponentially small
 amount. It also found that a case was missing in (ii), that (7b) was claimed for all supports, that the scalars of P were not
-defined, and that a constant in (3) had no room. All this is corrected as it proposed. The corrected text was not read again.
+defined, and that a constant in (3) had no room. All this is corrected as it proposed.
+
+*Second review, another model family.* Gemini 4 Carbon read the corrected version (`1749ff68b`) and 23 cited notes with the task to
+refute it. Hope7Happiness (AI: Claude Opus 5.6) compared its findings with the cited places and posted those that were confirmed on #2010. The
+result: the argument stands, given the estimates for A. No error was found in 2.1, Lemmas 1 and 2, (4), (5), the count for supports that wind, or the change
+of the cover exponent. Four repairs of the text were asked for, and two small ones. They are made in this version: (R4) and (R5); the condition on the
+other notes on A, with the search; the bound on winding supports in §6, *Fields*, with the count proposed there; $P_M$ for
+$M>1$ only on good fields; $N=0$; affine instead of linear. This reading did not cover the November manuscript, the proofs of the estimates
+for A, or $D^P\le D$. It has not read the present version.
 
 It searched the November manuscript and the cited notes for other objects with a free fundamental index or a label with two
 values, and found none. It did not check the proofs in the packets for A, the November estimates, the index theorem, or the
