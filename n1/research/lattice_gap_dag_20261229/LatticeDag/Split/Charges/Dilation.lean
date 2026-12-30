@@ -27,7 +27,7 @@ beside a family of words whose numbers cancel and which sees only fields of dime
 which is zero beside one other field, since fields have mean zero. It is linear in `u`. The flux of `Θ` itself moves `u` from 0 to the other points of its support. `Δu` is even, because `Θ` is even
 and a label is determined by its two-point functions.
 It is used in place of the leaf `Decay.DilationFluxHalf`: OA `overlap_supercharge_algebra_dec25.md` Lemma 3 (24) with `A = 1`, `b = 0`, where the note also computes `Δ = 3 + n` with `n² = 0`. -/
-def LinearDilation : Prop := ∀ (T : Theory) (K : Ker T.L) (ω : Word T.L → ℂ), NeutralExp.Base T → Clauses T K → Rep K ω → Local T ω →
+def LinearDilation : Prop := ∀ (T : Theory) (K : Ker T.L) (ω : Word T.L → ℂ), NeutralExp.Base T → Clauses T K → Rep K ω → WardLabels.Local T ω →
   (∀ V, (∀ (W : T.L) (g h : Test), SepA [g, h] → ω [(V, g), (W, h)] = 0) → V = 0) → SharpRemainder T ω 6 8 14 →
   (∀ ν, Ward T ω (fun μ => T.Θ μ ν) (T.der ν)) → (∀ ν, ∑ μ, T.der μ (T.Θ μ ν) = 0) → ∑ μ, T.Θ μ μ = 0 → (∀ μ ν, T.Θ μ ν ∈ T.dim 8 ∧ T.par (T.Θ μ ν) = T.Θ μ ν) →
   ∃ Δ : Module.End ℂ T.L, ∀ u ∈ T.dim 6, T.par u = u → Δ u ∈ T.dim 7 ∧ T.par (Δ u) = Δ u ∧ Dilates T ω u (Δ u)
