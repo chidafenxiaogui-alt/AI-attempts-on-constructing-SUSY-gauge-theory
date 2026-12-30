@@ -58,6 +58,30 @@ OA is `n1/research/overlap_adjoint_20261205/`, MG is `n1/research/mass_gap_20261
 `freeM` is one fixed Lean object: the free gluons and gluinos of `SU(2)`, their invariant polynomials, rotations and free supercharges. A second reader compared it with the notes by exact computations: jets, both signs of the contractions,
 the propagator, the order in the shell and the numbers of fields agree. The reader found one defect, now repaired: the cutoffs were not known to be radial. One difference is intended: `Low N` has the fields of both parities, as `Theory.dim N`.
 
+## The lattices of the notes are fixed
+
+`final_of_lattices` (`Split/Root.lean`) is `final_of_small` for the lattices that the notes use (OA Occupied trajectory §1): periods `3^i`, spacings `1 / (32 · 3^j · 3^(l N))`, where
+`L = 3^l`; and the first spacing `a₀` of the estimates is one of the numbers `1 / (32 · 3^r)`. `j` and `l` are free, because the notes take them large. Then (`Split/Lattice.lean`)
+
+- `Grid` is a theorem (`ExplicitLattice.grid`), also after periods and cutoffs were dropped (`ExplicitLattice.sub`);
+- the clauses `side` and `size` of `TwoBoxes` are theorems (`Lattices.twoBoxes`), with `k = l K`;
+- the third clause is the leaf `CouplingShift`: the bare coupling of the box `(i + l K, N)` at `δ` is that of `(i, N + K)` at some `δ'` with `δ - C₁ ≤ δ' ≤ δ`.
+
+The bare coupling is not given by a formula. In the notes it solves a condition in each box, and `CouplingRate` and `CouplingShift` are estimates for that solution.
+No leaf excludes these lattices: the other leaves speak about periods and spacings only in premises, or for all large periods.
+
+## The partition functions on the disk are formulas
+
+`Disk` has the continuations `F`, `FP` as data. `final_of_lattices` asks what they are in the notes (`Formulas`, `Split/Partition.lean`): `F(δ) = e^{-W(δ)} Z_A(b(δ))` and the same for P, where `Z_A`, `Z_P` are the
+lattice integrals at a complex bare coupling and `W` is the scalar `u₀`, holomorphic on the disk (OA First boxes §1, after (1): "The densities, scalars and integrals in (1) are holomorphic in the displacement on the disk").
+Then `PartitionSize` follows from
+
+- `PartitionHolomorphic`, **routine and closed**: both integrals are entire functions of the bare coupling, on every finite lattice;
+- `PartitionBound`, physics: `‖F‖, ‖FP‖ ≤ e^(M L⁴)` on the disk, with one `M` for all periods and cutoffs;
+- `CouplingRate`, unchanged: it contains that the bare coupling is holomorphic.
+
+**Count for `final_of_lattices`:** 81 leaves. 40 need physics (`CouplingShift` for `TwoBoxes`, `PartitionBound` for `PartitionSize`), 2 are mixed, 39 are routine (`Grid` is proved, `PartitionHolomorphic` is new).
+
 ## The limit theories are constructed
 
 `final_of_core` has the limit theories `P.limit` as data, with three conditions about them: `Chosen` (they are the reconstructed ones), `Named` (their currents and charges are the named lattice fields), and
