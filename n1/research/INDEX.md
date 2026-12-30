@@ -592,6 +592,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_invariant_closure_20261230`](overlap_invariant_closure_20261230) | 29 | Weak and strong closure of the compressed local algebra |  |
 | [`n1/research/overlap_invariant_lift_20261230`](overlap_invariant_lift_20261230) | 33 | The isometric lift from the invariant space |  |
 | [`n1/research/overlap_local_commutant_20261230`](overlap_local_commutant_20261230) | 20 | Scalar weak commutant in a vacuum sector |  |
+| [`n1/research/overlap_local_cyclicity_20261230`](overlap_local_cyclicity_20261230) | 88 | Local polynomial density from Euclidean word tests |  |
 | [`n1/research/overlap_mixed_abelian_20261230`](overlap_mixed_abelian_20261230) | 36 | Local compression and the abelian weak commutant |  |
 | [`n1/research/overlap_mixed_weak_forms_20261230`](overlap_mixed_weak_forms_20261230) | 22 | From weak forms to the common smooth domain in a mixed vacuum |  |
 | [`n1/research/overlap_november_step_review_20261229`](overlap_november_step_review_20261229) | 3 | The adapted November integration step, read against the source |  |
@@ -628,6 +629,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_sector_operators_20261230`](overlap_sector_operators_20261230) | 85 | Operators and positive functionals in a mixed vacuum |  |
 | [`n1/research/overlap_sector_spectrum_20261230`](overlap_sector_spectrum_20261230) | 164 | Central spectrum, chiral integrals and the sector rank test |  |
 | [`n1/research/overlap_sector_values_20261230`](overlap_sector_values_20261230) | 107 | Vacuum purity and chiral moments |  |
+| [`n1/research/overlap_smooth_slabs_20261230`](overlap_smooth_slabs_20261230) | 36 | Reconstructing fields with a sequence of smooth slab maps |  |
 | [`n1/research/overlap_spacetime_mixing_20261230`](overlap_spacetime_mixing_20261230) | 45 | Spacetime mixing and clustering of local field products |  |
 | [`n1/research/overlap_spectrum_condition_20261230`](overlap_spectrum_condition_20261230) | 24 | The forward spectrum condition from the mixed charge algebra |  |
 | [`n1/research/overlap_spinor_trace_recovery_20261230`](overlap_spinor_trace_recovery_20261230) | 39 | Stress traces, symmetry and conservation from the two spinor traces |  |
