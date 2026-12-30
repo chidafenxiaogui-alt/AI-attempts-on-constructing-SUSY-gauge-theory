@@ -20,11 +20,14 @@ a complex disk. For closed leaves no data occur. `DATA.md` says which data to us
 | `Chessboard` | `FieldLeaves.chess` | `FieldNodes.Chessboard P E` | none |
 | `FluxAtRealTime` | `ClosedPart.real` | `Energy.FluxAtRealTime` | none |
 | `PartitionSize` | `Energy.CoreLeaves.size` | `Energy.PartitionSize S` | none |
+| `PartitionBound` | `Energy.FamilyEstimates.bound` (in place of `PartitionSize`, `final_of_lattices`) | `Energy.PartitionBound S` | none |
+| `PartitionHolomorphic` | `hol` of `final_of_lattices` | `Energy.PartitionHolomorphic` | none |
 | `OnePoint` | `Energy.CoreLeaves.point` | `Energy.OnePoint S` | none |
 | `TwistBound` | `Energy.CoreLeaves.twist` | `Energy.TwistBound S` | none |
 | `SmallBoxes` | `Energy.CoreLeaves.small` | `Energy.SmallBoxes S k` | none |
 | `CouplingRate` | `Energy.CoreLeaves.coupling` | `Energy.CouplingRate S` | none |
 | `TwoBoxes` | `Energy.CoreLeaves.boxes` | `Energy.TwoBoxes fam k K C₁` | none |
+| `CouplingShift` | `Energy.FamilyEstimates.shift` (in place of `TwoBoxes`, `final_of_lattices`) | `Energy.CouplingShift fam l K C₁` | none |
 | `EnergyGrowth` | `Energy.CoreLeaves.growth` | `Energy.EnergyGrowth S` | none |
 | `EnergyNonneg` | `Energy.CoreLeaves.sign` | `Energy.EnergyNonneg S` | none |
 | `FluxNonneg` | `FamilyClosed.flux` | `Energy.FluxNonneg` | none |
