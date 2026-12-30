@@ -70,6 +70,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/lean_h1_stress_errors_20261230`](lean_h1_stress_errors_20261230) | 21 | Three noisy stress readings or their three cumulative totals |  |
 | [`n1/research/lean_h1_vacuum_identification_20261230`](lean_h1_vacuum_identification_20261230) | 30 | Vacuum identification of local point fields |  |
 | [`n1/research/lean_h1_vacuum_stress_20261230`](lean_h1_vacuum_stress_20261230) | 21 | One vacuum measurement per radius for the stress normalization |  |
+| [`n1/research/lean_stress_local_words_20261230`](lean_stress_local_words_20261230) | 30 | Reading stress translations from a countable Euclidean window |  |
+| [`n1/research/lean_stress_window_errors_20261230`](lean_stress_window_errors_20261230) | 20 | Finite lattice readings at each scale for the stress translation test |  |
 | [`n1/research/limit_form_bounded_20261230`](limit_form_bounded_20261230) | 5 | A limit of energy-bounded forms is energy-bounded |  |
 | [`n1/research/limit_form_general_20261230`](limit_form_general_20261230) | 5 | Limit of energy-bounded forms: general functional-analysis subset |  |
 | [`n1/research/mass_gap_20261227`](mass_gap_20261227) | 15 | Xu's mass gap argument and our construction |  |
@@ -510,7 +512,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/october_ym_majorana_20261124`](october_ym_majorana_20261124) | 14 | Wilson B08: Opposite frequency-filtered Ward signs at the physical cut | #53 |
 | [`n1/research/one_renormalization_20261230`](one_renormalization_20261230) | 3 | One renormalization for the fields of all dimensions |  |
 | [`n1/research/openai_november_reproduction_20261201`](openai_november_reproduction_20261201) | 37 | Adjoint overlap C01: all-admitted gap for the actual first physical blocking |  |
-| [`n1/research/overlap_adjoint_20261205`](overlap_adjoint_20261205) | 8528 | Adjoint overlap: a complete positive finite Majorana measure and its remaining massless suppliers |  |
+| [`n1/research/overlap_adjoint_20261205`](overlap_adjoint_20261205) | 8530 | Adjoint overlap: a complete positive finite Majorana measure and its remaining massless suppliers |  |
 | [`n1/research/overlap_bf_quadratic_jets_20261229`](overlap_bf_quadratic_jets_20261229) | 16 | Quadratic BF operators and the two physical charge coefficients |  |
 | [`n1/research/overlap_connected_scalar_and_chiral_windows_20261230`](overlap_connected_scalar_and_chiral_windows_20261230) | 66 | Connected scalar tails and chiral windows in the adjoint overlap construction |  |
 | [`n1/research/overlap_construction_lean_coverage_20261230`](overlap_construction_lean_coverage_20261230) | 8 | Construction Lean Coverage Map |  |
@@ -702,6 +704,10 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source82_20261230`](post100_actual_physical_source82_20261230) | 3 | Fixed-period finite-word convergence and canonical quaternionic phase |  |
 | [`n1/research/post100_actual_physical_source83_20261230`](post100_actual_physical_source83_20261230) | 8 | Fixed-period joint source line, complete positive label tails and common ambient |  |
 | [`n1/research/post100_actual_physical_source84_20261230`](post100_actual_physical_source84_20261230) | 22 | Exact 4.32 weighted owner contraction and finite source switch |  |
+| [`n1/research/post100_actual_physical_source85_20261230`](post100_actual_physical_source85_20261230) | 9 | Actual local spacelike graph boundary, buffered slab dual and selector witness |  |
+| [`n1/research/post100_actual_physical_source86_20261230`](post100_actual_physical_source86_20261230) | 9 | Actual averaged scalar, microscopic translation core and primitive tube |  |
+| [`n1/research/post100_actual_physical_source87_20261230`](post100_actual_physical_source87_20261230) | 25 | Native physical rows, global all-weight Ward identities and complex owner prices |  |
+| [`n1/research/post100_actual_physical_source88_20261230`](post100_actual_physical_source88_20261230) | 21 | Actual upstream translation Ward, mixed-phase canonical history and native carry binding |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
@@ -722,7 +728,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_pr1785_review`](post100_pr1785_review) | 4 | Exact conditional joint endpoint spectral weights and original-measure intake |  |
 | [`n1/research/post100_pr1788_review`](post100_pr1788_review) | 10 | Exact reviewed center-sector finite supplier intake |  |
 | [`n1/research/quartic_20261123`](quartic_20261123) | 15 | Fourth-order SYM: an exact matching result and a joint-blocking construction | #2, #3 |
-| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 218 | Reconstruction leaves |  |
+| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 325 | Reconstruction leaves |  |
 | [`n1/research/schwartz_kernel_20261230`](schwartz_kernel_20261230) | 30 | Three standard facts about Schwartz functions: products are total, the kernel theorem, and pairs with zero der |  |
 | [`n1/research/sector_charges_20261230`](sector_charges_20261230) | 9 | The supersymmetry charges of almost every sector |  |
 | [`n1/research/sector_root_20261230`](sector_root_20261230) | 8 | The square root of the weight of a set of sectors |  |
@@ -784,6 +790,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/transport_bounds_20261216`](transport_bounds_20261216) | 86 | Overlap contact bounds at every fixed order and Wilson sources at the one-loop edge |  |
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
 | [`n1/research/ultraviolet_20261123`](ultraviolet_20261123) | 13 | Further ultraviolet and positivity estimates | #5 |
+| [`n1/research/ward_real_time_20261230`](ward_real_time_20261230) | 19 | The Ward identity at real time |  |
 | [`n1/research/wilson_bare_coupling_window`](wilson_bare_coupling_window) | 3 | A thermal Wilson low-band estimate at a fixed multiple of the squared bare coupling | #61, #64, #66, #76, #81, #86, #89, #97, #100, #105 |
 | [`n1/research/wilson_compact_ward_root`](wilson_compact_ward_root) | 15 | A simple zero of the compact Wilson supercurrent Ward mass | #81, #86, #89, #97, #100, #105 |
 | [`n1/research/wilson_local_gauge_marginal`](wilson_local_gauge_marginal) | 4 | A local positive gauge action for the full Wilson marginal on a bare-mass interval | #66, #76 |
