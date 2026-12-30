@@ -33,6 +33,17 @@ The gluino mass is exactly 0 on each lattice here, as in the notes and in the ar
 `FreeLimitLevel` stays in the list on purpose: its only use, the node `NullFields`, would also follow from `ShortDistanceFrame` and a finite statement that is not proved here (`LabelCount`: modulo the free null labels there are, up to each dimension, at most as many labels as free invariant polynomials).
 The note goes the other way and proves the frame FROM the free limit (Field equations, Theorem 1; Symmetry, Theorem 3), so that exchange would shorten the list and hide what has to be proved first.
 
+**Three leaves in a weaker form.** `final_of_open_weak` and `final_of_massless_weak` (`LatticeOpen/Weaker.lean`) are the same theorems with `WeakEstimates` in place of `FamilyEstimates`.
+The number of open leaves is the same, 35 and 34. Three of them ask for less, by lemmas of [`mass_gap_u19_physical_sector_20261230`](../mass_gap_u19_physical_sector_20261230) (#2057):
+
+| Leaf | Weaker form | What is no longer asked |
+|---|---|---|
+| `TwistBound` | `TwistDense` | only the couplings of a dense subset |
+| `SmallBoxes` | `SmallEach` | no bound uniform in the coupling or the cutoff: one for each box and coupling, for all fine lattices |
+| `CouplingShift` | `ShiftBounds` | two inequalities between bare couplings, no solution of an equation |
+
+With the other leaves the two versions are equivalent (`weak_iff`). A proof may use either form.
+
 The number is not a measure of difficulty: the leaves are unequal, and one estimate often settles several of them.
 
 The theorem has other hypotheses, which are choices and no leaves. They fix the lattices, the partition functions on the complex disk and the range of the coupling. For almost every coupling they also ask
