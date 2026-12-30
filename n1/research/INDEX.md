@@ -456,6 +456,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u15_localized_same_P_BPS_reference_20261229`](mass_gap_u15_localized_same_P_BPS_reference_20261229) | 8 | A localized four-mode smooth-reference candidate for U15/U17 (944) |  |
 | [`n1/research/mass_gap_u18_actual_selected_E4_application_dec29`](mass_gap_u18_actual_selected_E4_application_dec29) | 10 | U18 actual selected E4 application |  |
 | [`n1/research/mass_gap_u19_cross_family_decision_20261230`](mass_gap_u19_cross_family_decision_20261230) | 3 | U19 cross-family review of the lattice limit and sector interface |  |
+| [`n1/research/mass_gap_u19_physical_sector_20261230`](mass_gap_u19_physical_sector_20261230) | 76 | One pure sector from the massless adjoint overlap lattice, conditional on physical estimates |  |
 | [`n1/research/mass_gap_u1_1589_claude_reviews_20261229`](mass_gap_u1_1589_claude_reviews_20261229) | 21 | Reviews of the U1 packets of PR #1589 from a second model family |  |
 | [`n1/research/mass_gap_u1_1589_reviewed_three_packets_20261229`](mass_gap_u1_1589_reviewed_three_packets_20261229) | 3 | PR #1589 first three reviewed source packets, no grade |  |
 | [`n1/research/mass_gap_u1_1589_six_exact_root_replay_20261230`](mass_gap_u1_1589_six_exact_root_replay_20261230) | 7 | PR #1589: independent exact-source six-package Lean replay receipt |  |
@@ -637,6 +638,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_spacetime_mixing_20261230`](overlap_spacetime_mixing_20261230) | 45 | Spacetime mixing and clustering of local field products |  |
 | [`n1/research/overlap_spectrum_condition_20261230`](overlap_spectrum_condition_20261230) | 24 | The forward spectrum condition from the mixed charge algebra |  |
 | [`n1/research/overlap_spinor_trace_recovery_20261230`](overlap_spinor_trace_recovery_20261230) | 39 | Stress traces, symmetry and conservation from the two spinor traces |  |
+| [`n1/research/overlap_step16_lean_20261230`](overlap_step16_lean_20261230) | 56 | Step16: native Lean Fourier/Schwartz and prescribed-contact interface |  |
 | [`n1/research/overlap_stress_translation_20261230`](overlap_stress_translation_20261230) | 34 | Translating every field with the localized stress tensor |  |
 | [`n1/research/overlap_stress_translation_independent_scope_20261230`](overlap_stress_translation_independent_scope_20261230) | 2 | Exact independent conditional stress translation intake |  |
 | [`n1/research/overlap_translation_core_20261230`](overlap_translation_core_20261230) | 24 | A common core for all polynomials in the translation generators |  |
@@ -720,6 +722,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source92_20261230`](post100_actual_physical_source92_20261230) | 14 | Strict actual native stored-face, owner energy and fine-seed reserve receivers |  |
 | [`n1/research/post100_actual_physical_source93_20261230`](post100_actual_physical_source93_20261230) | 31 | Strict actual native local owner six-row reserve |  |
 | [`n1/research/post100_actual_physical_source94_20261230`](post100_actual_physical_source94_20261230) | 40 | Actual original native owner and compulsory scalar assembly |  |
+| [`n1/research/post100_actual_physical_source95_20261230`](post100_actual_physical_source95_20261230) | 20 | Strict native actual affected-source and compulsory owner follow-up |  |
+| [`n1/research/post100_actual_physical_source96_20261230`](post100_actual_physical_source96_20261230) | 18 | Original fixed positive probe index, growing source and minority excess estimates |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
