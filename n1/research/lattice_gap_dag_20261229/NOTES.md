@@ -105,6 +105,6 @@
 - `LorentzFixed` has the weakest support among the sector leaves: it is false without locality.
 - Satisfiability is argued least well for `SameExpansion` and `NullInP`.
 - `PartitionSize` for the twisted boundary condition: the note says that the packets of the periodic case apply again and does not go through them.
-- `FluxFormula`: at a fixed period the label of the current may depend on the cutoff. The parts are in the notes: the labels converge first in the cutoff at each period, then in the period (`overlap_schedule_older_fields_dec26.md`, Theorem 2, proof (a)), and `overlap_trace_action_dec26.md` has the limit in the cutoff. That they together give this one formula is not written.
+- `FluxFormula`: at a fixed period the label of the current may depend on the cutoff. The parts are in the notes: the labels converge first in the cutoff at each period, then in the period (`overlap_schedule_older_fields_dec26.md`, Theorem 2, proof (a)), and `overlap_trace_action_dec26.md` has the limit in the cutoff. That they together give this one formula is not written. Written since then in OA `overlap_flux_fixed_period_dec30.md` (#1999), on a selection of cutoffs first and of periods second; `Choice` allows it.
 - Leaves without a paper proof are listed at the top of `WANTED.md`.
 - The upper and lower bound of the magnetic pair in the notes depends on estimates of November that were not checked again.
