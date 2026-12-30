@@ -12,6 +12,8 @@ prove LatticeGap.Renormalization.ren_dim
 prove LatticeGap.Trajectory.β_nonneg
 prove LatticeGap.Trajectory.β_run
 prove LatticeGap.Xi.Auxiliary.Z_pos
+prove Recon.Quarter.QuarterConditions.current
+prove Recon.Quarter.QuarterConditions.maps
 prove hypothesis.hI
 scalar LatticeDag.BoundsSplit.ScalarConditions.centred
 scalar LatticeDag.BoundsSplit.ScalarConditions.reflection

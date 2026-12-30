@@ -6,36 +6,38 @@ Hope7Happiness, operator. Claude (Anthropic, Opus 5.6), author. December 2026 UT
 `LatticeOpen.final_of_massless` (`LatticeOpen/Massless.lean`) proves `LatticeGap.Final` from the leaves that have no proof yet. Every proved leaf of
 [`lattice_gap_dag_20261229`](../lattice_gap_dag_20261229) is filled in by its theorem, whoever proved it. It uses only `propext`, `Classical.choice` and `Quot.sound`.
 
-**33 leaves are open.** They are fields of two hypotheses. **They are not all that has to be proved**: whoever supplies the data also proves the [conditions inside the data types](#conditions-inside-the-data-types).
+**32 leaves are open.** They are fields of two hypotheses. **They are not all that has to be proved**: whoever supplies the data also proves the [conditions inside the data types](#conditions-inside-the-data-types).
 
 - 8 about the family of couplings, the fields of `LatticeDag.Energy.FamilyEstimates`;
-- 25 about one programme, the fields of `LatticeOpen.MasslessLeaves` (24 of them in `CommonLeaves`, `LatticeOpen/Leaves.lean`), grouped as in [`CORE.md`](../lattice_gap_dag_20261229/CORE.md).
+- 24 about one programme, the fields of `LatticeOpen.MasslessLeaves` (23 of them in `CommonLeaves`, `LatticeOpen/Leaves.lean`), grouped as in [`CORE.md`](../lattice_gap_dag_20261229/CORE.md).
 
 | Group | Open leaves |
 |---|---|
 | 1. Size of correlation functions on the large torus | `FilledCellsO`, `ManyFieldsO`, `ReflectionPositiveO` |
 | 2. Ordinary polynomials | the clause `zero` of `Contact` (`contactZero`) |
-| 3. Derivatives, field equations, rotations | `Derivatives`, `FieldEquations`, `WordRotationO`, `RotationsOnLabels` |
+| 3. Derivatives, field equations, rotations | `Derivatives`, `FieldEquations`, `WordRotationO`, `LatticeRotations` |
 | 4. The vacuum energy is zero | `PartitionBound`, `OnePoint`, `TwistBound`, `SmallBoxes`, `CouplingRate`, `CouplingShift`, `EnergyGrowth`, `EnergyNonneg`, `FluxFormulaHalf` |
 | 5. Short distances | `FreeLimitLevel`, `SectorFreeLimit`, `ShortDistanceFrame`, `RunningWitness`, `ExpansionBound` |
-| 6. Charges | `WardBesideHalf`, `StressWard`, `CurrentSpinHalf`, `RSquareHalf`, `HalfMultiplet`, `LatticeCharge` |
+| 6. Charges | `WardBesideHalf`, `StressWard`, `RSquareHalf`, `HalfMultiplet`, `LatticeCharge` |
 | 7. The small torus | `TwistedPair`, `PeriodicEstimate`, `PeriodicDerivative`, `NullInP`, `SameExpansion` |
 
 The gluino mass is exactly 0 on each lattice here, as in the notes and in the article #2008 (the choice `Massless`, which can always be made: `massless_atMassZero`).
 
-**The second theorem, `LatticeOpen.final_of_open`** (`LatticeOpen/Final.lean`), has the same conclusion and allows a small positive gluino mass. It has 34 open leaves: `Contact` with both clauses in place of
-`contactZero`, and `MassComparisonO`. The other leaves are the same propositions. [`open.txt`](open.txt) lists these 34.
+**The second theorem, `LatticeOpen.final_of_open`** (`LatticeOpen/Final.lean`), has the same conclusion and allows a small positive gluino mass. It has 33 open leaves: `Contact` with both clauses in place of
+`contactZero`, and `MassComparisonO`. The other leaves are the same propositions. [`open.txt`](open.txt) lists these 33.
 
 `ChargesAct`, a leaf of the DAG package, is no hypothesis here: it follows from `ShortDistanceFrame`, which says that the charges tend to the free ones at short distance (`LatticeOpen/Act.lean`).
 `SmallCluster` is none either: it follows from `ExpansionBound` (`Recon.smallCluster`). `OrderedKernel` follows from the bounds, reflection positivity and `WordRotationO` (`Recon.orderedKernel`), so a proof of `WordRotationO` must not use it.
 `SquareNotClosed` follows from `ShortDistanceFrame` and finite facts about the free polynomials (`Recon.squareNotClosed`), so a proof of `ShortDistanceFrame` must not use the curl identity.
-**The count goes down, the physics does not.** The note proves this part of `ShortDistanceFrame` FROM `a > 0` (Supercharge action, Theorem 4), so whoever proves that leaf needs the content of `ChargesAct` first.
+`RotationsOnLabels` and `CurrentSpinHalf`, two leaves of the DAG package, are exchanged for one stronger leaf, `Recon.Quarter.LatticeRotations`: on labels, the quarter turns of the lattice act as `rot` does, up to labels with field 0.
+The exchange also brings two conditions on the data, `QuarterConditions` (table below). It proves none of the three leaves ([`LatticeRotations.md`](../reconstruction_leaves_20261230/leaves/LatticeRotations.md)).
+**The count goes down, the physics does not.** The note proves the part of `ShortDistanceFrame` used for `ChargesAct` FROM `a > 0` (Supercharge action, Theorem 4), so whoever proves that leaf needs the content of `ChargesAct` first.
 
 `FreeLimitLevel` stays in the list on purpose: its only use, the node `NullFields`, would also follow from `ShortDistanceFrame` and a finite statement that is not proved here (`LabelCount`: modulo the free null labels there are, up to each dimension, at most as many labels as free invariant polynomials).
 The note goes the other way and proves the frame FROM the free limit (Field equations, Theorem 1; Symmetry, Theorem 3), so that exchange would shorten the list and hide what has to be proved first.
 
 **Three leaves in a weaker form.** `final_of_open_weak` and `final_of_massless_weak` (`LatticeOpen/Weaker.lean`) are the same theorems with `WeakEstimates` in place of `FamilyEstimates`.
-The number of open leaves is the same, 34 and 33. Three of them ask for less, by lemmas of [`mass_gap_u19_physical_sector_20261230`](../mass_gap_u19_physical_sector_20261230) (#2057):
+The number of open leaves is the same, 33 and 32. Three of them ask for less, by lemmas of [`mass_gap_u19_physical_sector_20261230`](../mass_gap_u19_physical_sector_20261230) (#2057):
 
 | Leaf | Weaker form | What is no longer asked |
 |---|---|---|
@@ -45,7 +47,7 @@ The number of open leaves is the same, 34 and 33. Three of them ask for less, by
 
 With the other leaves the two versions are equivalent (`weak_iff`). A proof may use either form.
 
-**Positive masses.** `strictFinal_of_massless` (`LatticeOpen/Strict.lean`): the hypotheses of `final_of_massless`, with the same 33 leaves, also give `PositiveMass.StrictFinal`, that is `Final` with bare gluino mass
+**Positive masses.** `strictFinal_of_massless` (`LatticeOpen/Strict.lean`): the hypotheses of `final_of_massless`, with the same 32 leaves, also give `PositiveMass.StrictFinal`, that is `Final` with bare gluino mass
 `> 0` on every lattice, by [`mass_gap_d01_ordered_mass_comparison_20261230`](../mass_gap_d01_ordered_mass_comparison_20261230) (#2045). The theorem chooses this mass; it is not the prescribed mass of #1628.
 
 The number is not a measure of difficulty: the leaves are unequal, and one estimate often settles several of them.
@@ -57,13 +59,13 @@ So this proves no lattice estimate and no existence statement.
 
 ## Conditions inside the data types
 
-The review of #2071 pointed out that some data types contain quantitative conditions, which no list showed. [`conditions.txt`](conditions.txt) has all 71 propositions of this kind: the fields of the structures below the two theorems,
+The review of #2071 pointed out that some data types contain quantitative conditions, which no list showed. [`conditions.txt`](conditions.txt) has all 73 propositions of this kind: the fields of the structures below the two theorems,
 and the hypotheses `hK`, `h0`, `hI`, `cond`. `LatticeOpen/Conditions.lean` reads them from Lean and `verify.py` compares. The kind of each is our judgement:
 
 - `definition` (27): it says what a datum is, or fixes a name or a normalization;
 - `choice` (24): it can always be satisfied;
 - `scalar` (5): the clauses of `Renorm` about the scalar `D.z` that the notes subtract from a field. They can be satisfied, but perhaps not together with the leaves (last row of the table);
-- `prove` (15): **it has to be proved for the data for which the leaves hold.** Most of them are easy to satisfy for some data; the point is that the same data serve for the leaves.
+- `prove` (17): **it has to be proved for the data for which the leaves hold.** Most of them are easy to satisfy for some data; the point is that the same data serve for the leaves.
 
 OA is `overlap_adjoint_20261205`, MG is `mass_gap_20261227`. The sources are paper proofs, most of them conditional on the November estimates.
 
@@ -77,6 +79,8 @@ OA is `overlap_adjoint_20261205`, MG is `mass_gap_20261227`. The sources are pap
 | `Renormalization.ren_bound` | the coefficients have canonical size up to `a^(-ε)`, uniformly in the period | #1905, from OA Schedule short distance |
 | `Renormalization.ren_dim` | a field contains only polynomials up to its own dimension | #1905 |
 | `Covariant.refl`, `Covariant.par` | the renormalization commutes with the lattice reflections and with parity. It is enough to prove this up to null fields (`exists_covariant`) | #1905, from OA Schedule short distance, proof of Theorem 5, and Schedule reflection §5 |
+| `QuarterConditions.maps` (`QuarterCovariant`) | the renormalization commutes with the quarter turns of the lattice | OA Schedule symmetry, §8 (a) |
+| `QuarterConditions.current` (`QuarterCurrent`) | the labels of `J` are a vector-spinor under the quarter turns | OA Schedule symmetry, §8 (a) |
 | `Renorm.plus` with `Auxiliary.Z_pos` | the field `φ` is the bare bilinear times one positive number, exactly | MG Twisted pair (2) |
 | `NameDims.δ` | the supersymmetry variation raises the dimension by at most 1/2 | OA Schedule symmetry, Theorem 1 |
 | `Moves.der_dim` | the derivative of a field is a field of dimension at most one higher | #1905, `Derivatives` |

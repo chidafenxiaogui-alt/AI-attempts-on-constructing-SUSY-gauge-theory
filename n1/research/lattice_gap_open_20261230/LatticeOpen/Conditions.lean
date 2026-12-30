@@ -11,7 +11,7 @@ elab "#conditions" : command => do
   let env ← getEnv
   let skip : List Name := [``LatticeGap.Final, ``LatticeDag.Energy.FamilyEstimates, ``LatticeOpen.OpenLeaves, ``LatticeOpen.MasslessLeaves, ``LatticeOpen.CommonLeaves,
     ``LatticeDag.Energy.Choice, ``LatticeGap.Selection, ``LatticeGap.Mixture]
-  let own (c : Name) : Bool := [`LatticeGap, `LatticeDag, `LatticeOpen, `XuGap, `GoT].contains c.getRoot && !skip.contains c
+  let own (c : Name) : Bool := [`LatticeGap, `LatticeDag, `LatticeOpen, `XuGap, `GoT, `Recon].contains c.getRoot && !skip.contains c
   let mut todo : Array Name := #[]
   let mut names : Array Name := #[]
   for thm in [``LatticeOpen.final_of_open, ``LatticeOpen.final_of_massless] do
