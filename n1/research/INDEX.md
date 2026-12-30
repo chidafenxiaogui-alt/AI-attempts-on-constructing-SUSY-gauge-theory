@@ -526,6 +526,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_d01_actual_mesoscopic_joint_observed_sources139_146_dec29`](overlap_d01_actual_mesoscopic_joint_observed_sources139_146_dec29) | 8 | Original source-paid mesoscopic local diffuse rank-one low exclusion |  |
 | [`n1/research/overlap_d01_actual_one_core_observer_sources141_147_dec29`](overlap_d01_actual_one_core_observer_sources141_147_dec29) | 3 | One localized chirality plus asymmetric observed-row suppression in six-slot sharp sum |  |
 | [`n1/research/overlap_d01_actual_partial_mass_relative_shell_20261229`](overlap_d01_actual_partial_mass_relative_shell_20261229) | 1 | Actual partial-mass relative shell localization |  |
+| [`n1/research/overlap_d01_coordinate_budget_20261230`](overlap_d01_coordinate_budget_20261230) | 24 | A positive coordinate budget for the four-antiperiodic Wilson operator |  |
 | [`n1/research/overlap_d01_height_spectators_20261230`](overlap_d01_height_spectators_20261230) | 24 | Complex height tests on the original two-row word |  |
 | [`n1/research/overlap_d01_joint_widths_20261230`](overlap_d01_joint_widths_20261230) | 25 | Joint path widths and Borel local rows |  |
 | [`n1/research/overlap_d01_measured_path_geometry_20261230`](overlap_d01_measured_path_geometry_20261230) | 32 | Measured paths on the positive sea |  |
