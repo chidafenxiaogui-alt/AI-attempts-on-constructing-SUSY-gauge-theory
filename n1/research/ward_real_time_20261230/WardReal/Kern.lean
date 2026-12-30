@@ -97,7 +97,7 @@ theorem kern_jump (cl : Clauses T K) (r : Rep K om) (oJ : ∀ μ, T.par (J μ) =
   have θ1 : ∀ᶠ s in 𝓝 Y.1, θ s = 1 := by
     filter_upwards [β.eventuallyEq_one] with s hs
     simp only [θ, hs]; simp
-  obtain ⟨-, -, lim⟩ := flux_jump cur hY hχ cχ χ1 hθ cθ sθ θ1
+  obtain ⟨-, -, lim⟩ := flux_jump cur hχ cχ χ1 hθ cθ sθ θ1
   -- the cutoff function as a test function
   let g : E4 → ℂ := fun X => θ (e4L.symm X).1 * χ (e4L.symm X).2
   have hg : ContDiff ℝ ∞ g := ((hθ.comp contDiff_fst).mul (hχ.comp contDiff_snd)).comp e4L.symm.contDiff

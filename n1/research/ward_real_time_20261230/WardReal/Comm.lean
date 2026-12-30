@@ -109,8 +109,7 @@ theorem element (ax : Axioms S G o) (B : Built S G o M) (hκ : IsHeat κ) (hA : 
   refine smear_close cf ch sp cη out oη
     (Φ₁ := fun X Y => ⟪u, (A (m + 1 + 1) (Fin.cons (M.read (P 0)) (Fin.cons (M.read Q) V')) (PairB.two ε (upAll ε z') X Y) : M.T.H)⟫_ℂ)
     (Φ₂ := fun X Y => s * ⟪u, (A (m + 1 + 1) (Fin.cons (M.read Q) (Fin.cons (M.read (P 0)) V')) (upAll ε (PairB.two ε z' Y X)) : M.T.H)⟫_ℂ)
-    (Ψ := fun Y => ⟪u, (A (m + 1) (Fin.cons (M.read Q') V') (Fin.cons (Recon.up (2 * ε) Y) (upAll (2 * ε) (upAll ε z'))) : M.T.H)⟫_ℂ) ?_ ?_ ?_
-    (by positivity) ?_
+    (Ψ := fun Y => ⟪u, (A (m + 1) (Fin.cons (M.read Q') V') (Fin.cons (Recon.up (2 * ε) Y) (upAll (2 * ε) (upAll ε z'))) : M.T.H)⟫_ℂ) ?_ ?_ ?_ ?_
   · exact continuous_const.inner ((hA.cont _ _).comp_continuous (PairB.two_cont ε _) fun q => PairB.two_mem hε (up_mem hz' hε.le) q.1 q.2)
   · refine continuous_const.mul (continuous_const.inner ((hA.cont _ _).comp_continuous (f := fun q : E4 × E4 => upAll ε (PairB.two ε z' q.2 q.1)) ?_ fun q =>
       up_mem (PairB.two_mem hε hz' q.2 q.1) hε.le))

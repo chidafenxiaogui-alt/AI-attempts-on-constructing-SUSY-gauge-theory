@@ -38,7 +38,7 @@ theorem split_time (cf : HasCompactSupport f) (sp : ∀ p : Pt, f (e4 p) = η p.
 /-- **The estimate for the integrals.** -/
 theorem smear_close (cf : HasCompactSupport f) (ch : HasCompactSupport h) (sp : ∀ p : Pt, f (e4 p) = η p.1 * χ p.2) (cη : Continuous η) {τ : ℝ}
     (out : ∀ t, τ < |t| → η t = 0) (oη : ∫ t, η t = 1) {Φ₁ Φ₂ : E4 → E4 → ℂ} (c1 : Continuous (uncurry Φ₁)) (c2 : Continuous (uncurry Φ₂)) {Ψ : E4 → ℂ}
-    (cΨ : Continuous Ψ) {c : ℝ} (c0 : 0 ≤ c)
+    (cΨ : Continuous Ψ) {c : ℝ}
     (bd : ∀ y ∈ tsupport h, ∀ t, |t| ≤ τ → ‖(∫ x, χ x * Φ₁ (e4 (t, x)) y) - (∫ x, χ x * Φ₂ (e4 (t, x)) y) - Ψ y‖ ≤ c) :
     ‖(∫ x, ∫ y, f x * h y * Φ₁ x y) - (∫ y, ∫ x, h y * f x * Φ₂ x y) - ∫ y, h y * Ψ y‖ ≤ (∫ y, ‖h y‖) * ((∫ t, ‖η t‖) * c) := by
   have sη : HasCompactSupport η := HasCompactSupport.intro (isCompact_Icc (a := -τ) (b := τ)) fun t ht => out t (not_le.1 fun q => ht (abs_le.1 q))

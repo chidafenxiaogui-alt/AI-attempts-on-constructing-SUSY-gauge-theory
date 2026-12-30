@@ -145,7 +145,7 @@ theorem charge_deriv {K : ℝ} {y : Pt} (hγ : CurrentOff K y γ) {χ : X3 → �
   exact this
 
 /-- **The flux is the jump of the charge.** The cutoff function is a product. -/
-theorem flux_jump {K : ℝ} {y : Pt} (hγ : CurrentOff K y γ) (hy : |y.1| < K) {χ : X3 → ℂ} (hχ : ContDiff ℝ ∞ χ) (cχ : HasCompactSupport χ)
+theorem flux_jump {K : ℝ} {y : Pt} (hγ : CurrentOff K y γ) {χ : X3 → ℂ} (hχ : ContDiff ℝ ∞ χ) (cχ : HasCompactSupport χ)
     (χ1 : ∀ᶠ x in 𝓝 y.2, χ x = 1) {θ : ℝ → ℂ} (hθ : ContDiff ℝ ∞ θ) (cθ : HasCompactSupport θ) (θK : tsupport θ ⊆ {s | |s| < K})
     (θ1 : ∀ᶠ s in 𝓝 y.1, θ s = 1) :
     Continuous (flux γ fun p => θ p.1 * χ p.2) ∧ HasCompactSupport (flux γ fun p => θ p.1 * χ p.2) ∧
