@@ -10,7 +10,6 @@ programme filledCells FilledCellsO
 programme manyFields ManyFieldsO
 programme reflectionPositive ReflectionPositiveO
 programme derivatives Derivatives
-programme fieldEquations FieldEquations
 programme wordRotation WordRotationO
 programme rotationsOnLabels RotationsOnLabels
 programme fluxFormula FluxFormulaHalf

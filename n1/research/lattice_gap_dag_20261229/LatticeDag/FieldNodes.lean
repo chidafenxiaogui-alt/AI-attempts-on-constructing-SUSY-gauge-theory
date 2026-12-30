@@ -242,7 +242,9 @@ def FreeLimit : Prop :=
 
 /-- **Leaf.** Up to each dimension there are at least as many null fields as in the free theory: the field equations hold in the
 limit. `NullFields` is the other inequality, and no node has this one.
-Source: Field equations, Theorem 1. Owner: nobody. Closest merged: nothing found. -/
+It follows from `ShortDistanceFrame` and a count of free polynomials (`LatticeOpen.equations_of_frame`). A proof of `ShortDistanceFrame`, `RotationsOnLabels`, `Derivatives` or
+`WordRotationO` must not use that theorem: the note proves the frame from the field equations.
+Source: Field equations, Theorem 1. Owner: nobody. -/
 def FieldEquations : Prop :=
   ∀ (s : Selection P.R) (n : ℕ), finrank ℂ ↥(freeNull ⊓ Label.dim n) ≤ finrank ℂ ↥(null (E.G s) ⊓ Label.dim n)
 

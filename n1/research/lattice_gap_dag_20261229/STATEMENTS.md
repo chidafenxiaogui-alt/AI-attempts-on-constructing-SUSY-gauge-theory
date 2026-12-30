@@ -40,7 +40,7 @@ a complex disk. For closed leaves no data occur. `DATA.md` says which data to us
 | `Rotations` | `FieldLeaves.rot` | `FieldNodes.Rotations P E` | `Energy.Choice P.tr`, `Energy.BoxFlux P n` |
 | `Derivatives` | `FieldLeaves.der` | `FieldNodes.Derivatives P E` | none |
 | `ReflectionPositivity` | `FieldLeaves.refl` | `FieldNodes.ReflectionPositivity P E` | none |
-| `FieldEquations` | `ProgrammePart.equations` | `FieldNodes.FieldEquations P E` | none |
+| `FieldEquations` | `ProgrammePart.equations`; `SmallLimit.equations` with the premises vacuum energy zero and rotations | `FieldNodes.FieldEquations P E` | none |
 | `WordSpace` | `FieldNodes.ClosedLeaves.space` | `FieldNodes.WordSpace` | none |
 | `PoincareAction` | `FieldNodes.ClosedLeaves.poincare` | `FieldNodes.PoincareAction` | none |
 | `RealTimeFields` | `FieldNodes.ClosedLeaves.fields` | `FieldNodes.RealTimeFields` | none |

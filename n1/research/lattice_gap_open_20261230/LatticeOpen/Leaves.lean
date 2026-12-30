@@ -31,9 +31,8 @@ structure CommonLeaves (P : Programme) (op : Selection P.R → Moves) (D : Bound
   filledCells : Ordered.FilledCellsO (o.notes D)
   manyFields : Ordered.ManyFieldsO (o.notes D)
   reflectionPositive : Ordered.ReflectionPositiveO (o.notes D)
-  -- 3. the fields: derivatives, field equations, rotations
+  -- 3. the fields: derivatives and rotations (the field equations: `shortDistanceFrame`)
   derivatives : ∀ G, Words P op o G → FieldNodes.Derivatives P ⟨opsOf op, G⟩
-  fieldEquations : ∀ G, Words P op o G → FieldNodes.FieldEquations P ⟨opsOf op, G⟩
   wordRotation : Energy.Choice P.tr → Energy.BoxFlux P n → WordRotationO P o.R (opsOf op)
   rotationsOnLabels : ∀ G, Words P op o G → Energy.Choice P.tr → Energy.BoxFlux P n → RotationsOnLabels ⟨opsOf op, G⟩
   -- 4b. the supercurrent (4a, the vacuum energy: `Recon.ScalarEstimates`)

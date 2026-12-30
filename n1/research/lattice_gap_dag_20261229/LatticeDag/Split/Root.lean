@@ -85,7 +85,6 @@ structure SmallPoints (P : Programme) (E : Euclid P) (n : Names) : Prop where
   labels : Energy.Choice P.tr → Energy.BoxFlux P n → RotationsOnLabels E
   der : Derivatives P E
   chess : Chessboard P E
-  equations : FieldEquations P E
 
 /-- The leaves on the limit theories `P.limit`. -/
 structure SmallLimit (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Names) (o : Ordered.Fields P) : Prop where
@@ -108,6 +107,8 @@ structure SmallLimit (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Na
   notClosed : Ring.SquareNotClosed P
   expand : RingSplit.ExpansionBound P
   sectors : SectorFreeLimit P
+  -- the fields. It stands here with the premises of `ShortDistanceFrame`, because it follows from that leaf and a count of free polynomials (`LatticeOpen.equations_of_frame`)
+  equations : P.VacuumEnergyZero → P.LorentzRestored → FieldEquations P E
 
 /-! ## The leaves without limit theories -/
 
@@ -126,8 +127,7 @@ theorem SmallLattice.withLimit {op : Selection P.R → Moves} {D : Notes P.tr} {
 theorem SmallPoints.withLimit {E : Euclid P} {n : Names} (h : SmallPoints P E n) (l : Selection P.R → Mixture) :
     SmallPoints (NameList.withLimit P l) ⟨E.o, E.G⟩ n :=
   { labels := fun c b => ⟨(h.labels c b).full_turn, (h.labels c b).reflected⟩, der := h.der
-    chess := fun z D a b c d e f g => h.chess z D a b c d e f g
-    equations := h.equations }
+    chess := fun z D a b c d e f g => h.chess z D a b c d e f g }
 
 /-! ## The functions -/
 
@@ -192,6 +192,7 @@ theorem part_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Au
   have fo := fieldOperators_of_leaves fields cl.closed chosen
   have lo := gradedLocality_of_leaves fields cl.closed chosen
   have lr := lorentzRestored_of_leaves fields cl.closed chosen
+  have energy := Energy.vacuumEnergyZero_of_leaves choice named box odd cl.real words fields cl.closed chosen
   have inj : Charges.MixtureInjective P := fun s _ => mixtureInjective_of_leaves fields cl.closed chosen s
   have su := Charges.supercharges_of_leaves fo lr c.scale c.algebra c.spin c.action
   have mi := Charges.mirrorAnomaly_of_leaves fo lo lr su inj c.algebra c.spin c.chiral c.variations c.reflection
@@ -202,7 +203,7 @@ theorem part_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Au
   have r := RingSplit.ringLeaves t.frame small.facts small.scalar t.notClosed t.charge plain.massZero t.expand small.kernel fields cl.closed chosen words named plain.ward fo lr su mu an la
   exact {
     renorm := l.renorm, contact := l.contact, ordered := ordered, bounds := ⟨g, l.translation⟩, fields := leaves, adjoint := adj
-    equations := p.equations, chosen := chosen, sectors := t.sectors, named := named, name := l.list.name, oddNames := l.list.odd, flux := Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux
+    equations := t.equations energy lr, chosen := chosen, sectors := t.sectors, named := named, name := l.list.name, oddNames := l.list.odd, flux := Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux
     cons := cons, charges := c, ring := r
     xi := ⟨l.pair, periodicBound l.periodic, periodicLimits b l.periodic, periodicLocal l.periodic l.shift t.loc, t.null, t.same⟩ }
 

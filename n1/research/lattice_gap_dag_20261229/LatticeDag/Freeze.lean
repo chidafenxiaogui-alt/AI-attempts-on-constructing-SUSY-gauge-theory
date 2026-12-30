@@ -244,10 +244,10 @@ check_frozen
   LatticeDag.Energy.FluxFormulaHalf 2840008884353849024
   LatticeDag.Decay.DilationFluxHalf 18181885533202857566
   LatticeDag.Construct.MirrorList 4841184861627772196
-  LatticeDag.final_of_small 1141275838511586595
+  LatticeDag.final_of_small 12539481522322638013
   LatticeDag.Energy.CouplingShift 15085169622307932650
   LatticeDag.Energy.Lattices 10475094948605131821
   LatticeDag.Energy.PartitionHolomorphic 7327592716643590301
   LatticeDag.Energy.PartitionBound 9033089540372833087
   LatticeDag.Energy.Formulas 5643804498498370556
-  LatticeDag.final_of_lattices 10634239886397701964
+  LatticeDag.final_of_lattices 17388942533521916018
