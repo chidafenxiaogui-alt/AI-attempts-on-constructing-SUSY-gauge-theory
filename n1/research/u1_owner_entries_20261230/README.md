@@ -30,14 +30,25 @@ The finite measure `ν = s_g^(-#J) Haar_J e^(-β F_act) G_C` of the frozen-only 
 
     sup_x |Sc(x)| ≤ exp Λ,     Λ = C_L (1+b)^4 m (1 + log(1/g)) = o(S² m),                         (2)
 
-*and `|∫ Sc dν| ≤ e^Λ ν(1)`. The bound (2) is used before the determinant identity, and `Λ` is paid once, from the term `c β t² |A|` of
-62 (A).*
+*and `|∫ Sc dν| ≤ e^Λ |ν|(1)` with the total variation*
+
+    |ν|(1) ≤ (|β|/Re β)^(d/2) ∫ |s_g|^(-#J) e^(-Re β F_act) dHaar_J dG_(C,Re β).                       (2')
+
+*Here `d` is the dimension of the Gaussian variables that the component reads, and `G_(C,Re β)` is the Gaussian with the same real mean and `β` replaced by
+`Re β`. The bound (2) is used before the determinant identity, and `Λ` is paid once, from the term `c Re β t² |A|` of 62 (A).*
+
+*Correction.* The first version had `ν(1)` in place of `|ν|(1)`. That is false for complex `β`: `ν` is then a complex measure, and `ν(1)` can be small by
+cancellation. The error was found in packet 87, B1 (*complex owner scalar supremum with positive marginal reference*). For real `β` the two agree.
 
 *Reason.* Nov. p. 138 bounds the three kinds together by the exponent in (2), by the count of their anchors and a fixed cost for each,
 pointwise in the actual tags and variables. The likelihoods depend on `x`, because their patches contain bought links. So they cannot be
 taken out of the integral as constants, only by their supremum. The other factors of `B` that are not in `ν` have modulus at most one.
 `Λ = o(S² m)` is (1), since `(1+b)^4 (1+log(1/g)) / S² → 0`. The reserve `(1-η) P_A` of 62 (A) is not available for `Λ`: `F_act`
-already uses it. `|A| ≥ c_L m` with the same seeds, so `c β t² |A| ≥ c'_L S² m`. ∎
+already uses it. `|A| ≥ c_L m` with the same seeds, so `c Re β t² |A| ≥ c'_L S² m`.
+
+For (2'): `F_act`, the mean and `C` are real and do not depend on `β`. The exponential has the modulus with `Re β`, and the normalizer `(β/2π)^(d/2)` has the
+modulus with `|β|`. The quotient of the two normalizers is `(|β|/Re β)^(d/2)`. In the narrow disk of Components §2 it is at most
+`exp[9d/(1+log y)^60]`, which that note already pays. It is not paid again here. In the full range `|β| ≤ 3y`, `Re β ≥ y/2` one has only `6^(d/2)`. ∎
 
 ## 2. The retained second component of a coarse plaquette with a bad direct part
 
