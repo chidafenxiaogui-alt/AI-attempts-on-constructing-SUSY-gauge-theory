@@ -1,3 +1,4 @@
+import PhysicalSector.Rank
 import PhysicalSector.Windows
 import PhysicalSector.Periodic
 import LatticeDag.Root
@@ -26,7 +27,7 @@ import Shell.Node
 on a single instance of the lattice graph. -/
 
 noncomputable section
-open GoT LatticeGap LatticeDag
+open GoT LatticeGap LatticeDag MeasureTheory
 open LatticeGap.Xi (Auxiliary)
 namespace PhysicalSector
 
@@ -62,12 +63,11 @@ structure Inputs (P : Programme) (E : FieldNodes.Euclid P) (D : BoundsSplit.Note
   derivatives : FieldNodes.Derivatives P E
   positivity : FieldNodes.ReflectionPositivity P E
   adjoint : FieldNodes.AdjointIsReflection E D
-  free : FieldNodes.FreeLimitLevel P E
+  rank : ∀ s, MixedRank (E.G s) (E.o s)
   equations : ∀ (s : Selection P.R) (k : ℕ), 8 ≤ k →
     Module.finrank ℂ ↥(freeNull ⊓ Label.dim k) ≤
     Module.finrank ℂ ↥(FieldNodes.null (E.G s) ⊓ Label.dim k)
   chosen : FieldNodes.Chosen P E
-  sectors : FieldNodes.SectorFreeLimit P
   named : FieldNodes.Named P n
   name : LatticeDag.Xi.PlusName n
   oddNames : Energy.OddNames n
@@ -114,6 +114,19 @@ theorem field_equations (h : Inputs P E D X n o) : FieldNodes.FieldEquations P E
 theorem periodic_limits (h : Inputs P E D X n o) : LatticeDag.Xi.PeriodicLimits X :=
   MassLift.periodicLimits (bounds h) h.bound
 
+/-- The mixed tests can be evaluated before disintegrating. The equality
+of ranks is stronger than the inequality in the limit statement. -/
+theorem sector_rank (h : Inputs P E D X n o) (s : Selection P.R)
+    (op : Operators (P.limit s).T) (d : Decomposition (P.limit s).T) (hd : Decomposes d) :
+    (∀ k, Module.finrank ℂ ↥(LinearMap.ker (P.limit s).read ⊓ Label.dim k) =
+      Module.finrank ℂ ↥(freeNull ⊓ Label.dim k)) ∧
+    ∀ᵐ a ∂d.μ, stationary (P.limit s) (d.F a) = LinearMap.ker (P.limit s).read ∧
+      NoNumber (d.F a).theory ∧ FieldInjective (d.F a).theory := by
+  have b := Recon.builtLattice P E (lattice_facts h) h.chosen s
+  obtain ⟨G, con, _⟩ := continuation _ b.spaces op d hd
+  exact faithful (G := fun a k V => G a k fun j => (P.limit s).read (V j))
+    b op hd (con.mono fun _ t k V => t k _) (h.rank s) (field_equations h s)
+
 theorem physical_nodes (h : Inputs P E D X n o) :
     P.VacuumEnergyZero ∧ P.NullFields ∧ P.FieldsInSectors ∧ P.Expansion ∧ P.Ring ∧
     LatticeDag.Xi.PeriodicFunctionalTiny X ∧ LatticeGap.Xi.EuclideanSymmetry P ∧
@@ -151,15 +164,21 @@ theorem physical_nodes (h : Inputs P E D X n o) :
   have per := periodic_functional fields closed h.chosen words
     (plain h).massZero (OneMap.latticeParity_of_covariant X h.renorm.periodic parity)
     h.bound (periodic_limits h) h.loc h.null h.same
-  exact ⟨Energy.vacuumEnergyZero_of_leaves h.choice h.named box odd RealFlux.fluxAtRealTime
-      words fields closed h.chosen,
-    FieldNodes.nullFields_of_leaves fields closed h.chosen
-      (FieldNodes.freeLimit_of_level fields.points fields.der fields.refl h.free),
-    FieldNodes.fieldsInSectors_of_leaves fields closed h.chosen (field_equations h) h.sectors,
+  have en := Energy.vacuumEnergyZero_of_leaves h.choice h.named box odd RealFlux.fluxAtRealTime
+    words fields closed h.chosen
+  have clauses := LatticeGap.Xi.clauses_of_nodes fo lo lr su mu an st cu ro
+  have nl : P.NullFields := by
+    intro s k
+    obtain ⟨l, op⟩ := clauses s (en s)
+    obtain ⟨d, hd⟩ := split _ l.spaces l.rotations l.charges op
+    exact ((sector_rank h s op d hd).1 k).le
+  have sf : P.FieldsInSectors := fun s e d hd =>
+    (sector_rank h s (clauses s e).2 d hd).2.mono fun _ r => r.2
+  exact ⟨en, nl, sf,
     Ring.expansion_of_leaves _ r.euclidean products,
     Ring.ring_of_leaves _ fo lr su la mu cu inj cp r.exact
       (NeutralExp.neutralExpansion_of_leaves r.euclidean tie fo lr mu inj products cp) Recon.averageClosed,
-    per, sy, LatticeGap.Xi.clauses_of_nodes fo lo lr su mu an st cu ro⟩
+    per, sy, clauses⟩
 
 #print axioms PhysicalSector.vacua_leaves
 #print axioms PhysicalSector.split
@@ -172,5 +191,6 @@ theorem physical_nodes (h : Inputs P E D X n o) :
 #print axioms PhysicalSector.lattice_facts
 #print axioms PhysicalSector.field_equations
 #print axioms PhysicalSector.periodic_limits
+#print axioms PhysicalSector.sector_rank
 #print axioms PhysicalSector.physical_nodes
 end PhysicalSector
