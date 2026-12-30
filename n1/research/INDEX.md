@@ -189,7 +189,7 @@ Short statements about sectors, charges, rotations, locality and limits, mostly 
 | [`overlap_weak_charge_ward_20261230`](overlap_weak_charge_ward_20261230) | 34 | A local Ward identity from charge matrix elements |  |
 | [`overlap_word_fields_20261230`](overlap_word_fields_20261230) | 161 | Constructing sharp-time forms and smeared fields from Euclidean words |  |
 | [`point_forms_20261230`](point_forms_20261230) | 11 | Fields at points, one and two at a time |  |
-| [`reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 410 | Reconstruction leaves |  |
+| [`reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 414 | Reconstruction leaves |  |
 | [`schwartz_kernel_20261230`](schwartz_kernel_20261230) | 30 | Three standard facts about Schwartz functions: products are total, the kernel theorem, and pairs with zero der |  |
 | [`sector_charges_20261230`](sector_charges_20261230) | 9 | The supersymmetry charges of almost every sector |  |
 | [`sector_root_20261230`](sector_root_20261230) | 8 | The square root of the weight of a set of sectors |  |
@@ -346,7 +346,7 @@ Bounds for the lattice theory that would imply the gap.
 | [`mass_gap_charged_comparison_and_connected_expansion_20261229`](mass_gap_charged_comparison_and_connected_expansion_20261229) | 80 | Connected estimates and a local comparison of occupied rows |  |
 | [`mass_gap_coincident_and_separated_ward_measurements_20261229`](mass_gap_coincident_and_separated_ward_measurements_20261229) | 76 | Mass insertions, absolute flux and local trace contacts |  |
 | [`mass_gap_common_cutoffs_conditional_20261230`](mass_gap_common_cutoffs_conditional_20261230) | 29 | Common cutoff and inverse-moment reductions for a conditional gap |  |
-| [`mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230`](mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230) | 181 | Actual source package: complete raw history, moving observer and magnetic chart |  |
+| [`mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230`](mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230) | 180 | Actual source package: complete raw history, moving observer and magnetic chart |  |
 | [`mass_gap_d01_actual_conditional_line_and_rank_imbalance_20261229`](mass_gap_d01_actual_conditional_line_and_rank_imbalance_20261229) | 8 | Original conditional scalar-line mean and signed rank-imbalance failure |  |
 | [`mass_gap_d01_actual_joint_borel_and_history_telescope_20261229`](mass_gap_d01_actual_joint_borel_and_history_telescope_20261229) | 7 | Actual joint Borel spectral masks and original high-window telescoping |  |
 | [`mass_gap_d01_actual_low_height_variation_20261228`](mass_gap_d01_actual_low_height_variation_20261228) | 20 | D01.2 actual native low-height physical spectral variation |  |
