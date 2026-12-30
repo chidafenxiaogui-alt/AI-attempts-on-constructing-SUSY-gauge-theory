@@ -53,6 +53,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/joint65_20261209`](joint65_20261209) | 39 | Joint Wilson and overlap research toward two scores of 65 |  |
 | [`n1/research/joint65_20261211`](joint65_20261211) | 546 | Original-measure calibration and the inherited second-block scalar |  |
 | [`n1/research/lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 145 | The nodes of the lattice gap theorem, split into leaves |  |
+| [`n1/research/lattice_gap_fitted_coupling_20261230`](lattice_gap_fitted_coupling_20261230) | 18 | U03 corrections from a single recursive trial history |  |
 | [`n1/research/lattice_gap_open_20261230`](lattice_gap_open_20261230) | 14 | What is still open below the lattice gap theorem |  |
 | [`n1/research/lattice_gap_statement_20261229`](lattice_gap_statement_20261229) | 44 | The lattice mass gap theorem as a Lean statement, and the nodes that would give it |  |
 | [`n1/research/lattice_moves_20261230`](lattice_moves_20261230) | 18 | Translations and reflections of the finite lattice integral |  |
@@ -404,6 +405,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u07_uniform_actual_halo_criterion_candidate_20261230`](mass_gap_u07_uniform_actual_halo_criterion_candidate_20261230) | 11 | U07 candidate: uniform low Gram and true kinetic complement with original moving halo observer |  |
 | [`n1/research/mass_gap_u08_filtered_exterior_rows_20261229`](mass_gap_u08_filtered_exterior_rows_20261229) | 32 | Resolving spectral endpoints of the complete retained fermion vector |  |
 | [`n1/research/mass_gap_u08_filtered_exterior_rows_independent_replay_20261230`](mass_gap_u08_filtered_exterior_rows_independent_replay_20261230) | 8 | Independent filtered exterior endpoint scientific scope and original strict replay for #1716 |  |
+| [`n1/research/mass_gap_u08_harmonic_pencil_20261230`](mass_gap_u08_harmonic_pencil_20261230) | 10 | Sharp sublevels for a varying quaternionic harmonic pencil |  |
 | [`n1/research/mass_gap_u08_joint_endpoint_weights_20261230`](mass_gap_u08_joint_endpoint_weights_20261230) | 52 | Joint spectral weights on the complete retained fermion vector |  |
 | [`n1/research/mass_gap_u08_spectral_20261228`](mass_gap_u08_spectral_20261228) | 112 | Joint spectral windows in the original finite overlap measure |  |
 | [`n1/research/mass_gap_u10_actual_RN_groundcut_primitive_20261229`](mass_gap_u10_actual_RN_groundcut_primitive_20261229) | 30 | Actual RN primitive and ground spectral cut, odd word variance |  |
@@ -418,6 +420,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u10_actual_fixed_coarse_tree_tag_source_20261229`](mass_gap_u10_actual_fixed_coarse_tree_tag_source_20261229) | 13 | Actual Short complete-tree tag independence and fixed four-source total cumulance |  |
 | [`n1/research/mass_gap_u10_actual_positive_valid_word_short_dec29`](mass_gap_u10_actual_positive_valid_word_short_dec29) | 201 | Actual positive-time U10 physical source, one common selector |  |
 | [`n1/research/mass_gap_u10_actual_short_nonlinear_mean_noise_20261229`](mass_gap_u10_actual_short_nonlinear_mean_noise_20261229) | 16 |  |  |
+| [`n1/research/mass_gap_u10_local_index_transport_20261230`](mass_gap_u10_local_index_transport_20261230) | 87 | A local action estimate for the original signed overlap index |  |
 | [`n1/research/mass_gap_u10_original_connected_short_window_tail_20261229`](mass_gap_u10_original_connected_short_window_tail_20261229) | 7 | Actual Short connected marked graph: same-cover weight and full-window tail estimate |  |
 | [`n1/research/mass_gap_u10_original_relative_short_and_high_contact_dec29`](mass_gap_u10_original_relative_short_and_high_contact_dec29) | 21 | Exact relative Short source and low-filter contact receivers |  |
 | [`n1/research/mass_gap_u10_original_short_curved_rectangular_20261229`](mass_gap_u10_original_short_curved_rectangular_20261229) | 28 |  |  |
@@ -457,6 +460,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u14_wilson_magnetic_patch_20261229`](mass_gap_u14_wilson_magnetic_patch_20261229) | 102 | Wilson energy and the two original magnetic integrals |  |
 | [`n1/research/mass_gap_u15_localized_same_P_BPS_reference_20261229`](mass_gap_u15_localized_same_P_BPS_reference_20261229) | 8 | A localized four-mode smooth-reference candidate for U15/U17 (944) |  |
 | [`n1/research/mass_gap_u18_actual_selected_E4_application_dec29`](mass_gap_u18_actual_selected_E4_application_dec29) | 10 | U18 actual selected E4 application |  |
+| [`n1/research/mass_gap_u18_normalized_sector_20261230`](mass_gap_u18_normalized_sector_20261230) | 94 | Normalized stress and the free label count on the adjoint overlap route |  |
 | [`n1/research/mass_gap_u19_cross_family_decision_20261230`](mass_gap_u19_cross_family_decision_20261230) | 3 | U19 cross-family review of the lattice limit and sector interface |  |
 | [`n1/research/mass_gap_u19_physical_sector_20261230`](mass_gap_u19_physical_sector_20261230) | 76 | One pure sector from the massless adjoint overlap lattice, conditional on physical estimates |  |
 | [`n1/research/mass_gap_u19_sector_four_point_20261230`](mass_gap_u19_sector_four_point_20261230) | 119 | Two tests for the vacuum sectors of the lattice limit |  |
@@ -492,6 +496,10 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/native_physical_referee_packet103_20261230`](native_physical_referee_packet103_20261230) | 55 | Native physical source and referee-proof support, 30 December (packet 103) |  |
 | [`n1/research/native_referee_linear_gaussian_packet104_20261230`](native_referee_linear_gaussian_packet104_20261230) | 38 | Actual linear Gaussian normalization and physical source support (30 December) |  |
 | [`n1/research/native_referee_physical_packet106_20261230`](native_referee_physical_packet106_20261230) | 63 | Actual native finite proof and referee-ready source packet 106 |  |
+| [`n1/research/native_referee_source_packet107_20261230`](native_referee_source_packet107_20261230) | 48 | Native referee source packet 107: regular return, common cutoff, physical reflection, and sector transfer |  |
+| [`n1/research/native_referee_source_packet108_20261230`](native_referee_source_packet108_20261230) | 41 | Native referee source packet 108: actual stationary coefficient, fixed ratio, and complete fine reflected meas |  |
+| [`n1/research/native_referee_source_packet109_20261230`](native_referee_source_packet109_20261230) | 98 | Native referee source packet 109: finite reflected lattice, actual angular trace and charge-domain reductions |  |
+| [`n1/research/native_referee_source_packet110_20261230`](native_referee_source_packet110_20261230) | 193 | Native referee source packet 110: actual stationary metric, local fit, physical reflected words and current re |  |
 | [`n1/research/native_referee_trajectory_sector_packet105_20261230`](native_referee_trajectory_sector_packet105_20261230) | 40 | Further actual owner, sector and referee-proof components (30 December) |  |
 | [`n1/research/november_allgrades_supercharge_20261201`](november_allgrades_supercharge_20261201) | 7 | November `AllGrades` Reconstruction, Supercurrent Ward Passage, and Four-Supercharge Closure (`D01`--`D12`, `E |  |
 | [`n1/research/november_c14_local_cofactor_20261202`](november_c14_local_cofactor_20261202) | 20 | Local Wilson cofactor estimates and a volume obstruction to a global singular-pair floor |  |
@@ -521,6 +529,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/october_ym_majorana_20261124`](october_ym_majorana_20261124) | 14 | Wilson B08: Opposite frequency-filtered Ward signs at the physical cut | #53 |
 | [`n1/research/one_renormalization_20261230`](one_renormalization_20261230) | 3 | One renormalization for the fields of all dimensions |  |
 | [`n1/research/openai_november_reproduction_20261201`](openai_november_reproduction_20261201) | 37 | Adjoint overlap C01: all-admitted gap for the actual first physical blocking |  |
+| [`n1/research/overlap_actual_source_20261231`](overlap_actual_source_20261231) | 364 | Actual source reconstruction and finite auxiliary suppliers (Steps 16–18) |  |
 | [`n1/research/overlap_adjoint_20261205`](overlap_adjoint_20261205) | 8974 | Adjoint overlap: a complete positive finite Majorana measure and its remaining massless suppliers |  |
 | [`n1/research/overlap_bf_quadratic_jets_20261229`](overlap_bf_quadratic_jets_20261229) | 16 | Quadratic BF operators and the two physical charge coefficients |  |
 | [`n1/research/overlap_connected_scalar_and_chiral_windows_20261230`](overlap_connected_scalar_and_chiral_windows_20261230) | 66 | Connected scalar tails and chiral windows in the adjoint overlap construction |  |
@@ -539,10 +548,14 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_d01_height_spectators_20261230`](overlap_d01_height_spectators_20261230) | 24 | Complex height tests on the original two-row word |  |
 | [`n1/research/overlap_d01_joint_widths_20261230`](overlap_d01_joint_widths_20261230) | 25 | Joint path widths and Borel local rows |  |
 | [`n1/research/overlap_d01_measured_path_geometry_20261230`](overlap_d01_measured_path_geometry_20261230) | 32 | Measured paths on the positive sea |  |
+| [`n1/research/overlap_d01_neighbour_response_20261230`](overlap_d01_neighbour_response_20261230) | 43 | An adjacent two-field reading that survives colour contraction |  |
+| [`n1/research/overlap_d01_open_endpoint_20261230`](overlap_d01_open_endpoint_20261230) | 28 | The exact signal of a continuous open transporter |  |
 | [`n1/research/overlap_d01_partial_observation_20261230`](overlap_d01_partial_observation_20261230) | 33 | What a finite record preserves of a projected two-row word |  |
 | [`n1/research/overlap_d01_projected_sea_rows_20261230`](overlap_d01_projected_sea_rows_20261230) | 36 | Two projected rows on the original positive sea |  |
 | [`n1/research/overlap_d01_record_rotations_20261230`](overlap_d01_record_rotations_20261230) | 36 | What one open transport can reveal about a projected sea row |  |
 | [`n1/research/overlap_d01_root_orthogonality_20261230`](overlap_d01_root_orthogonality_20261230) | 30 | Root rotations of measured paths on the positive sea |  |
+| [`n1/research/overlap_d01_sea_translations_20261231`](overlap_d01_sea_translations_20261231) | 48 | A signed response at every prescribed nearest neighbour |  |
+| [`n1/research/overlap_d01_spectral_response_20261231`](overlap_d01_spectral_response_20261231) | 39 | A positive height measure for a signed neighbouring pair |  |
 | [`n1/research/overlap_d11_nonexact_center_flux_20261226`](overlap_d11_nonexact_center_flux_20261226) | 39 | Nonexact center flux in the four-sign adjoint overlap measure |  |
 | [`n1/research/overlap_e07_physical_scope_20261229`](overlap_e07_physical_scope_20261229) | 10 | E07.2 on original links, including the measured coincidences |  |
 | [`n1/research/overlap_e07_summable_tests_20261230`](overlap_e07_summable_tests_20261230) | 59 | From one common test bound to a sum of independent suprema |  |
@@ -601,6 +614,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_even_remainder_20261210`](overlap_even_remainder_20261210) | 9 | Uniform coupling remainder for the complete first overlap block |  |
 | [`n1/research/overlap_fermion_antifields_20261229`](overlap_fermion_antifields_20261229) | 29 | The quantum gluino equations at every rank |  |
 | [`n1/research/overlap_formal_center_sector_20261230`](overlap_formal_center_sector_20261230) | 780 | Adjoint center-sector and zero-mode-safe finite source suppliers |  |
+| [`n1/research/overlap_free_jets_20261231`](overlap_free_jets_20261231) | 48 | Free fields in every weight and the two coupling intervals |  |
 | [`n1/research/overlap_invariant_closure_20261230`](overlap_invariant_closure_20261230) | 29 | Weak and strong closure of the compressed local algebra |  |
 | [`n1/research/overlap_invariant_lift_20261230`](overlap_invariant_lift_20261230) | 33 | The isometric lift from the invariant space |  |
 | [`n1/research/overlap_local_commutant_20261230`](overlap_local_commutant_20261230) | 20 | Scalar weak commutant in a vacuum sector |  |
@@ -640,6 +654,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_rotation_groups_20261230`](overlap_rotation_groups_20261230) | 95 | Euclidean rotations and one-parameter boosts on the reflection space |  |
 | [`n1/research/overlap_sector_fibres_20261230`](overlap_sector_fibres_20261230) | 109 | Polynomial fibres, the diagonal algebra and standard probability coordinates |  |
 | [`n1/research/overlap_sector_operators_20261230`](overlap_sector_operators_20261230) | 85 | Operators and positive functionals in a mixed vacuum |  |
+| [`n1/research/overlap_sector_rank_20261231`](overlap_sector_rank_20261231) | 29 | Sector rank and the massless coupling interval |  |
 | [`n1/research/overlap_sector_spectrum_20261230`](overlap_sector_spectrum_20261230) | 164 | Central spectrum, chiral integrals and the sector rank test |  |
 | [`n1/research/overlap_sector_values_20261230`](overlap_sector_values_20261230) | 107 | Vacuum purity and chiral moments |  |
 | [`n1/research/overlap_smooth_slabs_20261230`](overlap_smooth_slabs_20261230) | 36 | Reconstructing fields with a sequence of smooth slab maps |  |
@@ -647,6 +662,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_spectrum_condition_20261230`](overlap_spectrum_condition_20261230) | 24 | The forward spectrum condition from the mixed charge algebra |  |
 | [`n1/research/overlap_spinor_trace_recovery_20261230`](overlap_spinor_trace_recovery_20261230) | 39 | Stress traces, symmetry and conservation from the two spinor traces |  |
 | [`n1/research/overlap_step16_lean_20261230`](overlap_step16_lean_20261230) | 56 | Step16: native Lean Fourier/Schwartz and prescribed-contact interface |  |
+| [`n1/research/overlap_step18_lean_20261230`](overlap_step18_lean_20261230) | 91 | Step16 → Step18 → Step19(a): canonical joint-source reflection positivity and bounded OS reconstruction |  |
 | [`n1/research/overlap_stress_translation_20261230`](overlap_stress_translation_20261230) | 34 | Translating every field with the localized stress tensor |  |
 | [`n1/research/overlap_stress_translation_independent_scope_20261230`](overlap_stress_translation_independent_scope_20261230) | 2 | Exact independent conditional stress translation intake |  |
 | [`n1/research/overlap_translation_core_20261230`](overlap_translation_core_20261230) | 24 | A common core for all polynomials in the translation generators |  |
@@ -821,6 +837,9 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
 | [`n1/research/u03_actual_native_owner_delta432_20261230`](u03_actual_native_owner_delta432_20261230) | 56 | Native original owner-source delta (Lean4.32.0) |  |
 | [`n1/research/u03_actual_native_window_delta432_20261230`](u03_actual_native_window_delta432_20261230) | 33 | Original actual selected Gram/window covariance: native numerical delta |  |
+| [`n1/research/u04_actual_generated_component_path_rows432_20261230`](u04_actual_generated_component_path_rows432_20261230) | 32 | Original generated selected component and physical complete path rows (Lean4.32) |  |
+| [`n1/research/u04_actual_generated_finite_wick_base_owner432_20261230`](u04_actual_generated_finite_wick_base_owner432_20261230) | 56 | Original generated finite physical Wick base and native owner source (Lean4.32.0) |  |
+| [`n1/research/u04_actual_wick_owner_source_delta432_20261230`](u04_actual_wick_owner_source_delta432_20261230) | 30 | Actual original signed Wick and owner-source delta (Lean4.32.0) |  |
 | [`n1/research/u04_original_full_incident_native432_20261230`](u04_original_full_incident_native432_20261230) | 61 | Actual native compulsory-owner / original selected signed full-incident component |  |
 | [`n1/research/u1_owner_entries_20261230`](u1_owner_entries_20261230) | 2 | Three entries of the component estimate (12.9): scalars, retained second components, long base tails |  |
 | [`n1/research/ultraviolet_20261123`](ultraviolet_20261123) | 13 | Further ultraviolet and positivity estimates | #5 |
