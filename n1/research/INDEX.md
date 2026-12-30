@@ -512,7 +512,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/october_ym_majorana_20261124`](october_ym_majorana_20261124) | 14 | Wilson B08: Opposite frequency-filtered Ward signs at the physical cut | #53 |
 | [`n1/research/one_renormalization_20261230`](one_renormalization_20261230) | 3 | One renormalization for the fields of all dimensions |  |
 | [`n1/research/openai_november_reproduction_20261201`](openai_november_reproduction_20261201) | 37 | Adjoint overlap C01: all-admitted gap for the actual first physical blocking |  |
-| [`n1/research/overlap_adjoint_20261205`](overlap_adjoint_20261205) | 8530 | Adjoint overlap: a complete positive finite Majorana measure and its remaining massless suppliers |  |
+| [`n1/research/overlap_adjoint_20261205`](overlap_adjoint_20261205) | 8974 | Adjoint overlap: a complete positive finite Majorana measure and its remaining massless suppliers |  |
 | [`n1/research/overlap_bf_quadratic_jets_20261229`](overlap_bf_quadratic_jets_20261229) | 16 | Quadratic BF operators and the two physical charge coefficients |  |
 | [`n1/research/overlap_connected_scalar_and_chiral_windows_20261230`](overlap_connected_scalar_and_chiral_windows_20261230) | 66 | Connected scalar tails and chiral windows in the adjoint overlap construction |  |
 | [`n1/research/overlap_construction_lean_coverage_20261230`](overlap_construction_lean_coverage_20261230) | 8 | Construction Lean Coverage Map |  |
@@ -712,6 +712,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source88_20261230`](post100_actual_physical_source88_20261230) | 21 | Actual upstream translation Ward, mixed-phase canonical history and native carry binding |  |
 | [`n1/research/post100_actual_physical_source89_20261230`](post100_actual_physical_source89_20261230) | 21 | Actual bare field equations, Short source and native altered-Maxwell gauge receivers |  |
 | [`n1/research/post100_actual_physical_source90_20261230`](post100_actual_physical_source90_20261230) | 10 | Actual free lower-test rank and normalized marked EOM/Short source primitives |  |
+| [`n1/research/post100_actual_physical_source91_20261230`](post100_actual_physical_source91_20261230) | 9 | Actual H2 owner transport and physical source scaling-degree receivers |  |
+| [`n1/research/post100_actual_physical_source92_20261230`](post100_actual_physical_source92_20261230) | 14 | Strict actual native stored-face, owner energy and fine-seed reserve receivers |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
