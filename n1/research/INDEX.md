@@ -53,7 +53,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/joint65_20261209`](joint65_20261209) | 39 | Joint Wilson and overlap research toward two scores of 65 |  |
 | [`n1/research/joint65_20261211`](joint65_20261211) | 546 | Original-measure calibration and the inherited second-block scalar |  |
 | [`n1/research/lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 145 | The nodes of the lattice gap theorem, split into leaves |  |
-| [`n1/research/lattice_gap_open_20261230`](lattice_gap_open_20261230) | 9 | What is still open below the lattice gap theorem |  |
+| [`n1/research/lattice_gap_open_20261230`](lattice_gap_open_20261230) | 13 | What is still open below the lattice gap theorem |  |
 | [`n1/research/lattice_gap_statement_20261229`](lattice_gap_statement_20261229) | 44 | The lattice mass gap theorem as a Lean statement, and the nodes that would give it |  |
 | [`n1/research/lattice_moves_20261230`](lattice_moves_20261230) | 18 | Translations and reflections of the finite lattice integral |  |
 | [`n1/research/leaf_questions_20261230`](leaf_questions_20261230) | 1 | Three questions about the lattice leaves: residual mass, averaged scalar, reflection planes |  |
@@ -727,6 +727,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source95_20261230`](post100_actual_physical_source95_20261230) | 20 | Exact original native owner, affected-source and compulsory scalar follow-up |  |
 | [`n1/research/post100_actual_physical_source96_20261230`](post100_actual_physical_source96_20261230) | 18 | Original fixed positive probe and source-bearing index estimates |  |
 | [`n1/research/post100_actual_physical_source97_20261230`](post100_actual_physical_source97_20261230) | 26 | Same-original physical mass comparison, source-weighted near-height information, and periodic leaves |  |
+| [`n1/research/post100_actual_physical_source98_20261230`](post100_actual_physical_source98_20261230) | 10 | Actual physical-source packet 98 — 30 December 2026 |  |
+| [`n1/research/post100_actual_physical_source99_20261230`](post100_actual_physical_source99_20261230) | 23 | Actual physical source packet 99 — 30 December |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
@@ -808,6 +810,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/torus_ward_sum_20261230`](torus_ward_sum_20261230) | 8 | A conserved odd current has zero total variation on the torus |  |
 | [`n1/research/transport_bounds_20261216`](transport_bounds_20261216) | 86 | Overlap contact bounds at every fixed order and Wilson sources at the one-loop edge |  |
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
+| [`n1/research/u04_original_full_incident_native432_20261230`](u04_original_full_incident_native432_20261230) | 61 | Actual native compulsory-owner / original selected signed full-incident component |  |
 | [`n1/research/u1_owner_entries_20261230`](u1_owner_entries_20261230) | 2 | Three entries of the component estimate (12.9): scalars, retained second components, long base tails |  |
 | [`n1/research/ultraviolet_20261123`](ultraviolet_20261123) | 13 | Further ultraviolet and positivity estimates | #5 |
 | [`n1/research/ward_real_time_20261230`](ward_real_time_20261230) | 19 | The Ward identity at real time |  |
