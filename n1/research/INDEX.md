@@ -108,7 +108,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_charged_comparison_and_connected_expansion_20261229`](mass_gap_charged_comparison_and_connected_expansion_20261229) | 80 | Connected estimates and a local comparison of occupied rows |  |
 | [`n1/research/mass_gap_coincident_and_separated_ward_measurements_20261229`](mass_gap_coincident_and_separated_ward_measurements_20261229) | 76 | Mass insertions, absolute flux and local trace contacts |  |
 | [`n1/research/mass_gap_common_cutoffs_conditional_20261230`](mass_gap_common_cutoffs_conditional_20261230) | 29 | Common cutoff and inverse-moment reductions for a conditional gap |  |
-| [`n1/research/mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230`](mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230) | 181 | Actual source package: complete raw history, moving observer and magnetic chart |  |
+| [`n1/research/mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230`](mass_gap_complete_history_moving_observer_magnetic_chart_sources_20261230) | 180 | Actual source package: complete raw history, moving observer and magnetic chart |  |
 | [`n1/research/mass_gap_d01_actual_conditional_line_and_rank_imbalance_20261229`](mass_gap_d01_actual_conditional_line_and_rank_imbalance_20261229) | 8 | Original conditional scalar-line mean and signed rank-imbalance failure |  |
 | [`n1/research/mass_gap_d01_actual_joint_borel_and_history_telescope_20261229`](mass_gap_d01_actual_joint_borel_and_history_telescope_20261229) | 7 | Actual joint Borel spectral masks and original high-window telescoping |  |
 | [`n1/research/mass_gap_d01_actual_low_height_variation_20261228`](mass_gap_d01_actual_low_height_variation_20261228) | 20 | D01.2 actual native low-height physical spectral variation |  |
@@ -383,6 +383,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u05_actual_sign_log_ratio_trace_20261229`](mass_gap_u05_actual_sign_log_ratio_trace_20261229) | 37 | Original vacuum energy sign, shifted positive ratio and trace |  |
 | [`n1/research/mass_gap_u05_anisotropic_chessboard_20261230`](mass_gap_u05_anisotropic_chessboard_20261230) | 78 | From a torus full of fields to one bounded insertion |  |
 | [`n1/research/mass_gap_u05_common_schwartz_selection_20261229`](mass_gap_u05_common_schwartz_selection_20261229) | 27 | One cutoff sequence and one period sequence for all ordered insertions |  |
+| [`n1/research/mass_gap_u05_twisted_vacuum_20261230`](mass_gap_u05_twisted_vacuum_20261230) | 177 | A magnetic vacuum bound for the adjoint overlap construction |  |
 | [`n1/research/mass_gap_u06_actual_original_heat_compact_20261229`](mass_gap_u06_actual_original_heat_compact_20261229) | 39 | U06: literal original heat source to graph-regular physical field |  |
 | [`n1/research/mass_gap_u06_u10_actual_RMK_and_compact_test_dec29`](mass_gap_u06_u10_actual_RMK_and_compact_test_dec29) | 44 | Same original selected C*-closure, compact Riesz measures and compact-test extension |  |
 | [`n1/research/mass_gap_u06_u10_actual_all_label_word_and_group_dec29`](mass_gap_u06_u10_actual_all_label_word_and_group_dec29) | 50 | Actual selected all-label physical field, true generated word and group |  |
@@ -488,6 +489,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u1_november_minimal_primary_proof_audits_20261229`](mass_gap_u1_november_minimal_primary_proof_audits_20261229) | 11 | Direct primary November proof-scope audit for minimal physical xi |  |
 | [`n1/research/mass_gap_u1_post_map140_actual_sources_20261229`](mass_gap_u1_post_map140_actual_sources_20261229) | 84 | Original native source progress after Map 1.40: U1 research packet |  |
 | [`n1/research/mass_gap_u1_u07_fixed_height_20261229`](mass_gap_u1_u07_fixed_height_20261229) | 2 | U07: one retained observer cannot have a kinetic gap at a height where high lines are negligible |  |
+| [`n1/research/native_physical_referee_packet103_20261230`](native_physical_referee_packet103_20261230) | 55 | Native physical source and referee-proof support, 30 December (packet 103) |  |
+| [`n1/research/native_referee_linear_gaussian_packet104_20261230`](native_referee_linear_gaussian_packet104_20261230) | 38 | Actual linear Gaussian normalization and physical source support (30 December) |  |
 | [`n1/research/november_allgrades_supercharge_20261201`](november_allgrades_supercharge_20261201) | 7 | November `AllGrades` Reconstruction, Supercurrent Ward Passage, and Four-Supercharge Closure (`D01`--`D12`, `E |  |
 | [`n1/research/november_c14_local_cofactor_20261202`](november_c14_local_cofactor_20261202) | 20 | Local Wilson cofactor estimates and a volume obstruction to a global singular-pair floor |  |
 | [`n1/research/november_c17_fixed_radius_20261202`](november_c17_fixed_radius_20261202) | 37 | Fixed-radius curved inverse and a summable collar budget for ratio-three Wilson RG |  |
@@ -648,6 +651,9 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_weak_charge_ward_20261230`](overlap_weak_charge_ward_20261230) | 34 | A local Ward identity from charge matrix elements |  |
 | [`n1/research/overlap_word_fields_20261230`](overlap_word_fields_20261230) | 161 | Constructing sharp-time forms and smeared fields from Euclidean words |  |
 | [`n1/research/point_forms_20261230`](point_forms_20261230) | 11 | Fields at points, one and two at a time |  |
+| [`n1/research/post100_actual_physical_source100_20261230`](post100_actual_physical_source100_20261230) | 42 | Actual physical source packet 100 — 30 December |  |
+| [`n1/research/post100_actual_physical_source101_20261230`](post100_actual_physical_source101_20261230) | 24 | Actual physical source packet 101 — 30 December |  |
+| [`n1/research/post100_actual_physical_source102_20261230`](post100_actual_physical_source102_20261230) | 34 | Actual physical source packet 102 — 31 December (Beijing) |  |
 | [`n1/research/post100_actual_physical_source19_20261230`](post100_actual_physical_source19_20261230) | 19 | Actual slow moving comparator low-source geometry on a coherent smooth hierarchy (not only a near-flat toron p |  |
 | [`n1/research/post100_actual_physical_source20_20261230`](post100_actual_physical_source20_20261230) | 26 | Actual original numerical mass pressure is quadratic up to a uniformly bounded all-order remainder on the c/β  |  |
 | [`n1/research/post100_actual_physical_source21_20261230`](post100_actual_physical_source21_20261230) | 20 | Exact original quadratic scalar vs same-positive-sea trace: the positive missing intermediate pressure |  |
@@ -749,7 +755,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_pr1785_review`](post100_pr1785_review) | 4 | Exact conditional joint endpoint spectral weights and original-measure intake |  |
 | [`n1/research/post100_pr1788_review`](post100_pr1788_review) | 10 | Exact reviewed center-sector finite supplier intake |  |
 | [`n1/research/quartic_20261123`](quartic_20261123) | 15 | Fourth-order SYM: an exact matching result and a joint-blocking construction | #2, #3 |
-| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 398 | Reconstruction leaves |  |
+| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 403 | Reconstruction leaves |  |
 | [`n1/research/schwartz_kernel_20261230`](schwartz_kernel_20261230) | 30 | Three standard facts about Schwartz functions: products are total, the kernel theorem, and pairs with zero der |  |
 | [`n1/research/sector_charges_20261230`](sector_charges_20261230) | 9 | The supersymmetry charges of almost every sector |  |
 | [`n1/research/sector_root_20261230`](sector_root_20261230) | 8 | The square root of the weight of a set of sectors |  |
@@ -810,6 +816,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/torus_ward_sum_20261230`](torus_ward_sum_20261230) | 8 | A conserved odd current has zero total variation on the torus |  |
 | [`n1/research/transport_bounds_20261216`](transport_bounds_20261216) | 86 | Overlap contact bounds at every fixed order and Wilson sources at the one-loop edge |  |
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
+| [`n1/research/u03_actual_native_owner_delta432_20261230`](u03_actual_native_owner_delta432_20261230) | 56 | Native original owner-source delta (Lean4.32.0) |  |
+| [`n1/research/u03_actual_native_window_delta432_20261230`](u03_actual_native_window_delta432_20261230) | 33 | Original actual selected Gram/window covariance: native numerical delta |  |
 | [`n1/research/u04_original_full_incident_native432_20261230`](u04_original_full_incident_native432_20261230) | 61 | Actual native compulsory-owner / original selected signed full-incident component |  |
 | [`n1/research/u1_owner_entries_20261230`](u1_owner_entries_20261230) | 2 | Three entries of the component estimate (12.9): scalars, retained second components, long base tails |  |
 | [`n1/research/ultraviolet_20261123`](ultraviolet_20261123) | 13 | Further ultraviolet and positivity estimates | #5 |
