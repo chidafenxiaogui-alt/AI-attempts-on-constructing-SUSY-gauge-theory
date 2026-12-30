@@ -725,6 +725,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source94_20261230`](post100_actual_physical_source94_20261230) | 40 | Actual original native owner and compulsory scalar assembly |  |
 | [`n1/research/post100_actual_physical_source95_20261230`](post100_actual_physical_source95_20261230) | 20 | Exact original native owner, affected-source and compulsory scalar follow-up |  |
 | [`n1/research/post100_actual_physical_source96_20261230`](post100_actual_physical_source96_20261230) | 18 | Original fixed positive probe and source-bearing index estimates |  |
+| [`n1/research/post100_actual_physical_source97_20261230`](post100_actual_physical_source97_20261230) | 26 | Same-original physical mass comparison, source-weighted near-height information, and periodic leaves |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
