@@ -8,7 +8,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 |---|---:|
 | [Adjoint overlap construction: the proof notes](#adjoint-overlap-construction-the-proof-notes) | 1 |
 | [Adjoint overlap construction: supplements and reviews by milestone](#adjoint-overlap-construction-supplements-and-reviews-by-milestone) | 105 |
-| [Adjoint overlap construction: lemmas for the formal proof](#adjoint-overlap-construction-lemmas-for-the-formal-proof) | 58 |
+| [Adjoint overlap construction: lemmas for the formal proof](#adjoint-overlap-construction-lemmas-for-the-formal-proof) | 59 |
 | [Mass gap: continuum theorem (H1)](#mass-gap-continuum-theorem-h1) | 95 |
 | [Mass gap: lattice input (U1)](#mass-gap-lattice-input-u1) | 472 |
 | [Wilson-Majorana route](#wilson-majorana-route) | 99 |
@@ -158,6 +158,7 @@ Short statements about sectors, charges, rotations, locality and limits, mostly 
 | [`overlap_even_remainder_20261210`](overlap_even_remainder_20261210) | 9 | Uniform coupling remainder for the complete first overlap block |  |
 | [`overlap_fermion_antifields_20261229`](overlap_fermion_antifields_20261229) | 29 | The quantum gluino equations at every rank |  |
 | [`overlap_formal_center_sector_20261230`](overlap_formal_center_sector_20261230) | 780 | Adjoint center-sector and zero-mode-safe finite source suppliers |  |
+| [`overlap_frame_columns_20261231`](overlap_frame_columns_20261231) | 47 | Finite tests for the short-distance frame |  |
 | [`overlap_free_jets_20261231`](overlap_free_jets_20261231) | 48 | Free fields in every weight and the two coupling intervals |  |
 | [`overlap_invariant_closure_20261230`](overlap_invariant_closure_20261230) | 29 | Weak and strong closure of the compressed local algebra |  |
 | [`overlap_invariant_lift_20261230`](overlap_invariant_lift_20261230) | 33 | The isometric lift from the invariant space |  |
