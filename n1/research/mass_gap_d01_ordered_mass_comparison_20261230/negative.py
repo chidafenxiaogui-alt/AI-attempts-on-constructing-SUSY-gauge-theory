@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 import runpy
+import re
 import shutil
 from tempfile import TemporaryDirectory
 
@@ -31,7 +32,7 @@ def test(root):
         ("Replay.lean", lambda data: data + b"\n"),
         ("kernel.log", lambda data: data.replace(b"2432 project", b"2431 project")),
         ("kernel.log", lambda data: data.replace(b"512 local", b"511 local")),
-        ("kernel.log", lambda data: data.replace(b"76374 constants", b"0 constants")),
+        ("kernel.log", lambda data: re.sub(rb"\b(?:76374|76356) constants\b", b"0 constants", data, count=1)),
     ]
     with TemporaryDirectory() as temp:
         clone = Path(temp) / "copy"
