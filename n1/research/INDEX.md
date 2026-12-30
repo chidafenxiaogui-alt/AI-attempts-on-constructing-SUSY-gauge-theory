@@ -52,7 +52,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/joint60_followup_20261209`](joint60_followup_20261209) | 26 | Complete source bounds and the shrinking Wilson mass-window obstruction |  |
 | [`n1/research/joint65_20261209`](joint65_20261209) | 39 | Joint Wilson and overlap research toward two scores of 65 |  |
 | [`n1/research/joint65_20261211`](joint65_20261211) | 546 | Original-measure calibration and the inherited second-block scalar |  |
-| [`n1/research/lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 142 | The nodes of the lattice gap theorem, split into leaves |  |
+| [`n1/research/lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 145 | The nodes of the lattice gap theorem, split into leaves |  |
 | [`n1/research/lattice_gap_statement_20261229`](lattice_gap_statement_20261229) | 44 | The lattice mass gap theorem as a Lean statement, and the nodes that would give it |  |
 | [`n1/research/lattice_moves_20261230`](lattice_moves_20261230) | 18 | Translations and reflections of the finite lattice integral |  |
 | [`n1/research/leaf_questions_20261230`](leaf_questions_20261230) | 1 | Three questions about the lattice leaves: residual mass, averaged scalar, reflection planes |  |
@@ -718,7 +718,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_actual_physical_source91_20261230`](post100_actual_physical_source91_20261230) | 9 | Actual H2 owner transport and physical source scaling-degree receivers |  |
 | [`n1/research/post100_actual_physical_source92_20261230`](post100_actual_physical_source92_20261230) | 14 | Strict actual native stored-face, owner energy and fine-seed reserve receivers |  |
 | [`n1/research/post100_actual_physical_source93_20261230`](post100_actual_physical_source93_20261230) | 31 | Strict actual native local owner six-row reserve |  |
-| [`n1/research/post100_actual_physical_source94_20261230`](post100_actual_physical_source94_20261230) | 40 | Strict actual original native owner and compulsory scalar assembly |  |
+| [`n1/research/post100_actual_physical_source94_20261230`](post100_actual_physical_source94_20261230) | 40 | Actual original native owner and compulsory scalar assembly |  |
 | [`n1/research/post100_pr1665_review`](post100_pr1665_review) | 3 | Exact original-link Ward words and conditional spectral comparison intake |  |
 | [`n1/research/post100_pr1687_review`](post100_pr1687_review) | 3 | Exact original Wilson magnetic patch and joint-rate intake |  |
 | [`n1/research/post100_pr1690_review`](post100_pr1690_review) | 8 | Independent GPT-family formal scope review of #1690 |  |
