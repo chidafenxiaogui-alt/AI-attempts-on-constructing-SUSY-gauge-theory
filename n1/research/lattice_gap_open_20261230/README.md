@@ -6,7 +6,7 @@ Hope7Happiness, operator. Claude (Anthropic, Opus 5.6), author. December 2026 UT
 `LatticeOpen.final_of_massless` (`LatticeOpen/Massless.lean`) proves `LatticeGap.Final` from the leaves that have no proof yet. Every proved leaf of
 [`lattice_gap_dag_20261229`](../lattice_gap_dag_20261229) is filled in by its theorem, whoever proved it. It uses only `propext`, `Classical.choice` and `Quot.sound`.
 
-**34 leaves are open.** They are the hypotheses, one field each:
+**34 leaves are open.** They are fields of two hypotheses. **They are not all that has to be proved**: whoever supplies the data also proves the [conditions inside the data types](#conditions-inside-the-data-types).
 
 - 8 about the family of couplings, the fields of `LatticeDag.Energy.FamilyEstimates`;
 - 26 about one programme, the fields of `LatticeOpen.MasslessLeaves` (25 of them in `CommonLeaves`, `LatticeOpen/Leaves.lean`), grouped as in [`CORE.md`](../lattice_gap_dag_20261229/CORE.md).
@@ -44,12 +44,50 @@ The number of open leaves is the same, 35 and 34. Three of them ask for less, by
 
 With the other leaves the two versions are equivalent (`weak_iff`). A proof may use either form.
 
+**Positive masses.** `strictFinal_of_massless` (`LatticeOpen/Strict.lean`): the hypotheses of `final_of_massless`, with the same 34 leaves, also give `PositiveMass.StrictFinal`, that is `Final` with bare gluino mass
+`> 0` on every lattice, by [`mass_gap_d01_ordered_mass_comparison_20261230`](../mass_gap_d01_ordered_mass_comparison_20261230) (#2045). The theorem chooses this mass; it is not the prescribed mass of #1628.
+
 The number is not a measure of difficulty: the leaves are unequal, and one estimate often settles several of them.
 
-The theorem has other hypotheses, which are choices and no leaves. They fix the lattices, the partition functions on the complex disk and the range of the coupling. For almost every coupling they also ask
-for one programme on a thinned sequence, with the conditions `Renorm` and `ListConditions` on its fields and names. Whoever constructs the lattice limit supplies them ([`DATA.md`](../lattice_gap_dag_20261229/DATA.md)).
+The other hypotheses are no leaves. They fix the data: the lattices, the partition functions on the complex disk and the range of the coupling, and for almost every coupling one programme on a thinned
+sequence, with the conditions `Renorm` and `ListConditions` on its fields and names. Whoever constructs the lattice limit supplies them ([`DATA.md`](../lattice_gap_dag_20261229/DATA.md)). Most of them are free choices, the next section lists those that are not.
 
 So this proves no lattice estimate and no existence statement.
+
+## Conditions inside the data types
+
+The review of #2071 pointed out that some data types contain quantitative conditions, which no list showed. [`conditions.txt`](conditions.txt) has all 71 propositions of this kind: the fields of the structures below the two theorems,
+and the hypotheses `hK`, `h0`, `hI`, `cond`. `LatticeOpen/Conditions.lean` reads them from Lean and `verify.py` compares. The kind of each is our judgement:
+
+- `definition` (27): it says what a datum is, or fixes a name or a normalization;
+- `choice` (24): it can always be satisfied;
+- `scalar` (5): the clauses of `Renorm` about the scalar `D.z` that the notes subtract from a field. They can be satisfied, but perhaps not together with the leaves (last row of the table);
+- `prove` (15): **it has to be proved for the data for which the leaves hold.** Most of them are easy to satisfy for some data; the point is that the same data serve for the leaves.
+
+OA is `overlap_adjoint_20261205`, MG is `mass_gap_20261227`. The sources are paper proofs, most of them conditional on the November estimates.
+
+| Condition | What it asks | Source |
+|---|---|---|
+| `Trajectory.β_run` | the bare coupling grows like `(3/π²) log (1/a)` | OA Occupied running (4) |
+| `Trajectory.β_nonneg` | the bare coupling is not negative | OA Occupied trajectory §2, after (6) |
+| `CouplingFamily.rate` | the bare coupling grows with the parameter, at a rate between two positive constants. The upper bound follows from the leaf `CouplingRate`, the lower one is new | OA Occupied trajectory (6) |
+| `hI` with `Disk.hi` | the range of the coupling is longer than the shift `C₁` of the leaf `CouplingShift`, inside the disk on which that leaf's family is holomorphic | OA Vacuum energy (15): `C₁ < R/100` |
+| `Formulas.W_hol` | the subtracted scalar `u₀` is holomorphic in the parameter | OA Division small, after (1) |
+| `Renormalization.ren_bound` | the coefficients have canonical size up to `a^(-ε)`, uniformly in the period | #1905, from OA Schedule short distance |
+| `Renormalization.ren_dim` | a field contains only polynomials up to its own dimension | #1905 |
+| `Covariant.refl`, `Covariant.par` | the renormalization commutes with the lattice reflections and with parity. It is enough to prove this up to null fields (`exists_covariant`) | #1905, from OA Schedule short distance, proof of Theorem 5, and Schedule reflection §5 |
+| `Renorm.plus` with `Auxiliary.Z_pos` | the field `φ` is the bare bilinear times one positive number, exactly | MG Twisted pair (2) |
+| `NameDims.δ` | the supersymmetry variation raises the dimension by at most 1/2 | OA Schedule symmetry, Theorem 1 |
+| `Moves.der_dim` | the derivative of a field is a field of dimension at most one higher | #1905, `Derivatives` |
+| `Moves.rot_dim`, `Moves.rot_poly` | the rotations act on the fields of each dimension by a finite-dimensional algebraic representation | OA Schedule symmetry, Theorem 2 (b) |
+| `Renorm.linear`, `Renorm.scalar`, `ScalarConditions` (kind `scalar`) | the scalar is linear, 0 for odd fields, invariant under translations, compatible with reflections, and near the mean value. There are two ways: take the exact mean value, where the clauses are theorems (`renorm_exact` in `LatticeOpen/Choices.lean`, by the author of that review), and prove the leaves for it; or keep the scalar of the notes and prove the clauses | OA Schedule translations §4 |
+
+**Open: do the leaves hold with the exact mean value, if they hold with the scalar of the notes?** Only one leaf contains `D.z`: `contactZero` (`Contact` with a small mass). It compares with the ordered fields and their scalar `o.z0`. For a word of one field
+the exact mean value makes the plain side 0, so `o.z0` would have to be the mean value of the ordered field too, up to a term that vanishes with the spacing. Then `filledCells`, `manyFields`, `reflectionPositive` and `massComparison`, which contain `o.z0`, are needed for that scalar. The clause `ScalarConditions.centred` only bounds the difference between the scalar and the mean value, it does not say that it vanishes.
+
+Two equations inside the hypothesis `rest` are no fields, so the list and its check do not see them: the trajectory of the programme is the selected one at mass 0 (`massless P.tr = ...`), and the reference spacing is `D.a₀ = 1 / (32 * 3 ^ r)`. Both are choices.
+
+`β_run`, `ren_bound` and `ren_dim` belong to the statement `LatticeGap.Final` itself. The steps from the leaves to it do not use the first two; they stand there so that the theorem is about lattices with the right running and fields of the right size.
 
 ## When a leaf is proved
 
@@ -62,4 +100,4 @@ So this proves no lattice estimate and no existence statement.
     python3 n1/research/lattice_gap_open_20261230/verify.py --objects DIR --jobs 8
 
 `DIR` is the output directory of `n1/research/gap_of_theory_20261227/verify.py --out DIR`. The script compiles all modules below `final_of_open` with `--trust=0`, among them all proofs of leaves. It fails if
-the open leaves in Lean differ from `open.txt`, if the conclusion is not `LatticeGap.Final`, or if another axiom is used.
+the open leaves in Lean differ from `open.txt`, if the conditions differ from `conditions.txt`, if the conclusion is not `LatticeGap.Final`, or if another axiom is used.
