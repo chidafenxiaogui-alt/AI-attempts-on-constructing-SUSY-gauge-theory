@@ -70,6 +70,8 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/lean_h1_stress_errors_20261230`](lean_h1_stress_errors_20261230) | 21 | Three noisy stress readings or their three cumulative totals |  |
 | [`n1/research/lean_h1_vacuum_identification_20261230`](lean_h1_vacuum_identification_20261230) | 30 | Vacuum identification of local point fields |  |
 | [`n1/research/lean_h1_vacuum_stress_20261230`](lean_h1_vacuum_stress_20261230) | 21 | One vacuum measurement per radius for the stress normalization |  |
+| [`n1/research/lean_stress_local_words_20261230`](lean_stress_local_words_20261230) | 30 | Reading stress translations from a countable Euclidean window |  |
+| [`n1/research/lean_stress_window_errors_20261230`](lean_stress_window_errors_20261230) | 20 | Finite lattice readings at each scale for the stress translation test |  |
 | [`n1/research/limit_form_bounded_20261230`](limit_form_bounded_20261230) | 5 | A limit of energy-bounded forms is energy-bounded |  |
 | [`n1/research/limit_form_general_20261230`](limit_form_general_20261230) | 5 | Limit of energy-bounded forms: general functional-analysis subset |  |
 | [`n1/research/mass_gap_20261227`](mass_gap_20261227) | 15 | Xu's mass gap argument and our construction |  |
