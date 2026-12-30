@@ -168,7 +168,8 @@ theorem final_of_leaves (P : Programme) (E : FieldNodes.Euclid P)
     di
     (Sectors.sectorExpansion_of_leaves v.localization v.products v.point v.form)
     (Sectors.sectorContinuation_of_leaves v.smearing v.dense v.tube) (LatticeMap.vacuumNonzero _) tie
-    (FieldNodes.null_of_sectors di fo energy lo lr su st sectors) fo energy lo lr su mu an st cu ro
+    (FieldNodes.null_from_sectors sectors energy fun s => have en := energy s
+      di _ (fo s).1 (lr s en).1 (su s en).1 ⟨(fo s).2, lo s en, (lr s en).2, (su s en).2, st s en⟩) fo energy lo lr su mu an st cu ro
     (Ring.expansion_of_leaves _ r.euclidean products)
     (Ring.ring_of_leaves _ fo lr su la mu cu inj constantPair r.exact
       (NeutralExp.neutralExpansion_of_leaves r.euclidean tie fo lr mu inj products constantPair) average) xi

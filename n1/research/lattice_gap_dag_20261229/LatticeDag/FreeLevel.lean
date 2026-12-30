@@ -65,7 +65,7 @@ def CanonicalSizeLevel {n : ℕ} (r : ℕ → ℝ) (T : ℕ → (γ : Fin 4 → 
       ∑ k ∈ Finset.range (n - 2 * order γ + 1), ((r q ^ ((k : ℝ) / 2 + order γ - 4) : ℝ) : ℂ) • A q γ k V) ∧
     ∀ ε : ℝ, 0 < ε → ∀ γ k V (l : Label →ₗ[ℂ] ℂ), ∃ C : ℝ, ∀ q, ‖l (A q γ k V)‖ ≤ C * r q ^ (-ε)
 
-/-- No hypothesis of the final theorems (`null_of_sectors` gives `NullFields` from `SectorFreeLimit`); used on paper in the proof of `SectorFreeLimit`.
+/-- No hypothesis of the final theorems (`null_from_sectors` gives `NullFields` from `SectorFreeLimit`); used on paper in the proof of `SectorFreeLimit`.
 
 At short distance the two-point functions of suitable fields tend to those of the free theory. The field at the scale `r q` is
 that of the note, `O^[q](V; h) = Σ_γ O(T q γ V; ∂^γ h)`: the component `γ` is a label of dimension at most `n/2 - |γ|`. Its reflection is

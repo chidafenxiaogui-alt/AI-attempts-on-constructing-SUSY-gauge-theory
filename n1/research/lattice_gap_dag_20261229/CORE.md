@@ -45,7 +45,7 @@ Row 12 serves two leaves in two forms. `FluxFormula` needs the theorem of the wi
 | 13 | `ExpansionBound`, `SmallCluster` |
 | new: the charge modulo four is a symmetry on the lattice at mass 0 | `LatticeCharge` |
 
-The 25 leaves one by one, grouped by subject. `FreeLimitLevel`, the same statement as `SectorFreeLimit` for the vacuum of the whole theory, was one more. It is no hypothesis any more (`null_of_sectors`); the paper proof of `SectorFreeLimit` uses it, so there is one leaf less and not less physics:
+The 25 leaves one by one, grouped by subject. `FreeLimitLevel`, the same statement as `SectorFreeLimit` for the vacuum of the whole theory, was one more. It is no hypothesis any more (`null_from_sectors`); the paper proof of `SectorFreeLimit` uses it, so there is one leaf less and not less physics:
 
 ## 1. Size of correlation functions on the large torus
 
