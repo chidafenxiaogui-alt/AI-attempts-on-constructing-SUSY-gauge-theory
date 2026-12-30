@@ -728,7 +728,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/post100_pr1785_review`](post100_pr1785_review) | 4 | Exact conditional joint endpoint spectral weights and original-measure intake |  |
 | [`n1/research/post100_pr1788_review`](post100_pr1788_review) | 10 | Exact reviewed center-sector finite supplier intake |  |
 | [`n1/research/quartic_20261123`](quartic_20261123) | 15 | Fourth-order SYM: an exact matching result and a joint-blocking construction | #2, #3 |
-| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 325 | Reconstruction leaves |  |
+| [`n1/research/reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 329 | Reconstruction leaves |  |
 | [`n1/research/schwartz_kernel_20261230`](schwartz_kernel_20261230) | 30 | Three standard facts about Schwartz functions: products are total, the kernel theorem, and pairs with zero der |  |
 | [`n1/research/sector_charges_20261230`](sector_charges_20261230) | 9 | The supersymmetry charges of almost every sector |  |
 | [`n1/research/sector_root_20261230`](sector_root_20261230) | 8 | The square root of the weight of a set of sectors |  |
@@ -789,6 +789,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/torus_ward_sum_20261230`](torus_ward_sum_20261230) | 8 | A conserved odd current has zero total variation on the torus |  |
 | [`n1/research/transport_bounds_20261216`](transport_bounds_20261216) | 86 | Overlap contact bounds at every fixed order and Wilson sources at the one-loop edge |  |
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
+| [`n1/research/u1_owner_entries_20261230`](u1_owner_entries_20261230) | 2 | Three entries of the component estimate (12.9): scalars, retained second components, long base tails |  |
 | [`n1/research/ultraviolet_20261123`](ultraviolet_20261123) | 13 | Further ultraviolet and positivity estimates | #5 |
 | [`n1/research/ward_real_time_20261230`](ward_real_time_20261230) | 19 | The Ward identity at real time |  |
 | [`n1/research/wilson_bare_coupling_window`](wilson_bare_coupling_window) | 3 | A thermal Wilson low-band estimate at a fixed multiple of the squared bare coupling | #61, #64, #66, #76, #81, #86, #89, #97, #100, #105 |
