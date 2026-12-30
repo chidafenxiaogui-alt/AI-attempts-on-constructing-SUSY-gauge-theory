@@ -11,6 +11,9 @@ reading is the one of the old text.
 
 **Kind.** ROUTINE: general mathematics or a finite lattice identity. CORE: needs a uniform estimate, the renormalization group or a physical input. MIXED: both.
 
+**The smaller leaves** of `final_of_small` are compared in [SPLITS.md](SPLITS.md), by two readers (Gemini). Upstream's Claude compared the 18 of them that need physics once more (reading, not compiling): all say what the notes
+mean, no objection (#1686, comments 8217323839 and 8217345793).
+
 **Ordered fields.** The notes order the letters of each field by themselves (they subtract the contractions inside a field). The leaves whose names end in `O` do the same. The other leaves about the
 large torus speak about limits only. The leaf `Contact` ("contact is lower") passes to the plain polynomials of `Final`. The leaves about the small torus use plain polynomials; #1910 shows
 on paper that this makes no difference in the limit.
