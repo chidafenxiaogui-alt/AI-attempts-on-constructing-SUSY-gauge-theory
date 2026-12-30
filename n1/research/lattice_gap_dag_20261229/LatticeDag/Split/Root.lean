@@ -1,4 +1,4 @@
-import LatticeDag.Split.Ward
+import LatticeDag.Split.WardHalf
 import LatticeDag.Split.Smooth
 import LatticeDag.Split.Ring.Scalar
 import LatticeDag.Split.Ring.FreeModel
@@ -12,7 +12,8 @@ import LatticeDag.Split.Lattice
 The data are `P.tr`, `P.R` (`P.limit` is not used: `SmallLattice.withLimit`), `op`, `D`, `X`, `n`, `o`.
 Order: the leaves on words (`SmallLattice`) give the functions `G`; with the leaves on `G` (`SmallPoints`) the reconstruction gives a theory for each selection; `exists_limits` gives the limit
 theories `l` with `Chosen`, `Named`, `Supplied`; the leaves that mention the limit theories (`SmallLimit`) are asked for every such `l`. So nothing is circular.
-`WardBeside` does not mention the limit theories: it gives the descent of the variation, which their construction needs. `OuterDecay` has the premise of zero energy on them, and it is asked at the end.
+`WardBesideHalf` does not mention the limit theories: it gives the descent of the variation, which their construction needs. `OuterDecayHalf` has the premise of zero energy on them, and it is asked at the end.
+Both speak about the currents `J` only. The same for `J̄` is proved when the limit theories are there (`part_of_facts`).
 -/
 
 noncomputable section
@@ -69,7 +70,7 @@ structure SmallLattice (P : Programme) (op : Selection P.R → Moves) (D : Notes
   rotation : Energy.Choice P.tr → Energy.BoxFlux P n → WordRotationO P o.R (opsOf op)
   kernel : Energy.Choice P.tr → Energy.BoxFlux P n → OrderedKernel P
   flux : Energy.FluxFormula D n
-  ward : Ordered.WardBeside P o.R n
+  ward : Ordered.WardBesideHalf P o.R n
   -- the small torus
   pair : Xi.TwistedPair X
   periodic : PeriodicEstimate X
@@ -85,7 +86,7 @@ structure SmallPoints (P : Programme) (E : Euclid P) (n : Names) : Prop where
 
 /-- The leaves on the limit theories `P.limit`. -/
 structure SmallLimit (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Names) (o : Ordered.Fields P) : Prop where
-  outer : Ordered.OuterDecay P o.R n
+  outer : Ordered.OuterDecayHalf P o.R n
   -- the small torus
   loc : PeriodicDerivative X E
   null : Xi.NullInP X
@@ -159,7 +160,7 @@ theorem limits {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Auxiliary
     built_of_leaves c.space c.poincare c.fields c.covariant c.tube c.swap ⟨f.points s, f.trans s, f.rot s, f.der s, f.refl s, f.bound s⟩
   exists_limits (E := ⟨opsOf op, G⟩) built (fun _ => rfl)
     (p.labels choice (Energy.boxFlux_of_formula (bounds_of_ordered l.renorm ⟨g, l.translation⟩ l.contact l.filled l.reflection l.mass) l.flux)).full_turn
-    l.list.mirror (Ordered.descends_of_ward sw f built l.ward)
+    l.list.mirror (Ordered.descends_of_half sw f built l.ward)
 
 /-! ## One programme -/
 
@@ -171,12 +172,16 @@ theorem part_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Au
   have b := bounds_of_ordered l.renorm ⟨g, l.translation⟩ l.contact l.filled l.reflection l.mass
   have adj := adjoint_ops op G (l.renorm.reflection 0)
   have leaves : FieldLeaves P ⟨opsOf op, G⟩ D n := ⟨fun _ _ => fields.points, fields.trans, fun _ _ => fields.rot, p.der, fields.refl, l.seam, p.chess⟩
-  have ordered : Ordered.Leaves X D ⟨opsOf op, G⟩ n o := ⟨l.filled, l.reflection, l.many, l.mass, fun _ _ => sw, Ordered.euclideanWardO_of_ward named l.ward t.outer⟩
-  have plain := Ordered.plain_of_ordered l.renorm g.pos l.contact ordered
   have box := Energy.boxFlux_of_formula b l.flux
+  -- the halves for `J̄`
+  have pa := (p.labels choice box).full_turn
+  have ward := Ordered.wardBeside_of_half sw fields (built fields cl.closed chosen) (fun _ => rfl) pa l.list.mirror l.list.odd l.ward
+  have outer := Ordered.outerDecay_of_half sw fields (built fields cl.closed chosen) (fun _ => rfl) pa l.list.mirror l.list.odd t.outer
+  have ordered : Ordered.Leaves X D ⟨opsOf op, G⟩ n o := ⟨l.filled, l.reflection, l.many, l.mass, fun _ _ => sw, Ordered.euclideanWardO_of_ward named ward outer⟩
+  have plain := Ordered.plain_of_ordered l.renorm g.pos l.contact ordered
   have words := plain.words choice box
   have parity := OneMap.parityOfLabels_of_covariant fields cl.closed chosen words l.renorm.fields
-  have cons := Ordered.conservedBeside_of_ward (near_of_ordered l.renorm l.contact l.many l.mass) l.ward
+  have cons := Ordered.conservedBeside_of_ward (near_of_ordered l.renorm l.contact l.many l.mass) ward
   have odd := Energy.oddCurrents_of_conserved cons l.list.odd named parity words fields cl.closed chosen
   have core : CoreLeaves P n := ⟨l.list.dims, l.list.mirror.toMirrorNames, supplied, t.stress, t.total, t.spin, t.square, t.half, t.act, t.dilation, t.small, t.running⟩
   obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := chargeLeaves_of_core fields cl.closed chosen adj l.renorm words odd plain.ward cl.wardReal named small.charges core

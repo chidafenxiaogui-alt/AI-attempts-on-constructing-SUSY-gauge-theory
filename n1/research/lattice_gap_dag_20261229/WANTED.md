@@ -36,7 +36,7 @@ Anyone may take a free one of the open ones. Please write one line with its name
 
 - `ReflectionPositiveO`: choose "for late i" after a finite set of labels, instead of one i for all labels. The bound on the words would then come from `ManyFieldsO`. Not checked: the uniform boundedness argument is on paper only; a scalar continuous at each cutoff is needed and is not in `Conventions`; that `cell_limit` needs only this form was read, not compiled; the other uses (`Refl4.lean`, `Two.lean`) were not looked at. No text changes for now.
 
-- `EuclideanWardO`, `ConservedBeside` and `VariationDescends`: done in `final_of_small`. They follow from two leaves, `WardBeside` and `OuterDecay` (`LatticeDag/Split/Ward.lean`). `ConnectedOnce` of an earlier proposal is `WardBeside`; the number `c` is now a clause of its own.
+- `EuclideanWardO`, `ConservedBeside` and `VariationDescends`: done in `final_of_small`. They follow from two leaves about the currents `J`, `WardBesideHalf` and `OuterDecayHalf` (`LatticeDag/Split/WardHalf.lean`); the halves for `J̄` are proved from them by the reflection of the time axis. `ConnectedOnce` of an earlier proposal is `WardBeside`, now a theorem; the number `c` is now a clause of its own.
 
 ## What `Final` does not say
 
