@@ -531,6 +531,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_d01_measured_path_geometry_20261230`](overlap_d01_measured_path_geometry_20261230) | 32 | Measured paths on the positive sea |  |
 | [`n1/research/overlap_d01_partial_observation_20261230`](overlap_d01_partial_observation_20261230) | 33 | What a finite record preserves of a projected two-row word |  |
 | [`n1/research/overlap_d01_projected_sea_rows_20261230`](overlap_d01_projected_sea_rows_20261230) | 36 | Two projected rows on the original positive sea |  |
+| [`n1/research/overlap_d01_record_rotations_20261230`](overlap_d01_record_rotations_20261230) | 36 | What one open transport can reveal about a projected sea row |  |
 | [`n1/research/overlap_d01_root_orthogonality_20261230`](overlap_d01_root_orthogonality_20261230) | 30 | Root rotations of measured paths on the positive sea |  |
 | [`n1/research/overlap_d11_nonexact_center_flux_20261226`](overlap_d11_nonexact_center_flux_20261226) | 39 | Nonexact center flux in the four-sign adjoint overlap measure |  |
 | [`n1/research/overlap_e07_physical_scope_20261229`](overlap_e07_physical_scope_20261229) | 10 | E07.2 on original links, including the measured coincidences |  |
