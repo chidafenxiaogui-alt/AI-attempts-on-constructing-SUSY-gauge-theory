@@ -26,9 +26,11 @@ Row 1 comes first, the cited proofs of most other rows use it.
 | 9 | The bare coupling as a function of the renormalized one, with the same constants for all boxes | `CouplingRate`, `TwoBoxes` | OA Occupied trajectory (4), (6); Vacuum energy (15), (16) |
 | 10 | The trace of the stress tensor on small cells, with a constant that knows only the deficit of the box | `EnergyGrowth`, `EnergyNonneg` | OA Vacuum energy (13), (19)-(21), Lemmas 6, 7 |
 | 11 | Asymptotic freedom: at short distance the correlations of two and of four fields are free up to an error that goes to 0 | `FreeLimitLevel`, `SectorFreeLimit` | OA Schedule short distance, Theorem 1 (9); Schedule sectors §6 |
-| 12 | The running of the coupling at short distance in the continuum limit | `LogLower` | OA Running witness, Theorem 2 (19) |
+| 12 | The running of the coupling at short distance, in the continuum limit and in a finite box | `LogLower`; in the finite box `FluxFormula` | OA Running witness, Theorem 2 (19); in the box Trace action (16) |
 | 13 | The short distance expansion with a bound on its remainder | `SquareNotClosed`, `SameExpansion` | OA Curl identity §§2-5; Schedule expansion, Theorem 1 (2); MG Periodic functional §5 (9) |
 | 14 | On the small torus with flux the zero modes give a lower bound, uniform in the cutoff | `TwistedPair` | MG Twisted pair (4), (10) |
+
+Row 12 serves two leaves in two forms. `FluxFormula` needs the theorem of the witness note in the finite box, (16) of the trace note. The leaf `LogLower` must not be used there: it has the premise that the vacuum energy is zero, and `FluxFormula` is used to prove that, so the argument would be circular.
 
 **The smaller leaves** of [SPLITS.md](SPLITS.md) belong to the same estimates. Take them instead of a leaf marked MIXED, and instead of `Rotations`, `PeriodicBound`, `ChargeScale`, `LogLower`, which follow from them:
 
@@ -74,7 +76,7 @@ One family of partition functions with its continuation to complex couplings (`E
 | leaf | in words | place | what is missing |
 |---|---|---|---|
 | `PartitionSize` | both partition functions are at most `e^{M V}` on a disk of complex couplings (in `final_of_lattices` only this bound: `PartitionBound`) | OA Division small (1); Vacuum energy, Lemma 1 (b) | for the twisted boundary condition the note refers to the untwisted packets and does not go through them again: the weakest point of this group. This part (Lemma 1 (a), (b) and the bound for the twisted condition) is claimed by upstream on #1686, paper |
-| `OnePoint` | on each lattice, at one real coupling, `Z_A ≥ e^{-A V}` | OA Division periods (3) | |
+| `OnePoint` | on each lattice, at one real coupling, `Z_A ≥ e^{-A V}` | OA Division small (2)-(5); Division periods (3) | flat gauge fields: for some that are not gauge equivalent to the trivial one the lattice Dirac operator has zero modes, and the Pfaffian vanishes. A direct lower bound on a large box has to deal with them; for this there are only partial results (U01). The notes avoid it: in the first boxes they keep only links near the identity, where the antiperiodic signs keep the eigenvalues away from 0, and a large box is a smaller one with one more step. The article (#2008, chapter 14, Problem 3) says that a reader should examine whether this is complete |
 | `TwistBound` | in the limit `Z_P ≤ Z_A` | OA Vacuum energy, Lemma 2 | |
 | `SmallBoxes` | in the first boxes `Z_P` is not small | Lemma 3 | |
 | `CouplingRate` | the bare coupling moves with the renormalized one at a bounded rate | OA Occupied trajectory (6) | |

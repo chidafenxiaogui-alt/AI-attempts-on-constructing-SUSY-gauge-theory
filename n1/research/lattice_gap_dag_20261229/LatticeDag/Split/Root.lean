@@ -222,11 +222,11 @@ theorem final_of_small {fam : CouplingFamily} (S : Energy.Disk fam) {k K : ℕ} 
     (cond : ∀ n, ∀ᵐ δ ∂MeasureTheory.volume.restrict (Energy.cut fam h0 hI).I, Q n δ)
     (rest : ∀ δ ∈ (Energy.cut fam h0 hI).I, (∀ n, Q n δ) → ∀ (p c : ℕ → ℕ) (hp : StrictMono p) (hc : StrictMono c), Energy.Choice ((fam.tr δ).sub p c hp hc) →
       BoundsSplit.VacuumLower (tr := (fam.tr δ).sub p c hp hc) (fun i N => S.w δ (p i) (c N)) →
-      ∃ (P : Programme) (p' c' : ℕ → ℕ) (hp' : StrictMono p') (hc' : StrictMono c'), P.tr = ((fam.tr δ).sub p c hp hc).sub p' c' hp' hc' ∧
+      ∃ (P : Programme) (p' c' : ℕ → ℕ) (hp' : StrictMono p') (hc' : StrictMono c'), massless P.tr = massless (((fam.tr δ).sub p c hp hc).sub p' c' hp' hc') ∧
         ∃ op D X n o, Grid D ∧ SmallLattice P op D X n o ∧ AfterWords P op X n o) : Final := by
   refine final_of_core S h0 hI h f cl cond fun δ hδ hQ p c hp hc ch lower => ?_
   obtain ⟨P, p', c', hp', hc', e, op, D, X, n, o, g, l, after⟩ := rest δ hδ hQ p c hp hc ch lower
-  obtain ⟨t, E, part⟩ := programme_of_small P op D X n o (e ▸ ch.sub hp' hc') cl small g l after
+  obtain ⟨t, E, part⟩ := programme_of_small P op D X n o (choice_of_massless e (ch.sub hp' hc')) cl small g l after
   exact ⟨withLimit P t, p', c', hp', hc', e, E, D, auxOf X t, n, fieldsOf o t, part⟩
 
 /-- **`Final` on the lattices of the notes.** The periods are `3^i` and the spacings `1 / (32 · 3^j · 3^(l N))`; the first spacing `a₀` is one of the numbers `1 / (32 · 3^r)`.
@@ -238,11 +238,11 @@ theorem final_of_lattices {fam : CouplingFamily} {j l K : ℕ} (lat : Energy.Lat
     (cond : ∀ n, ∀ᵐ δ ∂MeasureTheory.volume.restrict (Energy.cut fam h0 hI).I, Q n δ)
     (rest : ∀ δ ∈ (Energy.cut fam h0 hI).I, (∀ n, Q n δ) → ∀ (p c : ℕ → ℕ) (hp : StrictMono p) (hc : StrictMono c), Energy.Choice ((fam.tr δ).sub p c hp hc) →
       BoundsSplit.VacuumLower (tr := (fam.tr δ).sub p c hp hc) (fun i N => S.w δ (p i) (c N)) →
-      ∃ (P : Programme) (p' c' : ℕ → ℕ) (hp' : StrictMono p') (hc' : StrictMono c'), P.tr = ((fam.tr δ).sub p c hp hc).sub p' c' hp' hc' ∧
+      ∃ (P : Programme) (p' c' : ℕ → ℕ) (hp' : StrictMono p') (hc' : StrictMono c'), massless P.tr = massless (((fam.tr δ).sub p c hp hc).sub p' c' hp' hc') ∧
         ∃ op D X n o, (∃ r : ℕ, D.a₀ = 1 / (32 * 3 ^ r)) ∧ SmallLattice P op D X n o ∧ AfterWords P op X n o) : Final := by
   refine final_of_small S h0 hI (h.core lat hK form hol) f cl small cond fun δ hδ hQ p c hp hc ch lower => ?_
   obtain ⟨P, p', c', hp', hc', e, op, D, X, n, o, a, l, after⟩ := rest δ hδ hQ p c hp hc ch lower
-  have ex : ExplicitLattice P.tr j _ := e ▸ ((lat.explicit δ).sub hp hc).sub hp' hc'
+  have ex : ExplicitLattice P.tr j _ := ExplicitLattice.of_massless e (((lat.explicit δ).sub hp hc).sub hp' hc')
   exact ⟨P, p', c', hp', hc', e, op, D, X, n, o, ex.grid a, l, after⟩
 
 end LatticeDag

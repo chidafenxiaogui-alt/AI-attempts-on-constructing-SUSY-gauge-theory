@@ -28,6 +28,12 @@ theorem ExplicitLattice.sub {tr : Trajectory} {j l : ℕ} (h : ExplicitLattice t
   obtain ⟨q, hq, eq⟩ := h.side
   exact ⟨h.pos, ⟨s ∘ c, hs.comp hc, fun N => es (c N)⟩, ⟨q ∘ p, hq.comp hp, fun i => eq (p i)⟩⟩
 
+/-- The form of the lattices does not depend on the gluino mass. -/
+theorem ExplicitLattice.of_massless {tr tr' : Trajectory} {j l : ℕ} (e : massless tr = massless tr') (h : ExplicitLattice tr' j l) : ExplicitLattice tr j l :=
+  have h' : ExplicitLattice (massless tr') j l := ⟨h.pos, h.spacing, h.side⟩
+  have k : ExplicitLattice (massless tr) j l := e ▸ h'
+  ⟨k.pos, k.spacing, k.side⟩
+
 /-- **`Grid`**, if the first spacing `a₀` of the notes is one of the numbers `1 / (32 · 3^r)`. -/
 theorem ExplicitLattice.grid {tr : Trajectory} {j l : ℕ} (h : ExplicitLattice tr j l) {D : Notes tr} (h0 : ∃ r : ℕ, D.a₀ = 1 / (32 * 3 ^ r)) : Grid D := by
   obtain ⟨s, hs, es⟩ := h.spacing

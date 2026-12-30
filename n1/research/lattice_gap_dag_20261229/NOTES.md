@@ -99,6 +99,7 @@
 - Leaves about the functions of the words are asked for functions that are smooth at different points. Without it the leaf would speak about every function that is equal almost everywhere, and would be false.
 - `LatticeCharge` is stated at mass 0. The first version had the mass of the programme, where the charge modulo four is no symmetry.
 - `Frame.step` was added after a proof of `ScalarStep` on paper needed it: the frame at short distance is one map for all dimensions.
+- The gluino mass of the programme is not fixed by the family of couplings. The first version of `rest` fixed it before the cutoffs were known, so the residual mass of the notes, which depends on the plateau of the cutoff, could not be used.
 - The cutoffs of `freeM` are radial by definition. The first version took any smooth cutoff, which need not be invariant under rotations.
 
 ## Open doubts
