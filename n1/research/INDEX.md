@@ -490,6 +490,9 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u1_post_map140_actual_sources_20261229`](mass_gap_u1_post_map140_actual_sources_20261229) | 84 | Original native source progress after Map 1.40: U1 research packet |  |
 | [`n1/research/mass_gap_u1_u07_fixed_height_20261229`](mass_gap_u1_u07_fixed_height_20261229) | 2 | U07: one retained observer cannot have a kinetic gap at a height where high lines are negligible |  |
 | [`n1/research/native_physical_referee_packet103_20261230`](native_physical_referee_packet103_20261230) | 55 | Native physical source and referee-proof support, 30 December (packet 103) |  |
+| [`n1/research/native_referee_linear_gaussian_packet104_20261230`](native_referee_linear_gaussian_packet104_20261230) | 38 | Actual linear Gaussian normalization and physical source support (30 December) |  |
+| [`n1/research/native_referee_physical_packet106_20261230`](native_referee_physical_packet106_20261230) | 63 | Actual native finite proof and referee-ready source packet 106 |  |
+| [`n1/research/native_referee_trajectory_sector_packet105_20261230`](native_referee_trajectory_sector_packet105_20261230) | 40 | Further actual owner, sector and referee-proof components (30 December) |  |
 | [`n1/research/november_allgrades_supercharge_20261201`](november_allgrades_supercharge_20261201) | 7 | November `AllGrades` Reconstruction, Supercurrent Ward Passage, and Four-Supercharge Closure (`D01`--`D12`, `E |  |
 | [`n1/research/november_c14_local_cofactor_20261202`](november_c14_local_cofactor_20261202) | 20 | Local Wilson cofactor estimates and a volume obstruction to a global singular-pair floor |  |
 | [`n1/research/november_c17_fixed_radius_20261202`](november_c17_fixed_radius_20261202) | 37 | Fixed-radius curved inverse and a summable collar budget for ratio-three Wilson RG |  |
@@ -633,6 +636,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/overlap_order_integration_review_20261229`](overlap_order_integration_review_20261229) | 4 | The integration step at any fixed order, read against November |  |
 | [`n1/research/overlap_ordered_charge_products_20261230`](overlap_ordered_charge_products_20261230) | 60 | Ordered products of localized charges on the original local domain |  |
 | [`n1/research/overlap_quantum_supercharge_rigidity_20261229`](overlap_quantum_supercharge_rigidity_20261229) | 58 | The higher quantum supercharges are fixed by the first one |  |
+| [`n1/research/overlap_reconstructed_sectors_20261230`](overlap_reconstructed_sectors_20261230) | 111 | Reconstructed sectors on a coupling interval |  |
 | [`n1/research/overlap_rotation_groups_20261230`](overlap_rotation_groups_20261230) | 95 | Euclidean rotations and one-parameter boosts on the reflection space |  |
 | [`n1/research/overlap_sector_fibres_20261230`](overlap_sector_fibres_20261230) | 109 | Polynomial fibres, the diagonal algebra and standard probability coordinates |  |
 | [`n1/research/overlap_sector_operators_20261230`](overlap_sector_operators_20261230) | 85 | Operators and positive functionals in a mixed vacuum |  |
@@ -815,6 +819,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/torus_ward_sum_20261230`](torus_ward_sum_20261230) | 8 | A conserved odd current has zero total variation on the torus |  |
 | [`n1/research/transport_bounds_20261216`](transport_bounds_20261216) | 86 | Overlap contact bounds at every fixed order and Wilson sources at the one-loop edge |  |
 | [`n1/research/two_cut_massive`](two_cut_massive) | 4 | Two local cuts in a uniformly massive Majorana integral | #40 |
+| [`n1/research/u03_actual_native_owner_delta432_20261230`](u03_actual_native_owner_delta432_20261230) | 56 | Native original owner-source delta (Lean4.32.0) |  |
 | [`n1/research/u03_actual_native_window_delta432_20261230`](u03_actual_native_window_delta432_20261230) | 33 | Original actual selected Gram/window covariance: native numerical delta |  |
 | [`n1/research/u04_original_full_incident_native432_20261230`](u04_original_full_incident_native432_20261230) | 61 | Actual native compulsory-owner / original selected signed full-incident component |  |
 | [`n1/research/u1_owner_entries_20261230`](u1_owner_entries_20261230) | 2 | Three entries of the component estimate (12.9): scalars, retained second components, long base tails |  |
