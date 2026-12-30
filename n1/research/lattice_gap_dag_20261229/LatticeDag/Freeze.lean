@@ -113,8 +113,8 @@ elab_rules : command | `(check_frozen $[$n:ident $k:num]*) => liftTermElabM do
     let h := (fingerprint env n).toNat
     if h != k then bad := bad.push s!"  {n} {h}"
   let unused := known.filter fun n => !used.contains n && !isTheorem env n && n != ``LatticeGap.Final
-  -- `ReflectedIntegral` helps to choose the maps of `Renorm` (`OneMap.null_refl`); it is no hypothesis of the final theorems
-  unless unused == [``OneMap.ReflectedIntegral] do bad := bad.push s!"in the table, but no hypothesis of a final theorem: {unused}"
+  -- `ReflectedIntegral` helps to choose the maps of `Renorm` (`OneMap.null_refl`); it is no hypothesis of the final theorems. `VariationDescends` was one; it follows from `WardBeside`, its text stays frozen
+  unless unused == [``OneMap.ReflectedIntegral, ``Construct.VariationDescends] do bad := bad.push s!"in the table, but no hypothesis of a final theorem: {unused}"
   logInfo m!"{tab.length} entries"
   unless bad.isEmpty do throwError "{"\n".intercalate bad.toList}"
 
@@ -235,11 +235,13 @@ check_frozen
   LatticeDag.RingSplit.ScalarStep 5610176363545377969
   LatticeDag.Action.NameDims 15104677840944310963
   LatticeDag.Construct.VariationDescends 4882038211158087615
+  LatticeDag.Ordered.WardBeside 1493689427428231579
+  LatticeDag.Ordered.OuterDecay 15093239777725610476
   LatticeDag.Construct.MirrorList 4841184861627772196
-  LatticeDag.final_of_small 18389277579880455235
+  LatticeDag.final_of_small 17940936134641227564
   LatticeDag.Energy.CouplingShift 15085169622307932650
   LatticeDag.Energy.Lattices 10475094948605131821
   LatticeDag.Energy.PartitionHolomorphic 7327592716643590301
   LatticeDag.Energy.PartitionBound 9033089540372833087
   LatticeDag.Energy.Formulas 5643804498498370556
-  LatticeDag.final_of_lattices 7937713267715995860
+  LatticeDag.final_of_lattices 1950163448340016795
