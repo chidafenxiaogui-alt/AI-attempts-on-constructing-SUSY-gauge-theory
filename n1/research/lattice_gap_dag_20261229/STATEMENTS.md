@@ -48,7 +48,6 @@ a complex disk. For closed leaves no data occur. `DATA.md` says which data to us
 | `TubeContinuation` | `FieldNodes.ClosedLeaves.tube` | `FieldNodes.TubeContinuation` | none |
 | `Swap` | `FieldNodes.ClosedLeaves.swap` | `FieldNodes.Swap` | none |
 | `SectorFreeLimit` | `ProgrammePart.sectors` | `FieldNodes.SectorFreeLimit P` | none |
-| `FreeLimitLevel` | `ProgrammePart.free` | `FieldNodes.FreeLimitLevel P E` | none |
 | `FilledCellsO` | `Ordered.Leaves.filled` | `Ordered.FilledCellsO (o.notes D)` | none |
 | `ReflectionPositiveO` | `Ordered.Leaves.reflection` | `Ordered.ReflectionPositiveO (o.notes D)` | none |
 | `MassComparisonO` | `Ordered.Leaves.mass` | `Ordered.MassComparisonO o.R o.z (o.notes D)` | none |

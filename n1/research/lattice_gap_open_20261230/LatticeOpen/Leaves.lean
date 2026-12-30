@@ -39,7 +39,6 @@ structure CommonLeaves (P : Programme) (op : Selection P.R → Moves) (D : Bound
   -- 4b. the supercurrent (4a, the vacuum energy: `Energy.FamilyEstimates`)
   fluxFormula : Energy.FluxFormulaHalf D n
   -- 5. short distances
-  freeLimitLevel : ∀ G, Words P op o G → FieldNodes.FreeLimitLevel P ⟨opsOf op, G⟩
   sectorFreeLimit : ∀ G t, Theories P op n o G t → SectorFreeLimit (withLimit P t)
   shortDistanceFrame : ∀ G t, Theories P op n o G t → RingSplit.ShortDistanceFrame freeM (withLimit P t)
   runningWitness : ∀ G t, Theories P op n o G t → Decay.RunningWitness (withLimit P t)

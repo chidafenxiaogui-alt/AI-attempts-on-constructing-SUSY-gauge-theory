@@ -115,7 +115,7 @@ theorem OpenLeaves.points (h : OpenLeaves P op D X n o) (G : Selection P.R → P
     (s : SmoothPoints (P := P) ⟨opsOf op, G⟩) : SmallPoints P ⟨opsOf op, G⟩ n := by
   have a : Words P op o G := ⟨w, s⟩
   exact
-    { labels := h.rotationsOnLabels G a, der := h.derivatives G a, chess := Board.chessboard P _, free := h.freeLimitLevel G a
+    { labels := h.rotationsOnLabels G a, der := h.derivatives G a, chess := Board.chessboard P _
       equations := h.fieldEquations G a }
 
 /-- `SmallCluster` is not among the open leaves: it follows from `ExpansionBound` (`Recon.smallCluster`). -/

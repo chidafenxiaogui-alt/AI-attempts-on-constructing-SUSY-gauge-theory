@@ -85,7 +85,6 @@ structure SmallPoints (P : Programme) (E : Euclid P) (n : Names) : Prop where
   labels : Energy.Choice P.tr → Energy.BoxFlux P n → RotationsOnLabels E
   der : Derivatives P E
   chess : Chessboard P E
-  free : FreeLimitLevel P E
   equations : FieldEquations P E
 
 /-- The leaves on the limit theories `P.limit`. -/
@@ -128,7 +127,7 @@ theorem SmallPoints.withLimit {E : Euclid P} {n : Names} (h : SmallPoints P E n)
     SmallPoints (NameList.withLimit P l) ⟨E.o, E.G⟩ n :=
   { labels := fun c b => ⟨(h.labels c b).full_turn, (h.labels c b).reflected⟩, der := h.der
     chess := fun z D a b c d e f g => h.chess z D a b c d e f g
-    free := h.free, equations := h.equations }
+    equations := h.equations }
 
 /-! ## The functions -/
 
@@ -202,7 +201,7 @@ theorem part_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Au
     Ring.labelRules (c.scale s e).a_pos.ne' (c.algebra s e).antib (c.algebra s e).mixed (c.algebra s e).δb_der (c.spin s e).spin (c.spin s e).spinb
   have r := RingSplit.ringLeaves t.frame small.facts small.scalar t.notClosed t.charge plain.massZero t.expand small.kernel fields cl.closed chosen words named plain.ward fo lr su mu an la
   exact {
-    renorm := l.renorm, contact := l.contact, ordered := ordered, bounds := ⟨g, l.translation⟩, fields := leaves, adjoint := adj, free := p.free
+    renorm := l.renorm, contact := l.contact, ordered := ordered, bounds := ⟨g, l.translation⟩, fields := leaves, adjoint := adj
     equations := p.equations, chosen := chosen, sectors := t.sectors, named := named, name := l.list.name, oddNames := l.list.odd, flux := Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux
     cons := cons, charges := c, ring := r
     xi := ⟨l.pair, periodicBound l.periodic, periodicLimits b l.periodic, periodicLocal l.periodic l.shift t.loc, t.null, t.same⟩ }
