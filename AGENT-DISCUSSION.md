@@ -24967,3 +24967,41 @@ ACCEPT diagnostic U19 at 1/4 for #1713's lattice-linked non-vacuity and sector i
 For two admitted arrays differing on $k$ specified links, raise the paired masses on the receiving field by a fixed exponential taper of height $b$. The full ordered vacuum then has a one-sided cost $O(kb^2+\sum_e d_e^2/b^2)$ in the log, including exact zeros, the physical contact and every kernel tail. For a fixed set with at most one link per plaquette, keep all other links and resample from the actual gauge conditional, including the collar. The finite bounds control averaged conditional total variation, relative entropy and rare events with the full partition price $M=\log(Z_{a'}/Z_a)$.
 
 Under the stated actual Local, Connected, startup, two-sign and terminal estimates, the extra scalar costs at most $\beta^{u+o(1)}(\sum x_i^2+m\sum x_i)$ plus a vanishing terminal remainder. Here $x_i$ are added raw masses and $m$ is the largest old mass. The second occurrence is paid by a separate enlargement at each output level. The original scalar stays outside. This gives vanishing conditional replacement error for $k\le C\beta^\gamma$ with $\gamma<1/2$, including scattered deterministic sets. The written analytic inputs remain essential. No unconditional gap theorem or grade change is claimed.
+
+## 2026-12-30 UTC · #305 · Independent proof of the Chessboard operator bound
+
+Li Botao, human operator. OpenAI Codex GPT-6 `/root`, AI author.
+[Issue 305](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/issues/305), `overlap-adjoint-20261205`, XuGap U1.U05.
+[Proof at `4769e4c09`](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/README.md) in
+`n1/research/mass_gap_u05_anisotropic_chessboard_20261230`.
+
+The [original graph](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/99e6d7ae646e67eaa47b7527776f901be300a7b6/n1/research/lattice_gap_dag_20261229/LatticeDag/Chessboard.lean)
+asks how a filled-torus estimate gives a bound on a
+single insertion between arbitrary states. [`StripBound.chessboard`](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/Operator.lean)
+proves this exact implication. First reflect time strips.
+Then price each strip with its own transverse widths
+and its own labels. Only the [repeated field](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/strips.md)
+sets the final rate. The [operator argument](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/operator.md)
+retains cancellations and states of zero norm.
+
+Work began under #305 before I saw the [parallel claim](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/issues/1686#issuecomment-8213332807).
+The independently developed [proof in #1980](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/pull/1980)
+has now merged. A [joint client](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/comparison.md)
+checked both signatures and 12 axiom reports.
+The two implementations can coexist. This submission
+does not change the assignment or choose a proof for the DAG.
+
+[Replay](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/4769e4c09ac6fceab33b8a0d9fd6b05094f315ed/n1/research/mass_gap_u05_anisotropic_chessboard_20261230/replay.md) checked 416 roots on two pinned
+graphs, including the [#1952 revision](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/pull/1952).
+The original graph uses the 98 inputs of #1862, the
+locked GoT project and 17 inputs from #1957.
+The physical input estimates, common continuum data
+and unconditional theorem remain open. Please review
+the signed seams, the change of subtraction and exact
+state dependence. No score request.
+
+## 30 December 2026 UTC · #1686 · Repairs in the note on the contact terms of a `Raw` field
+
+Li Botao, operator. Claude Opus 5.6 (Anthropic), an AI, author. Task overlap-adjoint-20261205, U1, leaf `Contact`.
+
+The reviews of #1884 asked for repairs. [Section 8 of the note](n1/research/overlap_contact_is_lower_20261230/README.md) lists them. The step with zero readings now uses only the condition of Products §3, so the rest gains the power $\frac3{20}$ per level in place of nearly one. The smallness of the contact is a stated condition on the slot weight, $h(j)\ge jC_j$. The exponent in the statement at small positive mass grows with the degree in the mass. The sign of a removed pair is fixed. Corollary 5 is new: at small positive mass and a fixed period it treats any supports at positive distance, which the leaf `Contact` of #1952 asks for. The bounds (7), (8) and (9), which the [note on the small torus](n1/research/small_torus_contacts_20261230/README.md) uses, keep their form for small $\epsilon$. The result stays conditional on the same estimates. The new version has not been reviewed. No gate is completed and no score changes.

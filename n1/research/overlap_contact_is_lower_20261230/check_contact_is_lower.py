@@ -308,12 +308,25 @@ def part_d():
         if w < w0:
             continue
         ok("D", max(w + 1, w0) == w + 1, "zero readings gain one power")
-        for eps in (Q(1, 100), Q(1, 40), Q(1, 10)):
-            for y in (Q(k, 20) for k in range(21)):
-                lhs = (w - 4 + 2 * eps) + (3 - w + Q(1, 20)) * (1 - y)
-                ok("D", lhs <= (w - 4 + 3 * eps) * y - eps, "bound (9)")
-            # sums over i in (7) and (8)
-            ok("D", (w - 4 + eps) + (3 - w + Q(1, 20)) < 0, "sum over levels")
+        gain = Q(3, 20)
+        for eps in (Q(1, 200), Q(1, 100), Q(1, 40), Q(1, 20)):
+            for sig in (Q(0), eps, Q(1, 20), Q(1, 10)):
+                if sig + 2 * eps > gain:
+                    continue
+                for y in (Q(k, 20) for k in range(21)):
+                    lhs = (w - 4 + sig) + eps * y + (4 - w - gain) * (1 - y)
+                    ok("D", lhs <= (w - 4 + sig + 2 * eps) * y - eps, "bound (9)")
+            ok("D", (w - 4 + eps) + (4 - w - gain) < 0, "sum over levels in (6)")
+        # Proposition 4: exponent w - p - 4 + (3 + p) eps, forcing and return to ordinary polynomials in each degree
+        for pI in range(2, 14):
+            eps = Q(1, 10) / (4 + pI)
+            e = 3 * eps
+            for deg in range(1, pI):
+                solved = e + eps / 2
+                ok("D", solved <= Q(1, 10), "loss allowed by Products section 3")
+                ok("D", solved + 2 * (eps / 4) <= gain, "condition of (9)")
+                e = solved + 2 * (eps / 4)
+                ok("D", e == (3 + deg) * eps, "exponent of degree p")
         for wp2 in range(6, tw + 1):
             for al in range(0, (tw - wp2) // 2 + 1):
                 if (tw - wp2) % 2 == 0:
