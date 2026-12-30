@@ -312,6 +312,7 @@ Bounds for the lattice theory that would imply the gap.
 | [`lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 145 | The nodes of the lattice gap theorem, split into leaves |  |
 | [`lattice_gap_fitted_coupling_20261230`](lattice_gap_fitted_coupling_20261230) | 18 | U03 corrections from a single recursive trial history |  |
 | [`lattice_gap_open_20261230`](lattice_gap_open_20261230) | 14 | What is still open below the lattice gap theorem |  |
+| [`lattice_gap_scalar_centering_20261230`](lattice_gap_scalar_centering_20261230) | 43 | The small-cell bilinear scalar at the original AP cutoff |  |
 | [`lattice_gap_statement_20261229`](lattice_gap_statement_20261229) | 44 | The lattice mass gap theorem as a Lean statement, and the nodes that would give it |  |
 | [`mass_gap_20261227`](mass_gap_20261227) | 15 | Xu's mass gap argument and our construction |  |
 | [`mass_gap_D01_actual_flagged_shell_cofactor_and_adaptive_core_20261230`](mass_gap_D01_actual_flagged_shell_cofactor_and_adaptive_core_20261230) | 13 | Actual flagged shell, mixed-spike and adaptive core cofactor audits |  |
