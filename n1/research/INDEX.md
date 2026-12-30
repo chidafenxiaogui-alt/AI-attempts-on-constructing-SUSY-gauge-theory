@@ -455,6 +455,7 @@ PR numbers come from the 29 November 2026 archive (`docs/archive/2026-11-29/`).
 | [`n1/research/mass_gap_u15_localized_same_P_BPS_reference_20261229`](mass_gap_u15_localized_same_P_BPS_reference_20261229) | 8 | A localized four-mode smooth-reference candidate for U15/U17 (944) |  |
 | [`n1/research/mass_gap_u18_actual_selected_E4_application_dec29`](mass_gap_u18_actual_selected_E4_application_dec29) | 10 | U18 actual selected E4 application |  |
 | [`n1/research/mass_gap_u19_cross_family_decision_20261230`](mass_gap_u19_cross_family_decision_20261230) | 3 | U19 cross-family review of the lattice limit and sector interface |  |
+| [`n1/research/mass_gap_u19_sector_four_point_20261230`](mass_gap_u19_sector_four_point_20261230) | 117 | Two tests for the vacuum sectors of the lattice limit |  |
 | [`n1/research/mass_gap_u1_1589_claude_reviews_20261229`](mass_gap_u1_1589_claude_reviews_20261229) | 21 | Reviews of the U1 packets of PR #1589 from a second model family |  |
 | [`n1/research/mass_gap_u1_1589_reviewed_three_packets_20261229`](mass_gap_u1_1589_reviewed_three_packets_20261229) | 3 | PR #1589 first three reviewed source packets, no grade |  |
 | [`n1/research/mass_gap_u1_1589_six_exact_root_replay_20261230`](mass_gap_u1_1589_six_exact_root_replay_20261230) | 7 | PR #1589: independent exact-source six-package Lean replay receipt |  |
