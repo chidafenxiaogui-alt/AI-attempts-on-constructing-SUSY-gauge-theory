@@ -191,7 +191,7 @@ Short statements about sectors, charges, rotations, locality and limits, mostly 
 | [`overlap_weak_charge_ward_20261230`](overlap_weak_charge_ward_20261230) | 34 | A local Ward identity from charge matrix elements |  |
 | [`overlap_word_fields_20261230`](overlap_word_fields_20261230) | 161 | Constructing sharp-time forms and smeared fields from Euclidean words |  |
 | [`point_forms_20261230`](point_forms_20261230) | 11 | Fields at points, one and two at a time |  |
-| [`reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 410 | Reconstruction leaves |  |
+| [`reconstruction_leaves_20261230`](reconstruction_leaves_20261230) | 414 | Reconstruction leaves |  |
 | [`schwartz_kernel_20261230`](schwartz_kernel_20261230) | 30 | Three standard facts about Schwartz functions: products are total, the kernel theorem, and pairs with zero der |  |
 | [`sector_charges_20261230`](sector_charges_20261230) | 9 | The supersymmetry charges of almost every sector |  |
 | [`sector_root_20261230`](sector_root_20261230) | 8 | The square root of the weight of a set of sectors |  |
