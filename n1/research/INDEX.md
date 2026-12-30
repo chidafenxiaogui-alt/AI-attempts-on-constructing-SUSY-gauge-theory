@@ -309,7 +309,7 @@ Bounds for the lattice theory that would imply the gap.
 | directory | files | title | PRs |
 |---|---:|---|---|
 | [`gap_of_theory_20261227`](gap_of_theory_20261227) | 218 | From the claimed properties of N=1 SU(2) SYM to a mass gap |  |
-| [`lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 145 | The nodes of the lattice gap theorem, split into leaves |  |
+| [`lattice_gap_dag_20261229`](lattice_gap_dag_20261229) | 146 | The nodes of the lattice gap theorem, split into leaves |  |
 | [`lattice_gap_fitted_coupling_20261230`](lattice_gap_fitted_coupling_20261230) | 18 | U03 corrections from a single recursive trial history |  |
 | [`lattice_gap_open_20261230`](lattice_gap_open_20261230) | 14 | What is still open below the lattice gap theorem |  |
 | [`lattice_gap_scalar_centering_20261230`](lattice_gap_scalar_centering_20261230) | 43 | The small-cell bilinear scalar at the original AP cutoff |  |
