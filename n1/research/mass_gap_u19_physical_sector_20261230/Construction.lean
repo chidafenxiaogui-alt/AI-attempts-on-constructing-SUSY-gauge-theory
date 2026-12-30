@@ -1,4 +1,7 @@
 import PhysicalSector.Exact
+import PhysicalSector.Cells
+import XuGap.FilledLeaf
+import Recon.Proof.OrderedKernel
 import LatticeDag.Split.Root
 import Recon.Proof.LatticeTranslation
 import Recon.Proof.TorusTranslation
@@ -8,7 +11,7 @@ import Recon.Proof.RegularKernel
 import Recon.Proof.ChargesFromLabels
 import Recon.Proof.SmallCluster
 
-/-! Specialization of LatticeDag.Split.Root at c6ec6fab6. Use its
+/-! Specialization of LatticeDag.Split.Root at 9d44747d7. Use its
 reconstruction from words, the proved translation, charge, ring and
 clustering results, and only the half Ward identities. Keep the
 rank and interaction tests on the mixture. -/
@@ -31,13 +34,11 @@ structure WordData (P : Programme) (op : Selection P.R → Moves) (D : Notes P.t
   list : ListConditions n
   -- words on the large torus
   contact : Ordered.Contact D o
-  filled : Ordered.FilledCellsO (o.notes D)
   reflection : Ordered.ReflectionPositiveO (o.notes D)
   many : Ordered.ManyFieldsO (o.notes D)
   mass : Ordered.MassComparisonO o.R o.z (o.notes D)
   rotation : Energy.Choice P.tr → Energy.BoxFlux P n → WordRotationO P o.R (opsOf op)
-  kernel : Energy.Choice P.tr → Energy.BoxFlux P n → OrderedKernel P
-  flux : Energy.FluxFormula D n
+  flux : Energy.FluxFormulaHalf D n
   ward : Ordered.WardBesideHalf P o.R n
   -- the small torus
   pair : PairWindows X
@@ -66,7 +67,7 @@ structure LimitData (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Nam
   square : RSquareHalf P
   half : Action.HalfMultiplet P
   act : Decay.ChargesAct P
-  dilation : Decay.DilationFlux P
+  dilation : Decay.DilationFluxHalf P
   running : Decay.RunningWitness P
   -- the ring relation
   charge : RingSplit.LatticeCharge X E n
@@ -77,8 +78,8 @@ structure LimitData (P : Programme) (E : Euclid P) (X : Xi.Auxiliary P) (n : Nam
 /-- `P.limit` is not used in `WordData`. -/
 theorem WordData.withLimit {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Auxiliary P} {n : Names} {o : Ordered.Fields P} (h : WordData P op D X n o)
     (l : Selection P.R → Mixture) : WordData (NameList.withLimit P l) op D (auxOf X l) n (fieldsOf o l) :=
-  { renorm := renorm_withLimit h.renorm l, list := h.list, contact := ⟨h.contact.massive, h.contact.zero⟩, filled := h.filled, reflection := h.reflection, many := h.many
-    mass := h.mass, rotation := h.rotation, kernel := h.kernel, flux := h.flux, ward := h.ward, pair := h.pair, periodic := h.periodic }
+  { renorm := renorm_withLimit h.renorm l, list := h.list, contact := ⟨h.contact.massive, h.contact.zero⟩, reflection := h.reflection, many := h.many
+    mass := h.mass, rotation := h.rotation, flux := h.flux, ward := h.ward, pair := h.pair, periodic := h.periodic }
 
 /-- `P.limit` is not used in `PointData`. -/
 theorem PointData.withLimit {E : Euclid P} {n : Names} (h : PointData P E n) (l : Selection P.R → Mixture) :
@@ -90,16 +91,19 @@ theorem PointData.withLimit {E : Euclid P} {n : Names} (h : PointData P E n) (l 
 
 /-- The functions `G` of the words, and all facts about them. -/
 theorem functions_of_words {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Auxiliary P} {n : Names} {o : Ordered.Fields P} (choice : Energy.Choice P.tr)
-    (g : Grid D) (l : WordData P op D X n o) :
+    (g : Grid D) (l : WordData P op D X n o)
+    (filled : Ordered.FilledCellsO (o.notes D)) :
     ∃ G : Selection P.R → Points, Ordered.SeparatedWordsO P o.R ⟨opsOf op, G⟩ ∧ SmoothPoints (P := P) ⟨opsOf op, G⟩ ∧ (PointData P ⟨opsOf op, G⟩ n → LatticeFacts P ⟨opsOf op, G⟩) := by
-  have b := bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact l.filled l.reflection l.mass
-  have box := Energy.boxFlux_of_formula b l.flux
+  have b := bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact filled l.reflection l.mass
+  have box := Energy.boxFlux_of_formula b (Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux)
   have near := near_of_ordered l.renorm l.contact l.many l.mass
-  obtain ⟨G, sw, sm, co⟩ := words_of_rotation (opsOf op) l.renorm.fields (wordRotation_of_ordered near (l.rotation choice box)) (l.kernel choice box)
+  have hs : SeamTranslation D := seamTranslation_of_raw g (LatticeMove.seamTranslation_raw D g) l.renorm.shift.translation
+  have turn := wordRotation_of_ordered near (l.rotation choice box)
+  have smooth := Recon.orderedKernel b hs (Recon.latticeTranslation P.R) turn
+  obtain ⟨G, sw, sm, co⟩ := words_of_rotation (opsOf op) l.renorm.fields turn smooth
   refine ⟨G, separatedWordsO near sw, sm, fun p => ?_⟩
   have hC := l.renorm.conventions
   have many : ManyFields D := Ordered.manyFields_of_ordered (D := o.notes D) (fun i N V => (hC.linear i N V).map_zero) l.contact.zero l.many
-  have hs : SeamTranslation D := seamTranslation_of_raw g (LatticeMove.seamTranslation_raw D g) l.renorm.shift.translation
   have hθ : ∀ V, D.θ 0 (Symmetry.lpar V) = Symmetry.lpar (D.θ 0 V) := fun V => by
     rw [l.renorm.reflection, l.renorm.reflection, Symmetry.lrefl_lpar]
   have adj := adjoint_ops op G (l.renorm.reflection 0)
@@ -112,33 +116,37 @@ theorem functions_of_words {op : Selection P.R → Moves} {D : Notes P.tr} {X : 
 
 /-- **The limit theories**, from leaves that do not mention them. -/
 theorem limits_of_words {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Auxiliary P} {n : Names} {o : Ordered.Fields P} (choice : Energy.Choice P.tr)
-    (g : Grid D) (l : WordData P op D X n o) {G : Selection P.R → Points} (sw : Ordered.SeparatedWordsO P o.R ⟨opsOf op, G⟩) (p : PointData P ⟨opsOf op, G⟩ n) (f : LatticeFacts P ⟨opsOf op, G⟩) :
+    (g : Grid D) (l : WordData P op D X n o)
+    (filled : Ordered.FilledCellsO (o.notes D)) {G : Selection P.R → Points} (sw : Ordered.SeparatedWordsO P o.R ⟨opsOf op, G⟩) (p : PointData P ⟨opsOf op, G⟩ n) (f : LatticeFacts P ⟨opsOf op, G⟩) :
     ∃ t : Selection P.R → Mixture, Chosen (withLimit P t) ⟨opsOf op, G⟩ ∧ Named (withLimit P t) n ∧ Action.Supplied (withLimit P t) :=
   have c := Recon.closedLeaves
   have built : ∀ s : Selection P.R, ∃ M, Built s.S (G s) (opsOf op s) M := fun s =>
     built_of_leaves c.space c.poincare c.fields c.covariant c.tube c.swap ⟨f.points s, f.trans s, f.rot s, f.der s, f.refl s, f.bound s⟩
   exists_limits (E := ⟨opsOf op, G⟩) built (fun _ => rfl)
-    (p.labels choice (Energy.boxFlux_of_formula (bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact l.filled l.reflection l.mass) l.flux)).full_turn
+    (p.labels choice (Energy.boxFlux_of_formula (bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact filled l.reflection l.mass) (Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux))).full_turn
     l.list.mirror (Ordered.descends_of_half sw f built l.ward)
 
 theorem inputs_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.Auxiliary P} {n : Names} {o : Ordered.Fields P} (choice : Energy.Choice P.tr)
-    (g : Grid D) (l : WordData P op D X n o) {G : Selection P.R → Points} (sw : Ordered.SeparatedWordsO P o.R ⟨opsOf op, G⟩)
+    (g : Grid D) (l : WordData P op D X n o)
+    (filled : Ordered.FilledCellsO (o.notes D)) {G : Selection P.R → Points} (sw : Ordered.SeparatedWordsO P o.R ⟨opsOf op, G⟩)
     (p : PointData P ⟨opsOf op, G⟩ n) (fields : LatticeFacts P ⟨opsOf op, G⟩) (chosen : Chosen P ⟨opsOf op, G⟩) (named : Named P n) (supplied : Action.Supplied P)
     (t : LimitData P ⟨opsOf op, G⟩ X n o) : Inputs P ⟨opsOf op, G⟩ D X n o := by
-  have b := bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact l.filled l.reflection l.mass
+  have b := bounds_of_ordered l.renorm ⟨g, LatticeMove.gridTranslation_raw D g⟩ l.contact filled l.reflection l.mass
   have adj := adjoint_ops op G (l.renorm.reflection 0)
-  have box := Energy.boxFlux_of_formula b l.flux
+  have box := Energy.boxFlux_of_formula b (Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux)
   -- the halves for `J̄`
   have pa := (p.labels choice box).full_turn
   have ward := Ordered.wardBeside_of_half sw fields (built fields Recon.closedLeaves chosen) (fun _ => rfl) pa l.list.mirror l.list.odd l.ward
   have outer := Ordered.outerDecay_of_half sw fields (built fields Recon.closedLeaves chosen) (fun _ => rfl) pa l.list.mirror l.list.odd t.outer
-  have ordered : Ordered.Leaves X D ⟨opsOf op, G⟩ n o := ⟨l.filled, l.reflection, l.many, l.mass, fun _ _ => sw, Ordered.euclideanWardO_of_ward named ward outer⟩
+  have ordered : Ordered.Leaves X D ⟨opsOf op, G⟩ n o := ⟨filled, l.reflection, l.many, l.mass, fun _ _ => sw, Ordered.euclideanWardO_of_ward named ward outer⟩
   have plain := Ordered.plain_of_ordered l.renorm g.pos l.contact ordered
   have words := plain.words choice box
   have parity := OneMap.parityOfLabels_of_covariant fields Recon.closedLeaves chosen words l.renorm.fields
   have cons := Ordered.conservedBeside_of_ward (near_of_ordered l.renorm l.contact l.many l.mass) ward
   have odd := Energy.oddCurrents_of_conserved cons l.list.odd named parity words fields Recon.closedLeaves chosen
-  have core : CoreLeaves P n := ⟨l.list.dims, l.list.mirror.toMirrorNames, supplied, t.stress, t.total, t.spin, t.square, t.half, t.act, t.dilation, Recon.smallCluster fields chosen words t.expand, t.running⟩
+  have dilation := Decay.dilationFlux_of_half fields Recon.closedLeaves chosen words
+    (mirrorNames_of_list fields Recon.closedLeaves chosen adj l.renorm named l.list.mirror.toMirrorNames) t.dilation
+  have core : CoreLeaves P n := ⟨l.list.dims, l.list.mirror.toMirrorNames, supplied, t.stress, t.total, t.spin, t.square, t.half, t.act, dilation, Recon.smallCluster fields chosen words t.expand, t.running⟩
   obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := chargeLeaves_of_core fields Recon.closedLeaves chosen adj l.renorm words odd plain.ward WardReal.wardAtRealTime named small_closed.charges core
   have c : ChargeLeaves P := ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩
   have tie := tie_of_leaves fields Recon.closedLeaves chosen
@@ -157,7 +165,7 @@ theorem inputs_of_facts {op : Selection P.R → Moves} {D : Notes P.tr} {X : Xi.
     choice := choice, renorm := l.renorm, contact := l.contact, ordered := ordered, grid := g
     points := fun _ _ => fields.points, translations := fields.trans, rotations := fun _ _ => fields.rot
     derivatives := p.der, positivity := fields.refl, adjoint := adj, rank := p.rank, equations := p.equations
-    chosen := chosen, named := named, name := l.list.name, oddNames := l.list.odd, flux := l.flux
+    chosen := chosen, named := named, name := l.list.name, oddNames := l.list.odd, flux := (Energy.fluxFormula_of_half l.list.mirror.toMirrorNames l.flux)
     cons := cons, charges := c, ring := r, bound := periodicBound l.periodic
     loc := periodicLocal l.periodic (Recon.torusTranslation X) t.loc, null := t.null, same := t.same }
 
@@ -176,14 +184,17 @@ structure Estimates (P : Programme) (op : Selection P.R → Moves) (X : Xi.Auxil
 theorem construct (P : Programme) (op : Selection P.R → Moves) (D : Notes P.tr)
     (X : Xi.Auxiliary P) (n : Names) (o : Ordered.Fields P)
     (choice : Energy.Choice P.tr) (g : Grid D) (l : WordData P op D X n o)
+    {u : ℕ → ℕ → ℝ} (lower : VacuumLower (tr := P.tr) u) (sources : XuGap.Filled.CellSources D u)
     (after : Estimates P op X n o) :
     ∃ (t : Selection P.R → Mixture) (E : Euclid (withLimit P t)), ∃ s d G S ξ,
       Conclusion E (auxOf X t) s d G S ξ := by
-  obtain ⟨G, sw, sm, facts⟩ := functions_of_words choice g l
+  have filled : Ordered.FilledCellsO (o.notes D) :=
+    ordered_filled g.pos l.contact.zero (XuGap.Filled.cell_bound D u lower sources)
+  obtain ⟨G, sw, sm, facts⟩ := functions_of_words choice g l filled
   have p := after.points G sw sm
   have f := facts p
-  obtain ⟨t, chosen, named, supplied⟩ := limits_of_words choice g l sw p f
-  have z := inputs_of_facts (P := withLimit P t) choice g (l.withLimit t) sw (p.withLimit t)
+  obtain ⟨t, chosen, named, supplied⟩ := limits_of_words choice g l filled sw p f
+  have z := inputs_of_facts (P := withLimit P t) choice g (l.withLimit t) filled sw (p.withLimit t)
     ⟨f.points, f.trans, f.rot, f.der, f.refl, f.bound⟩ chosen named supplied
     (after.limit G sw sm t chosen named supplied)
   exact ⟨t, ⟨opsOf op, G⟩, exact_sector z (l.withLimit t).pair (after.tests G sw sm)⟩
